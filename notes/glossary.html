@@ -431,7 +431,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="f">sampled value functions</div>
   <div class="d" lang="ko">SVA 에서 지난 clock tick 의 값을 꺼내 보는 system function. <code>$past(x)</code> 는 직전 tick 의 x, <code>$stable(x)</code> 는 x 가 직전 tick 과 같으면 참이다. Lab 4 의 <code>do_pop |=&gt; sel != $past(sel)</code> 가 "꺼낸 다음 tick 에는 차례가 바뀌어 있다" 를 이렇게 적는다. <code>$rose</code>, <code>$fell</code> 도 같은 무리다.</div>
   <div class="d" lang="en">SVA system functions that look back one clock tick. <code>$past(x)</code> is x at the previous tick; <code>$stable(x)</code> is true when x equals its previous-tick value. Lab 4's <code>do_pop |=&gt; sel != $past(sel)</code> says "the tick after a pop, the turn has changed" this way. <code>$rose</code> and <code>$fell</code> are in the same family.</div>
-  <div class="src"><a href="LAB4-fifo-verification.html#s8">Lab 4 · 08</a> · <a href="EXAM-crash-review.html#s3">Exam review &middot; 03</a></div>
+  <div class="src"><a href="LAB4-fifo-verification.html#s8">Lab 4 · 08</a> · <a href="EXAM-crash-review.html#s3">Exam review &middot; 03</a> · <a href="LAB6-matmul-uvm-agents.html#s9">Lab 6 · 09</a></div>
 </div>
 
 <div class="gterm">
@@ -464,7 +464,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="f">uvm_active_passive_enum { UVM_PASSIVE = 0, UVM_ACTIVE = 1 }</div>
   <div class="d" lang="ko">agent 의 모드. <strong>active</strong> 는 interface 신호를 바꾸는 driver(와 sequencer)까지 만들고, <strong>passive</strong> 는 보기만 하는 monitor 만 만든다. 값은 agent 의 <code>is_active</code> 이고 test 가 config db 로 정한다. block 단계에서는 active, 같은 agent 를 다른 블록이 입력을 모는 SoC 단계로 가져가면 passive 로 쓴다. Active · Reactive Stimulus 와는 다른 말이다.</div>
   <div class="d" lang="en">An agent's mode. <strong>Active</strong> builds the driver (and sequencer) that alter interface signals; <strong>passive</strong> builds only the monitor that observes. The value is the agent's <code>is_active</code>, set by the test through the config db. Active at block level; passive when the same agent moves to SoC level, where another block drives the inputs. Not the same thing as Active · Reactive Stimulus.</div>
-  <div class="src"><a href="L17-uvm-2.html#s7">Lecture 17 &middot; 07</a> · <a href="L17-uvm-2.html#s8">Lecture 17 &middot; 08</a> · <a href="L19-uvm-review.html#s1">Lecture 19 &middot; 01</a> · <a href="L20-soc-verification.html#s4">Lecture 20 · 04</a> · <a href="LAB6-matmul-uvm-agents.html#s11">Lab 6 · 11</a></div>
+  <div class="src"><a href="L17-uvm-2.html#s7">Lecture 17 &middot; 07</a> · <a href="L17-uvm-2.html#s8">Lecture 17 &middot; 08</a> · <a href="L19-uvm-review.html#s1">Lecture 19 &middot; 01</a> · <a href="L20-soc-verification.html#s4">Lecture 20 · 04</a> · <a href="LAB6-matmul-uvm-agents.html#s12">Lab 6 · 12</a></div>
 </div>
 
 <div class="gterm">
@@ -573,7 +573,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">Associative Array</div>
   <div class="d" lang="ko"><code>int grades[string];</code> 처럼 <strong>key 로 찾는 배열.</strong> 쓴 칸만 생기므로 넓은 주소 공간에서 건드린 주소만 저장하는 메모리 모델에 맞는다. 있는지는 <code>exists(key)</code> 로 본다(괄호다).</div>
   <div class="d" lang="en">An array <strong>looked up by key</strong>, as in <code>int grades[string];</code>. Only written entries exist, which suits memory models that store just the touched addresses of a huge space. Test membership with <code>exists(key)</code> (parentheses).</div>
-  <div class="src"><a href="L12-sv-for-verification.html#s3">Lecture 12 &middot; 03</a></div>
+  <div class="src"><a href="L12-sv-for-verification.html#s3">Lecture 12 &middot; 03</a> · <a href="LAB6-matmul-uvm-agents.html#s6">Lab 6 · 06</a></div>
 </div>
 
 <div class="gterm">
@@ -678,7 +678,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="f">SystemVerilog <code>bind</code></div>
   <div class="d" lang="ko">RTL 소스를 고치지 않고 assertion 이나 coverage 를 담은 module 을 지정한 RTL module 의 모든 instance 안에 끼워 넣는 SV 문법. module 이름에 붙으니 그 module 이 subsystem 이나 full chip 에 들어가도 따라간다. 전체 경로를 적는 XMR 보다 계층 변화에 강하다.</div>
   <div class="d" lang="en">SV syntax that inserts a module holding assertions or coverage into every instance of a named RTL module without editing the RTL source. Attached to the module name, it follows that module into subsystem and full chip, more robust to hierarchy changes than full-path XMRs.</div>
-  <div class="src"><a href="L20-soc-verification.html#s14">Lecture 20 · 14</a></div>
+  <div class="src"><a href="L20-soc-verification.html#s14">Lecture 20 · 14</a> · <a href="LAB6-matmul-uvm-agents.html#s9">Lab 6 · 09</a></div>
 </div>
 
 <div class="gterm">
@@ -860,7 +860,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">Checker</div>
   <div class="d" lang="ko">DUT가 제대로 동작하는지 확인하고 <strong>불법적인 일이 벌어지면 오류를 띄우는</strong> testbench 부품. 두 층이 있다. 신호 수준(assertion)과 동작 수준(scoreboard). 검증의 세 기둥 중 하나.</div>
   <div class="d" lang="en">The testbench component that confirms the DUT behaves correctly and <strong>raises an error when something illegal happens.</strong> It has two layers: signal level, meaning assertions, and behavioural, meaning scoreboards. One of the three pillars of verification.</div>
-  <div class="src"><a href="L02-design-and-verification-overview.html#s16">Lecture 2 · 16</a> · <a href="L12-sv-for-verification.html#s11">Lecture 12 · 11</a> · <a href="L13-verification-concepts.html#s7">Lecture 13 &middot; 07</a> · <a href="L15-cpu-verification.html#s3">Lecture 15 &middot; 03</a> · <a href="LAB4-fifo-verification.html#s4">Lab 4 · 04</a> · <a href="EXAM-crash-review.html#s2">Exam review &middot; 02</a></div>
+  <div class="src"><a href="L02-design-and-verification-overview.html#s16">Lecture 2 · 16</a> · <a href="L12-sv-for-verification.html#s11">Lecture 12 · 11</a> · <a href="L13-verification-concepts.html#s7">Lecture 13 &middot; 07</a> · <a href="L15-cpu-verification.html#s3">Lecture 15 &middot; 03</a> · <a href="LAB4-fifo-verification.html#s4">Lab 4 · 04</a> · <a href="EXAM-crash-review.html#s2">Exam review &middot; 02</a> · <a href="LAB6-matmul-uvm-agents.html#s9">Lab 6 · 09</a></div>
 </div>
 
 <div class="gterm">
@@ -987,7 +987,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">Constraint Solver</div>
   <div class="d" lang="ko"><code>randomize()</code> 가 불리면 <strong>모든 constraint 를 만족하는 값을 찾는</strong> 시뮬레이터 안의 엔진. LRM 상 가능한 해 전체에서 고르게 고르므로, implication 이 있으면 한쪽 값이 거의 안 나올 수 있다(<code>solve ... before</code> 로 고친다). 실패하면 디버깅 창에서 모순된 constraint 를 보여준다.</div>
   <div class="d" lang="en">The engine inside the simulator that, when <code>randomize()</code> is called, <strong>finds values satisfying every constraint.</strong> Per the LRM it picks uniformly over all solutions, so with an implication one side can almost never appear (fixed with <code>solve ... before</code>). On failure, a debugging window shows the contradicting constraints.</div>
-  <div class="src"><a href="L12-sv-for-verification.html#s10">Lecture 12 &middot; 10</a> · <a href="EXAM-crash-review.html#s4">Exam review &middot; 04</a></div>
+  <div class="src"><a href="L12-sv-for-verification.html#s10">Lecture 12 &middot; 10</a> · <a href="EXAM-crash-review.html#s4">Exam review &middot; 04</a> · <a href="LAB6-matmul-uvm-agents.html#s10">Lab 6 · 10</a></div>
 </div>
 
 <div class="gterm">
@@ -995,6 +995,13 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="d" lang="ko">검증에서 <strong>원하는 상황을 만들 수 있는 정도</strong>(controllability)와 <strong>무엇이 일어났는지 볼 수 있는 정도</strong>(observability). unit-level 에서 이웃 블록의 RTL 대신 agent 를 세우는 이유로 슬라이드가 든다. agent 는 응답을 1 사이클에도 50 사이클에도 줄 수 있고, 오간 transaction 을 그대로 보여준다.</div>
   <div class="d" lang="en">In verification, <strong>how easily you can create a desired situation</strong> (controllability) and <strong>how easily you can see what happened</strong> (observability). The slide's reason for using an agent instead of a neighbour's RTL at unit level: an agent can answer in 1 cycle or 50, and shows every transaction that passed.</div>
   <div class="src"><a href="L13-verification-concepts.html#s3">Lecture 13 &middot; 03</a></div>
+</div>
+
+<div class="gterm">
+  <div class="t">convert2string()</div>
+  <div class="d" lang="ko"><code>uvm_object</code> 의 method. object 를 사람이 읽을 한 덩어리 string 으로 돌려준다. 기본 구현은 빈 string 이라 class 마다 직접 override 해서 쓴다. field macro 없이 짠 class 는 <code>print()</code> 나 <code>sprint()</code> 로 field 가 찍히지 않으니, 그때 <code>`uvm_info(id, tr.convert2string(), UVM_MEDIUM)</code> 처럼 이것을 쓴다. Lab 6 의 APB VIP item 이 이 방식이다.</div>
+  <div class="d" lang="en">A <code>uvm_object</code> method that returns the object as one human-readable string. The default returns an empty string, so each class overrides it. A class written without field macros shows no fields through <code>print()</code> or <code>sprint()</code>; use this instead, as in <code>`uvm_info(id, tr.convert2string(), UVM_MEDIUM)</code>. The APB VIP item in Lab 6 works this way.</div>
+  <div class="src"><a href="LAB6-matmul-uvm-agents.html#s12">Lab 6 · 12</a></div>
 </div>
 
 <div class="gterm">
@@ -1512,7 +1519,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">force · release</div>
   <div class="d" lang="ko">testbench 가 DUT 안의 신호를 <strong>설계의 모든 대입을 이기는 값</strong>으로 덮어쓰고(<code>force dut.a.b.sig = 1'b1;</code>) 푸는(<code>release</code>) 문장. 쓰임은 fault injection, 도달하기 어려운 corner case, 디버그. IEEE 1800 기준으로 net 은 release 하면 바로 driver 값으로 돌아가지만 <strong>variable 은 다음 대입까지 force 값을 유지</strong>한다.</div>
   <div class="d" lang="en">Statements with which a testbench overrides a DUT signal with a value that <strong>beats every design assignment</strong> (<code>force dut.a.b.sig = 1'b1;</code>) and lets go (<code>release</code>). Uses: fault injection, hard-to-reach corner cases, debugging. Per IEEE 1800 a net returns to its driver's value at release, but <strong>a variable keeps the forced value until its next assignment.</strong></div>
-  <div class="src"><a href="L14-efficient-verification.html#s11">Lecture 14 &middot; 11</a> · <a href="L20-soc-verification.html#s7">Lecture 20 · 07</a></div>
+  <div class="src"><a href="L14-efficient-verification.html#s11">Lecture 14 &middot; 11</a> · <a href="L20-soc-verification.html#s7">Lecture 20 · 07</a> · <a href="LAB6-matmul-uvm-agents.html#s9">Lab 6 · 09</a></div>
 </div>
 
 <div class="gterm">
@@ -1690,6 +1697,13 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="d" lang="ko">DUT 의 출력만이 아니라 <strong>안쪽 상태 일부를 probe 해서</strong> 하는 check. Lecture 15 슬라이드 7쪽의 정의다. 입력을 받아 기대값을 계산하는 <strong>result modelling</strong> 과 정확한 model 이 같이 필요하다. IFU 예에서는 branch 예측 결과를 이렇게 본다. 흔히 black box(출력만)와 white box(구현 전부)의 중간이라는 뜻으로 쓴다.</div>
   <div class="d" lang="en">A check that <strong>probes some internal state</strong>, not just the DUT's outputs: Lecture 15's slide 7 definition. It needs <strong>result modelling</strong> (computing expected values from the inputs) and an accurate model. The IFU example checks branch predictions this way. Commonly used as the middle ground between black box (outputs only) and white box (full implementation knowledge).</div>
   <div class="src"><a href="L15-cpu-verification.html#s3">Lecture 15 &middot; 03</a></div>
+</div>
+
+<div class="gterm">
+  <div class="t">GTKWave</div>
+  <div class="d" lang="ko">오픈소스 waveform viewer. VCD 같은 파형 파일을 열어 신호를 시간축 위에 보여 준다. Surfer 와 같은 자리의 도구이고 <strong>시뮬레이터가 아니다.</strong> 강의 저장소의 serialalu Makefile 에 같은 <code>waves.vcd</code> 를 여는 <code>gtkwave</code> target 과 <code>surfer</code> target 이 나란히 있다.</div>
+  <div class="d" lang="en">An open-source waveform viewer that opens waveform files such as VCD and shows signals on a time axis. It fills the same slot as Surfer and is <strong>not a simulator.</strong> The course repo's serialalu Makefile has a <code>gtkwave</code> target and a <code>surfer</code> target side by side, both opening the same <code>waves.vcd</code>.</div>
+  <div class="src"><a href="LAB6-matmul-uvm-agents.html#s10">Lab 6 · 10</a></div>
 </div>
 
 <div class="gterm">
@@ -2956,7 +2970,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="f">pre_/post_ reset · configure · main · shutdown (the slides' "sub-phases")</div>
   <div class="d" lang="ko"><code>run_phase</code> 와 <strong>나란히</strong> 도는 열두 task phase 의 일정. 슬라이드는 sub-phase 라고 부른다. 차례로 돌고 각각 objection 이 0 이 되면 넘어간다. test 가 <code>reset_phase</code> 에서 reset sequence, <code>main_phase</code> 에서 트래픽을 띄우면 단계 사이에 경계가 생긴다. <strong>run_phase 안의 단계가 아니다.</strong> 상속한 test 의 run_phase 가 남아 있으면 그 sequence 가 동시에 돈다. objection 은 phase 마다 따로다.</div>
   <div class="d" lang="en">A schedule of twelve task phases running <strong>alongside</strong> <code>run_phase</code>; the slides call them sub-phases. They run in turn, each moving on when its objections reach zero. A test launching a reset sequence in <code>reset_phase</code> and traffic in <code>main_phase</code> gets firm stage boundaries. <strong>Not stages inside run_phase</strong>: an inherited run_phase left in place runs its sequence at the same time. Objections are per phase.</div>
-  <div class="src"><a href="L16-uvm-1.html#s5">Lecture 16 &middot; 05</a> · <a href="L18-uvm-3.html#s10">Lecture 18 &middot; 10</a></div>
+  <div class="src"><a href="L16-uvm-1.html#s5">Lecture 16 &middot; 05</a> · <a href="L18-uvm-3.html#s10">Lecture 18 &middot; 10</a> · <a href="LAB6-matmul-uvm-agents.html#s12">Lab 6 · 12</a></div>
 </div>
 
 <h2 class="gletter" id="gS">S</h2>
@@ -3046,7 +3060,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">Self-checking Test</div>
   <div class="d" lang="ko">기대값을 <strong>test 스스로 들고 비교해서 PASS/FAIL 을 찍는</strong> test. 파형을 눈으로 볼 필요가 없어서 regression 에 들어가려면 이래야 한다. 슬라이드 2쪽의 "checking inside stimulus". stimulus 와 떨어진 부품이 비교하는 <a href="#gS">scoreboard</a> 와 다르다.</div>
   <div class="d" lang="en">A test that <strong>carries its own expected values, compares, and prints PASS/FAIL.</strong> No waveform staring, which is what lets it into a regression. Slide 2's "checking inside stimulus." Unlike a <a href="#gS">scoreboard</a>, where a component separate from the stimulus does the comparing.</div>
-  <div class="src"><a href="L14-efficient-verification.html#s1">Lecture 14 &middot; 01</a> · <a href="L13-verification-concepts.html#s7">Lecture 13 &middot; 07</a> · <a href="L15-cpu-verification.html#s13">Lecture 15 &middot; 13</a> · <a href="LAB4-fifo-verification.html#s1">Lab 4 · 01</a> · <a href="L20-soc-verification.html#s6">Lecture 20 · 06</a></div>
+  <div class="src"><a href="L14-efficient-verification.html#s1">Lecture 14 &middot; 01</a> · <a href="L13-verification-concepts.html#s7">Lecture 13 &middot; 07</a> · <a href="L15-cpu-verification.html#s13">Lecture 15 &middot; 13</a> · <a href="LAB4-fifo-verification.html#s1">Lab 4 · 01</a> · <a href="L20-soc-verification.html#s6">Lecture 20 · 06</a> · <a href="LAB6-matmul-uvm-agents.html#s8">Lab 6 · 08</a></div>
 </div>
 
 <div class="gterm">
@@ -3260,7 +3274,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">start_item · finish_item</div>
   <div class="d" lang="ko">sequence 쪽 handshake 의 두 호출. <code>start_item(req)</code> 는 sequencer 에 줄을 서서 driver 가 <code>get_next_item</code> 으로 달라고 할 때 grant 를 받고 돌아온다. <code>finish_item(req)</code> 는 item 을 driver 에게 넘기고 driver 가 <code>item_done</code> 을 부를 때까지 기다린다. 둘 사이가 값을 정하는 자리다. <code>`uvm_do</code> 가 펼쳐지면 이 둘이 나온다.</div>
   <div class="d" lang="en">The two sequence-side handshake calls. <code>start_item(req)</code> queues at the sequencer and returns with a grant when the driver asks via <code>get_next_item</code>; <code>finish_item(req)</code> hands the item to the driver and waits until the driver calls <code>item_done</code>. Values are set between them. <code>`uvm_do</code> expands into these two.</div>
-  <div class="src"><a href="L17-uvm-2.html#s5">Lecture 17 &middot; 05</a> · <a href="L18-uvm-3.html#s3">Lecture 18 &middot; 03</a></div>
+  <div class="src"><a href="L17-uvm-2.html#s5">Lecture 17 &middot; 05</a> · <a href="L18-uvm-3.html#s3">Lecture 18 &middot; 03</a> · <a href="LAB6-matmul-uvm-agents.html#s6">Lab 6 · 06</a></div>
 </div>
 
 <div class="gterm">
@@ -3331,7 +3345,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">Surfer</div>
   <div class="d" lang="ko">오픈소스 waveform viewer. 시뮬레이션이 남긴 파형 파일을 열어 신호를 시간축 위에 보여 준다. <strong>시뮬레이터가 아니다.</strong> 이 과목 기말 환경에서 Lab 의 Verdi 자리를 대신한다.</div>
   <div class="d" lang="en">An open-source waveform viewer: it opens the waveform file a simulation leaves and shows signals on a time axis. <strong>Not a simulator.</strong> It takes Verdi&#39;s place in this course&#39;s final exam environment.</div>
-  <div class="src"><a href="L23-last-day.html#s12">Lecture 23 &middot; 12</a> · <a href="EXAM-crash-review.html#s1">Exam review &middot; 01</a> · <a href="EXAM-crash-review.html#s9">Exam review &middot; 09</a></div>
+  <div class="src"><a href="L23-last-day.html#s12">Lecture 23 &middot; 12</a> · <a href="EXAM-crash-review.html#s1">Exam review &middot; 01</a> · <a href="EXAM-crash-review.html#s9">Exam review &middot; 09</a> · <a href="LAB6-matmul-uvm-agents.html#s10">Lab 6 · 10</a></div>
 </div>
 
 <div class="gterm">
@@ -3697,7 +3711,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">UVM_NO_DPI</div>
   <div class="d" lang="ko">UVM 라이브러리 자체의 C 코드(DPI 부분)를 링크하지 않는 판을 고르는 매크로. 저장소의 <code>nodpi</code> 파일과 짝이고 Makefile 이 <code>+define+UVM_NO_DPI</code> 로 넣는다. 내가 쓴 C 함수를 부르는 DPI 와는 별개다. 실행하면 <code>[NO_DPI_TSTNAME]</code>, <code>[NO_DPI_USED]</code> 경고가 하나씩 보인다(Apporto 실측).</div>
   <div class="d" lang="en">A macro selecting the UVM build that doesn't link UVM's own C (DPI) code; it pairs with the repo's <code>nodpi</code> file, set by the Makefile as <code>+define+UVM_NO_DPI</code>. Unrelated to DPI calls into your own C functions. A run shows one <code>[NO_DPI_TSTNAME]</code> and one <code>[NO_DPI_USED]</code> warning (measured on Apporto).</div>
-  <div class="src"><a href="EXAM-crash-review.html#s1">Exam review &middot; 01</a> · <a href="EXAM-crash-review.html#s9">Exam review &middot; 09</a></div>
+  <div class="src"><a href="EXAM-crash-review.html#s1">Exam review &middot; 01</a> · <a href="EXAM-crash-review.html#s9">Exam review &middot; 09</a> · <a href="LAB6-matmul-uvm-agents.html#s10">Lab 6 · 10</a></div>
 </div>
 
 <div class="gterm">
@@ -3711,7 +3725,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">uvm_resource_db · uvm_config_db</div>
   <div class="d" lang="ko">이름(과 범위)을 열쇠로 아무 type 의 값을 넣고 꺼내는 UVM 의 전역 사전. 가장 흔한 쓰임은 <strong>virtual interface 를 class 에게 건네는 것</strong>이다. package 안의 class 는 계층 경로로 DUT 에 닿을 수 없으므로, top module 이 <code>set</code> 하고 driver 가 <code>read_by_name</code>(config_db 는 <code>get</code>)으로 받는다. <code>uvm_config_db</code> 는 resource_db 위에 얹어 component 계층 경로를 범위로 쓰는 편의 interface 다.</div>
   <div class="d" lang="en">UVM's global dictionary for storing and fetching values of any type by name (and scope). Its most common job is <strong>handing a virtual interface to a class</strong>: a class in a package can't reach the DUT by hierarchical path, so the top module calls <code>set</code> and the driver receives it with <code>read_by_name</code> (<code>get</code> for config_db). <code>uvm_config_db</code> is a convenience layer on resource_db that scopes by component-hierarchy path.</div>
-  <div class="src"><a href="L16-uvm-1.html#s11">Lecture 16 &middot; 11</a> · <a href="L17-uvm-2.html#s5">Lecture 17 &middot; 05</a> · <a href="L18-uvm-3.html#s7">Lecture 18 &middot; 07</a> · <a href="L19-uvm-review.html#s6">Lecture 19 &middot; 06</a> · <a href="LAB5-mips-verification.html#s2">Lab 5 · 02</a> · <a href="LAB6-matmul-uvm-agents.html#s11">Lab 6 · 11</a> · <a href="EXAM-crash-review.html#s5">Exam review &middot; 05</a></div>
+  <div class="src"><a href="L16-uvm-1.html#s11">Lecture 16 &middot; 11</a> · <a href="L17-uvm-2.html#s5">Lecture 17 &middot; 05</a> · <a href="L18-uvm-3.html#s7">Lecture 18 &middot; 07</a> · <a href="L19-uvm-review.html#s6">Lecture 19 &middot; 06</a> · <a href="LAB5-mips-verification.html#s2">Lab 5 · 02</a> · <a href="LAB6-matmul-uvm-agents.html#s12">Lab 6 · 12</a> · <a href="EXAM-crash-review.html#s5">Exam review &middot; 05</a> · <a href="LAB6-matmul-uvm-agents.html#s6">Lab 6 · 06</a></div>
 </div>
 
 <div class="gterm">
@@ -3756,7 +3770,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">Vacuous Pass</div>
   <div class="d" lang="ko">implication(<code>|-&gt;</code>, <code>|=&gt;</code>)의 <strong>왼쪽이 거짓이라 아무것도 검사하지 않고 끝난 통과</strong>. "pass" 로 집계되므로 실패가 없다는 것만으로는 assertion 이 일을 했는지 모른다. 슬라이드 표현으로 assertion 은 fire &amp; pass, fire &amp; fail, never fire(vacuous pass) 셋 중 하나다.</div>
   <div class="d" lang="en">A pass where <strong>the implication's (<code>|-&gt;</code>, <code>|=&gt;</code>) left side was false, so nothing was checked.</strong> It is tallied as a "pass", so no failures alone doesn't tell you the assertion did any work. In the slide's words, an assertion either fires &amp; passes, fires &amp; fails, or never fires (vacuous pass).</div>
-  <div class="src"><a href="L13-verification-concepts.html#s11">Lecture 13 &middot; 11</a> · <a href="LAB4-fifo-verification.html#s8">Lab 4 · 08</a> · <a href="EXAM-crash-review.html#s3">Exam review &middot; 03</a></div>
+  <div class="src"><a href="L13-verification-concepts.html#s11">Lecture 13 &middot; 11</a> · <a href="LAB4-fifo-verification.html#s8">Lab 4 · 08</a> · <a href="EXAM-crash-review.html#s3">Exam review &middot; 03</a> · <a href="LAB6-matmul-uvm-agents.html#s9">Lab 6 · 09</a></div>
 </div>
 
 <div class="gterm">
@@ -3785,7 +3799,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="f">Value Change Dump</div>
   <div class="d" lang="ko">신호가 바뀔 때마다 시각과 값을 적는 텍스트 파형 형식(IEEE 1364). <code>$dumpfile</code>/<code>$dumpvars</code> 로 켜고, Verilator 는 <code>--trace</code> 빌드가 필요하다. Verdi 의 FSDB 와 다르다.</div>
   <div class="d" lang="en">A text waveform format recording time and value at every signal change (IEEE 1364). Turned on with <code>$dumpfile</code>/<code>$dumpvars</code>; Verilator needs a <code>--trace</code> build. Not Verdi's FSDB.</div>
-  <div class="src"><a href="EXAM-crash-review.html#s1">Exam review &middot; 01</a></div>
+  <div class="src"><a href="EXAM-crash-review.html#s1">Exam review &middot; 01</a> · <a href="LAB6-matmul-uvm-agents.html#s10">Lab 6 · 10</a></div>
 </div>
 
 <div class="gterm">
@@ -3835,7 +3849,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="t">Verilator</div>
   <div class="d" lang="ko">오픈소스 Verilog/SystemVerilog 시뮬레이터. RTL 을 C++ 모델로 바꿔 컴파일한 뒤 실행한다. 이 과목 기말의 coding 문제에서 제공되는 Makefile 로 돌린다. Lab 의 Synopsys VCS 와 다른 도구다. 기본이 2-state 라 X 와 Z 를 VCS 처럼 들고 다니지 않고, VCS 에서 돌던 testbench 구문이 그대로 돈다는 보장이 없다.</div>
   <div class="d" lang="en">An open-source Verilog/SystemVerilog simulator that turns RTL into a C++ model, compiles it and runs it. Used through a provided Makefile for this course&#39;s final exam coding question. A different tool from the labs&#39; Synopsys VCS: it is two-state by default, so it does not carry X and Z the way VCS does, and testbench constructs that ran in VCS are not guaranteed to run unchanged.</div>
-  <div class="src"><a href="L23-last-day.html#s12">Lecture 23 &middot; 12</a> · <a href="EXAM-crash-review.html#s1">Exam review &middot; 01</a> · <a href="EXAM-crash-review.html#s9">Exam review &middot; 09</a></div>
+  <div class="src"><a href="L23-last-day.html#s12">Lecture 23 &middot; 12</a> · <a href="EXAM-crash-review.html#s1">Exam review &middot; 01</a> · <a href="EXAM-crash-review.html#s9">Exam review &middot; 09</a> · <a href="LAB6-matmul-uvm-agents.html#s10">Lab 6 · 10</a></div>
 </div>
 
 <div class="gterm">
@@ -3843,7 +3857,7 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="f">Verification IP</div>
   <div class="d" lang="ko">재사용 가능한 검증 자산. 예를 들어 EDA 벤더에게서 checker나 agent를 <strong>사서 우리 testbench에 끼워 넣는다.</strong> 이게 가능하려면 부품의 모양이 표준화돼 있어야 하고, 그래서 UVM 같은 방법론이 필요하다.</div>
   <div class="d" lang="en">A reusable verification asset: <strong>buy a checker or an agent from an EDA vendor and plug it into your testbench.</strong> That only works if component shapes are standardised, which is what a methodology such as UVM is for.</div>
-  <div class="src"><a href="L02-design-and-verification-overview.html#s22">Lecture 2 · 22</a> · <a href="L13-verification-concepts.html#s2">Lecture 13 &middot; 02</a> · <a href="L17-uvm-2.html#s8">Lecture 17 &middot; 08</a> · <a href="L19-uvm-review.html#s5">Lecture 19 &middot; 05</a> · <a href="L22-emulation.html#s14">Lecture 22 &middot; 14</a></div>
+  <div class="src"><a href="L02-design-and-verification-overview.html#s22">Lecture 2 · 22</a> · <a href="L13-verification-concepts.html#s2">Lecture 13 &middot; 02</a> · <a href="L17-uvm-2.html#s8">Lecture 17 &middot; 08</a> · <a href="L19-uvm-review.html#s5">Lecture 19 &middot; 05</a> · <a href="L22-emulation.html#s14">Lecture 22 &middot; 14</a> · <a href="LAB6-matmul-uvm-agents.html#s3">Lab 6 · 03</a></div>
 </div>
 
 <div class="gterm">
@@ -3860,6 +3874,13 @@ html[data-lang="en"] [lang="ko"]{display:none!important}
   <div class="d" lang="ko"><strong>interface instance 를 가리키는 handle.</strong> class 는 시뮬레이션 전에 정해지는 interface 를 품을 수 없어서 이것으로 DUT 의 신호를 만진다(<code>virtual dut_if vif;</code>). top 이 실제 instance 를 넘겨주지 않으면 null 이다. virtual method, virtual class 와는 다른 뜻의 virtual 이다.</div>
   <div class="d" lang="en"><strong>A handle pointing at an interface instance.</strong> A class cannot contain an interface, which is fixed before simulation, so it touches the DUT's signals through this (<code>virtual dut_if vif;</code>). Null unless top hands over a real instance. A different virtual from virtual methods and virtual classes.</div>
   <div class="src"><a href="L12-sv-for-verification.html#s8">Lecture 12 &middot; 08</a> · <a href="LAB4-fifo-verification.html#s6">Lab 4 · 06</a> · <a href="L16-uvm-1.html#s11">Lecture 16 &middot; 11</a> · <a href="L17-uvm-2.html#s5">Lecture 17 &middot; 05</a> · <a href="L19-uvm-review.html#s11">Lecture 19 &middot; 11</a> · <a href="LAB6-matmul-uvm-agents.html#s6">Lab 6 · 06</a> · <a href="EXAM-crash-review.html#s5">Exam review &middot; 05</a></div>
+</div>
+
+<div class="gterm">
+  <div class="t">Virtual Sequence</div>
+  <div class="d" lang="ko">자기 sequencer 에 item 을 보내지 않고, 여러 agent 의 sequencer 위에서 다른 sequence 들을 시작하고 순서를 지휘하는 sequence. 블록 단위 sequence 를 모아 시나리오를 만들 때 쓴다. Lab 6 Part 2 에서는 APB 설정, 메모리 slave sequence 셋, DONE polling 을 한 <code>body()</code> 에 묶는 자리다. 설명서는 virtual sequence 와 test 에서 직접 시작하는 것을 둘 다 허용한다.</div>
+  <div class="d" lang="en">A sequence that sends no items to its own sequencer but starts other sequences on several agents' sequencers and directs their order. Used to assemble block-level sequences into a scenario. In Lab 6 Part 2 it's where APB setup, the three memory slave sequences and DONE polling would share one <code>body()</code>; the handout allows either this or starting them directly from the test.</div>
+  <div class="src"><a href="L18-uvm-3.html#s4">Lecture 18 &middot; 04</a> · <a href="L19-uvm-review.html#s12">Lecture 19 &middot; 12</a> · <a href="LAB6-matmul-uvm-agents.html#s6">Lab 6 · 06</a></div>
 </div>
 
 <div class="gterm">
