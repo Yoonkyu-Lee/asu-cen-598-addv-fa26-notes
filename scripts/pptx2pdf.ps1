@@ -50,6 +50,9 @@ $map = [ordered]@{
   # L19 은 변환 뒤 9쪽(Feldman 저작 그림)을 안내 페이지로 바꾼 사본이 slides/ 에 있다. -Force 로 다시 만들면
   # 가린 쪽이 되살아나니, 다시 만들었으면 CLAUDE.md 의 L19 절차대로 9쪽을 다시 가린다.
   '24_UVM_Review.pptx'                                  = 'L19-uvm-review.pdf'
+  # 27_SoC Verification Brendan 은 강사가 처음부터 PDF 로 배포했다. slides/L20-soc-verification.pdf 로 그대로 복사한다.
+  '30_Emulation_Vivek.pptx'                             = 'L22-emulation.pdf'
+  'Last Day.pptx'                                       = 'L23-last-day.pdf'
 }
 
 New-Item -ItemType Directory -Force $work | Out-Null

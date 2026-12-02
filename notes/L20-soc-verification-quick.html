@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEN 598 ADDV &middot; Lecture 20 &mdash; Case study: SoC verification (빠른 읽기)</title>
+<style>
+:root{
+  color-scheme:light dark;
+
+  /* 색 성분. rgba(var(--blue-rgb),.16) 형태로 농도 변형을 만든다. */
+  --ink-rgb:20,22,26;
+  --blue-rgb:18,80,196;
+  --pink-rgb:217,20,122;
+  --violet-rgb:107,47,168;
+  --green-rgb:0,132,95;
+  --amber-rgb:178,106,0;
+  --sel-rgb:75,29,140;
+  --brown-rgb:163,83,43;
+
+  --paper:#FAFAF8;
+  --card:#FFFFFF;
+  --ink:rgb(var(--ink-rgb));
+  --ink2:#565D66;
+  --ink3:#8A9099;
+  --rule:#E2E1DB;
+  --blue:rgb(var(--blue-rgb));
+  --pink:rgb(var(--pink-rgb));
+  --violet:rgb(var(--violet-rgb));
+  --green:rgb(var(--green-rgb));
+  --amber:rgb(var(--amber-rgb));
+  --amber-bg:#FDF6E9;
+  --red:#C02626;
+  --sel:rgb(var(--sel-rgb));
+
+  /* 보조 표면과 진한 변형 */
+  --amber-line:#F0E2C4;
+  --code-bg:#F0EFEA;
+  --chip:#F1F0EB;
+  --sel-soft:#F6F2FB;
+  --pink-deep:#8B0D4E;
+  --green-deep:#005A42;
+  --amber-deep:#7A4A00;
+  --violet-deep:#3B1E70;
+  --brown:rgb(var(--brown-rgb));
+  --teal:#0E7490;
+  --shadow:rgba(var(--ink-rgb),.06);
+
+  --mono:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",monospace;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,"Segoe UI Variable Text","Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,"Times New Roman",serif;
+}
+
+/* 다크 팔레트. 의미 고정 색상(Design=blue, Verification=pink, 도구=violet,
+   물리=brown, 함정=amber)은 그대로 두고 밝기만 어두운 배경에 맞게 올린다. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink-rgb:232,234,238;
+  --blue-rgb:116,164,255;
+  --pink-rgb:255,124,178;
+  --violet-rgb:192,152,247;
+  --green-rgb:74,203,158;
+  --amber-rgb:232,172,82;
+  --sel-rgb:192,152,247;
+  --brown-rgb:201,138,90;
+
+  --paper:#131519;
+  --card:#1B1E24;
+  --ink2:#AEB4BD;
+  --ink3:#7B828C;
+  --rule:#2E333B;
+  --amber-bg:#2A2216;
+  --red:#FF7A7A;
+
+  --amber-line:#4A3A1E;
+  --code-bg:#23272E;
+  --chip:#262B33;
+  --sel-soft:#2A2140;
+  --pink-deep:#FFA8CC;
+  --green-deep:#7EE0BC;
+  --amber-deep:#F0C070;
+  --violet-deep:#3A2A66;
+  --teal:#4FC3DE;
+  --shadow:rgba(0,0,0,.5);
+}}
+:root[data-theme="dark"]{
+  --ink-rgb:232,234,238;
+  --blue-rgb:116,164,255;
+  --pink-rgb:255,124,178;
+  --violet-rgb:192,152,247;
+  --green-rgb:74,203,158;
+  --amber-rgb:232,172,82;
+  --sel-rgb:192,152,247;
+  --brown-rgb:201,138,90;
+
+  --paper:#131519;
+  --card:#1B1E24;
+  --ink2:#AEB4BD;
+  --ink3:#7B828C;
+  --rule:#2E333B;
+  --amber-bg:#2A2216;
+  --red:#FF7A7A;
+
+  --amber-line:#4A3A1E;
+  --code-bg:#23272E;
+  --chip:#262B33;
+  --sel-soft:#2A2140;
+  --pink-deep:#FFA8CC;
+  --green-deep:#7EE0BC;
+  --amber-deep:#F0C070;
+  --violet-deep:#3A2A66;
+  --teal:#4FC3DE;
+  --shadow:rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 120px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:56px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 18px 80px}}
+
+header.top{grid-column:1/-1;padding:64px 0 40px;border-bottom:1px solid var(--rule);margin-bottom:48px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+h1.title{font-size:clamp(30px,5vw,50px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:14px 0 6px}
+.subtitle{font-size:17px;color:var(--ink2);margin:0}
+.meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:5px 11px;border:1px solid var(--rule);border-radius:999px;color:var(--ink2);background:var(--card)}
+.chip.hot{border-color:var(--amber);color:var(--amber);background:var(--amber-bg)}
+.chip.dim{color:var(--ink3);background:var(--chip);border-color:var(--rule)}
+.backlink{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:11.5px;color:var(--blue);text-decoration:none;letter-spacing:.04em}
+.backlink:hover{text-decoration:underline}
+
+nav.toc{position:sticky;top:24px;align-self:start;font-size:13.5px;line-height:1.5}
+nav.toc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+nav.toc a{display:flex;gap:9px;padding:5px 0;color:var(--ink2);text-decoration:none;border-left:2px solid transparent;padding-left:11px;margin-left:-13px}
+nav.toc a:hover{color:var(--ink);border-left-color:var(--blue)}
+nav.toc a .n{font-family:var(--mono);font-size:11px;color:var(--ink3);padding-top:2px;min-width:14px}
+@media(max-width:900px){nav.toc{position:static;margin-bottom:44px;padding-bottom:28px;border-bottom:1px solid var(--rule)}}
+
+/* ── 상단 미니 헤더 ─────────────────────── */
+/* 큰 제목이 화면 밖으로 나가면 목차 위에 작게 나타나 계속 남는다.
+   목차가 이미 sticky라 그 안에 넣으면 따로 고정 장치가 필요 없다. */
+.mini-head{max-height:0;opacity:0;visibility:hidden;overflow:hidden;margin-bottom:0;
+  transition:max-height .22s ease,opacity .18s ease,margin-bottom .22s ease,visibility .18s}
+.mini-head.on{max-height:150px;opacity:1;visibility:visible;margin-bottom:22px}
+nav.toc .mini-head a.back{display:inline-block;margin:0 0 12px;padding:0;border-left:none;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--blue);text-decoration:none}
+nav.toc .mini-head a.back:hover{text-decoration:underline;color:var(--blue);border-left-color:transparent}
+.mini-head .mod{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}
+.mini-head .name{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+.mini-head .rule{height:1px;background:var(--rule);margin-top:16px}
+@media(max-width:900px){.mini-head{display:none}}
+
+section{margin-bottom:76px;scroll-margin-top:20px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.1em;padding-top:4px}
+h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.02em;font-weight:750;margin:0;line-height:1.25}
+.sec-sub{color:var(--ink2);font-size:15px;margin:0 0 30px 0}
+h3{font-size:17.5px;font-weight:700;letter-spacing:-.01em;margin:38px 0 12px}
+h4{font-size:15px;font-weight:700;margin:26px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:var(--mono);font-size:.87em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.cD{color:var(--blue);font-weight:600}
+.cV{color:var(--pink);font-weight:600}
+.cT{color:var(--violet);font-weight:600}
+.cP{color:var(--brown);font-weight:600}
+
+/* ── 코드 블록 ──────────────────────────── */
+/* 이 과목은 수식 대신 SystemVerilog 가 나온다. 하이라이팅은 손으로 span 을 넣는다.
+   칠하는 것은 키워드·문자열·주석·숫자 넷뿐이다. 더 늘리면 유지가 안 된다.
+   가로 스크롤을 자기 안에서 처리하지 않으면 모바일에서 페이지 전체가 밀린다. */
+pre.code{font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:18px 0;
+  overflow-x:auto;max-width:100%}
+pre.code .k{color:var(--violet);font-weight:600}
+pre.code .s{color:var(--green-deep)}
+pre.code .c{color:var(--ink3);font-style:italic}
+pre.code .n{color:var(--brown)}
+
+.def{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0}
+.def .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:7px}
+.def p:last-child,.def ol:last-child,.def ul:last-child{margin-bottom:0}
+
+.trap{background:var(--amber-bg);border:1px solid var(--amber-line);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0}
+.trap .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:7px;font-weight:600}
+.trap p:last-child,.trap ul:last-child,.trap table:last-child{margin-bottom:0}
+.trap h4{margin-top:18px;font-size:14.5px}
+.trap h4:first-of-type{margin-top:0}
+
+.ex{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:18px 22px;margin:20px 0}
+.ex .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:7px;font-weight:600}
+.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+details{margin-top:12px;border-top:1px dashed var(--rule);padding-top:12px}
+details summary{cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--blue);list-style:none;user-select:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"\25b8\a0";display:inline-block}
+details[open] summary::before{content:"\25be\a0"}
+details .body{margin-top:12px}
+details .body p:last-child,details .body ol:last-child,details .body ul:last-child{margin-bottom:0}
+
+.callout{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0;margin:26px 0;font-size:15px;color:var(--ink2)}
+.callout strong{color:var(--ink)}
+
+/* ── 슬라이드 출처 표시 ─────────────────── */
+/* data-slide 값에서 라벨을 직접 만든다. 라벨과 앵커가 어긋날 수 없다. */
+.sec-head[data-slide],h3[data-slide]{display:flex;align-items:baseline;gap:14px}
+.sec-head[data-slide]>h2,h3[data-slide]{min-width:0}
+.sec-head[data-slide]::before,h3[data-slide]::before{
+  content:"";order:1;flex:1 1 auto;min-width:16px;height:1px;
+  background:var(--rule);align-self:center;opacity:.75}
+.sec-head[data-slide]::after,h3[data-slide]::after{
+  content:"슬라이드 " attr(data-slide) "쪽";order:2;flex:none;
+  font-family:var(--mono);font-size:10px;letter-spacing:.05em;
+  color:var(--ink3);white-space:nowrap;align-self:center}
+html[data-lang="en"] .sec-head[data-slide]::after,
+html[data-lang="en"] h3[data-slide]::after{content:"slide " attr(data-slide)}
+@media(max-width:900px){
+  .sec-head[data-slide]::before,h3[data-slide]::before{min-width:10px}
+  .sec-head[data-slide]::after,h3[data-slide]::after{font-size:9.5px}
+}
+
+figure{margin:28px 0;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:13px;color:var(--ink2);margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);line-height:1.6}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.mini{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.mini .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink2);text-align:center;margin-top:8px;line-height:1.4}
+.mini svg{display:block;width:100%;height:auto}
+/* 이 과목 도해는 블록도와 흐름도다. 세리프를 쓰면 도면이 아니라 논문처럼 보인다. */
+.svgtxt{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svglab{font-family:var(--mono);font-size:11px;fill:var(--ink2)}
+.svgnum{font-family:var(--mono);font-size:13px;font-weight:600}
+
+/* ── 용어 뜯어보기 ────────────────────────────────────────────────
+   이 노트의 핵심 장치. 개념이 어려운 게 아니라 그 말이 어느 세계의 말인지
+   몰라서 막히는 걸 푼다. 기본은 펼쳐둔다(open). 모르는 사람에게 보이지
+   않으면 의미가 없기 때문이다. 대신 접을 수 있다. */
+.jargon{margin:18px 0;border:1px dashed var(--rule);border-radius:8px;background:var(--chip)}
+.jargon>summary{cursor:pointer;list-style:none;padding:9px 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:8px;user-select:none;border-top:none;padding-top:9px}
+.jargon>summary::-webkit-details-marker{display:none}
+.jargon>summary::before{content:"\25be";font-size:9px;display:inline-block;transition:transform .15s}
+.jargon:not([open])>summary::before{transform:rotate(-90deg)}
+.jargon>summary:hover{color:var(--ink2)}
+.jargon{border-top:1px dashed var(--rule);padding-top:0}
+.jargon .body{padding:2px 16px 14px;font-size:14px;color:var(--ink2);line-height:1.7;margin-top:0}
+.jargon .body>*:first-child{margin-top:0}
+.jargon .body>*:last-child{margin-bottom:0}
+.jargon .parts{width:100%;border-collapse:collapse;margin:8px 0}
+.jargon .parts td{padding:6px 12px 6px 0;vertical-align:top;border-bottom:1px solid var(--rule);font-size:13.5px}
+.jargon .parts tr:last-child td{border-bottom:0}
+.jargon .parts td:first-child{white-space:nowrap;width:1%;color:var(--ink3);padding-right:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:9px}
+@media(max-width:900px){.jargon .parts td:first-child{white-space:normal}}
+
+/* ── 인터랙티브 도구 ────────────────────── */
+.play{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px;margin:28px 0}
+.plab{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin:20px 0 9px}
+.plab:first-child{margin-top:0}
+.qrow{border:1px solid var(--rule);border-radius:8px;padding:13px 15px;margin-bottom:9px;background:var(--paper);transition:.15s}
+.qrow.ok{border-color:var(--green);background:rgba(var(--green-rgb),.06)}
+.qrow.no{border-color:var(--amber);background:var(--amber-bg)}
+.qrow .q{font-size:14.5px;line-height:1.55;margin-bottom:10px}
+.qrow .opts{display:flex;flex-wrap:wrap;gap:6px}
+.qrow .opts button{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:6px 11px;background:var(--card);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer;transition:.13s}
+.qrow .opts button:hover:not(:disabled){border-color:var(--sel);color:var(--sel);background:var(--sel-soft)}
+.qrow .opts button:disabled{cursor:default;opacity:.5}
+.qrow .opts button.pick{opacity:1}
+.qrow .opts button.right{border-color:var(--green);color:var(--green);background:rgba(var(--green-rgb),.1);font-weight:600;opacity:1}
+.qrow .opts button.wrong{border-color:var(--amber);color:var(--amber);background:rgba(var(--amber-rgb),.12);font-weight:600;opacity:1}
+.qrow .why{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule);font-size:13.5px;color:var(--ink2);line-height:1.6;display:none}
+.qrow.done .why{display:block}
+.score{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink2);margin-bottom:14px;padding:9px 13px;background:var(--chip);border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.score button{font-family:var(--mono);font-size:11px;padding:5px 10px;background:var(--card);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer}
+.score button:hover{border-color:var(--sel);color:var(--sel)}
+.presets{display:flex;flex-wrap:wrap;gap:7px}
+.presets button{font-family:var(--sans);font-size:12.5px;padding:7px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer;transition:.13s}
+.presets button:hover{border-color:var(--sel);color:var(--sel);background:var(--sel-soft)}
+.presets button.act{border-color:var(--green);color:var(--green);background:rgba(var(--green-rgb),.06);font-weight:600}
+.verdict{border-radius:8px;padding:15px 18px;font-size:14.5px;line-height:1.65}
+.verdict.ok{background:rgba(var(--green-rgb),.08);border:1px solid rgba(var(--green-rgb),.3);color:var(--green-deep)}
+.verdict.bad{background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-deep)}
+.verdict .hd{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:8px}
+.verdict strong{font-weight:700}
+#tbsvg [data-part]{transition:opacity .22s ease}
+@media(prefers-reduced-motion:reduce){#tbsvg [data-part]{transition:none}}
+.hintline{font-size:13px;color:var(--ink2);margin-top:16px;line-height:1.6;border-top:1px solid var(--rule);padding-top:13px}
+/* 애니메이션 슬라이더. 덱이 같은 그림을 여러 장에 걸쳐 움직이는 구간을 한 자리에서 밟아본다. */
+/* 마크업 규약과 동작은 anim.js 가 단일 출처다. 스크립트가 없으면 첫 프레임만 보이고 막대가 안 생긴다. */
+.anim [data-f]{display:none}
+.anim [data-f~="0"]{display:revert}
+.anim.js-anim [data-f]{display:none}
+.anim.js-anim [data-f].on{display:revert}
+.anim:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.animbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px;padding-top:15px;border-top:1px solid var(--rule)}
+.animbar button{font-family:var(--mono);font-size:12px;line-height:1.2;padding:8px 11px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer;transition:.13s}
+.animbar button:hover:not(:disabled){border-color:var(--sel);color:var(--sel);background:var(--sel-soft)}
+.animbar button:disabled{opacity:.35;cursor:default}
+.animbar .animplay{width:104px;min-width:0;text-align:center;white-space:nowrap}
+.animrange{flex:1 1 110px;min-width:0;accent-color:var(--blue);height:22px;cursor:pointer}
+.animstep{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;color:var(--ink3);flex:none;width:68px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.animcap{margin-top:15px;background:var(--paper);border-left:3px solid var(--ink);border-radius:0 7px 7px 0;padding:13px 16px;font-size:14px;line-height:1.65;color:var(--ink2)}
+.animcap[data-src]::before{content:"슬라이드 " attr(data-src) "쪽";display:block;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+html[data-lang="en"] .animcap[data-src]::before{content:"slide " attr(data-src)}
+@media(prefers-reduced-motion:reduce){.animbar button{transition:none}}
+
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px}
+@media(max-width:900px){table{display:block;max-width:100%;overflow-x:auto}}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:500}
+td.hd{font-weight:650;color:var(--ink)}
+
+footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:28px;margin-top:20px;font-size:13.5px;color:var(--ink3);line-height:1.7}
+footer a{color:var(--blue)}
+/* 본문 링크. 규칙이 없으면 브라우저 기본 남색이 나오고 다크모드에서 묻는다. */
+main a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(var(--blue-rgb),.4)}
+main a:hover{border-bottom-color:var(--blue);background:rgba(var(--blue-rgb),.09)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ── 테마 토글 ──────────────────────────── */
+.theme-btn{position:fixed;left:16px;bottom:16px;z-index:70;
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  padding:7px 11px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--card);color:var(--ink2);cursor:pointer;
+  box-shadow:0 1px 6px var(--shadow);transition:.13s}
+.theme-btn:hover{border-color:var(--sel);color:var(--sel)}
+@media(max-width:900px){.theme-btn{left:10px;bottom:10px;font-size:10.5px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.theme-btn{transition:none}}
+
+/* ── 언어 전환 ──────────────────────────── */
+/* 언어 표시는 어떤 규칙보다 우선해야 한다. 더 구체적인 선택자가 display 를 되살린다. */
+html[data-lang="ko"] [lang="en"]{display:none!important}
+html[data-lang="en"] [lang="ko"]{display:none!important}
+.lang-btn{position:fixed;left:16px;bottom:56px;z-index:70;
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  padding:7px 11px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--card);color:var(--ink2);cursor:pointer;
+  box-shadow:0 1px 6px var(--shadow);transition:.13s}
+.lang-btn:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:900px){.lang-btn{left:10px;bottom:46px;font-size:10.5px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.lang-btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">CEN 598 &middot; Advanced Digital Design and Verification &middot; Aman Arora</div>
+  <h1 class="title">Lecture 20<br>Case study: SoC verification</h1>
+  <p class="subtitle" lang="ko">SoC 검증을 <strong>unit, subsystem, full chip</strong> 으로 나누고 아래층의 agent 를 위층에서 다시 쓴다. full chip 을 빠르게 하는 <strong>headless 와 trick box</strong>, 그리고 boot, security, connectivity, CDC, power, analog, gate sim, 끝내는 기준.</p>
+  <p class="subtitle" lang="en">SoC verification split into <strong>unit, subsystem and full chip</strong>, with lower-level agents reused higher up; <strong>headless sims and the trick box</strong> to make full chip fast; then boot, security, connectivity, CDC, power, analog, gate sims and when you're done.</p>
+  <div class="meta" lang="ko">
+    <span class="chip hot">빠른 읽기 판</span>
+    <span class="chip"><a href="L20-soc-verification.html">자세한 판 보기</a></span>
+    <span class="chip dim">외부 강사 Brendan Donahe</span>
+  </div>
+  <div class="meta" lang="en">
+    <span class="chip hot">Quick read</span>
+    <span class="chip"><a href="L20-soc-verification.html">Full version</a></span>
+    <span class="chip dim">guest speaker Brendan Donahe</span>
+  </div>
+  <a class="backlink" href="../index.html" lang="ko">&larr; 강의 목록으로</a>
+  <a class="backlink" href="../index.html" lang="en">&larr; All lectures</a>
+</header>
+<nav class="toc">
+  <div class="mini-head">
+    <a class="back" href="../index.html" lang="ko">&larr; 강의 목록</a>
+    <a class="back" href="../index.html" lang="en">&larr; All lectures</a>
+    <div class="mod">Lecture 20</div>
+    <div class="name">Case study: SoC verification</div>
+  </div>
+  <p class="toc-h" lang="ko">목차</p>
+  <p class="toc-h" lang="en">Contents</p>
+  <a href="#q1"><span class="n">1</span><span lang="ko">결론부터</span><span lang="en">The short version</span></a>
+  <a href="#q2"><span class="n">2</span><span lang="ko">세 층과 재사용</span><span lang="en">Three levels and reuse</span></a>
+  <a href="#q3"><span class="n">3</span><span lang="ko">Full chip: 무엇을, 어떻게</span><span lang="en">Full chip: what and how</span></a>
+  <a href="#q4"><span class="n">4</span><span lang="ko">효율과 top level bench</span><span lang="en">Efficiency and the top-level bench</span></a>
+  <a href="#q5"><span class="n">5</span><span lang="ko">Full chip 에만 있는 검사</span><span lang="en">Checks only full chip has</span></a>
+  <a href="#q6"><span class="n">6</span><span lang="ko">끝내기</span><span lang="en">Finishing</span></a>
+  <a href="#q7"><span class="n">7</span><span lang="ko">시험에 나올 것</span><span lang="en">What shows up on the quiz</span></a>
+</nav>
+
+<main>
+
+<section id="q1">
+  <div class="sec-head"><span class="sec-num">1</span><h2 lang="ko">결론부터</h2><h2 lang="en">The short version</h2></div>
+  <p lang="ko">11/18 (수) 외부 강사 Brendan Donahe 의 case study 다. 28년 경력의 대부분이 verification 이고 IBM, Motorola, Conexant, NVIDIA 와 startup 다섯 곳에서 verification lead 를 했다(발표자 노트). 덱은 34쪽 PDF 이고 발표자 노트는 별도 PDF 로 일부 쪽에만 있다.</p>
+  <p lang="en">A case study by guest speaker Brendan Donahe, Wednesday 11/18: 28 years, mostly verification, at IBM, Motorola, Conexant, NVIDIA and as verification lead at five startups (speaker notes). The deck is a 34-slide PDF; speaker notes come as a separate PDF and cover only some slides.</p>
+  <p lang="ko"><strong>하나만 고르면 세 층과 재사용이다.</strong> SoC 검증을 unit, subsystem, full chip 으로 나누고, 아래층의 active agent 를 위층에서 passive monitor 로 다시 쓴다. 그다음은 full chip 을 빠르게 만드는 <strong>headless</strong> 와 C 코드가 bench 와 말하는 <strong>trick box</strong> 다. 자세한 판은 <a href="L20-soc-verification.html">여기</a>이고, 각 항목 끝의 링크가 그 절로 간다.</p>
+  <p lang="en"><strong>If you take one thing, take the three levels and reuse:</strong> split SoC verification into unit, subsystem and full chip, and reuse lower-level active agents as passive monitors higher up. Next come <strong>headless</strong> sims, which make full chip fast, and the <strong>trick box</strong>, through which C code talks to the bench. The full version is <a href="L20-soc-verification.html">here</a>; the link at the end of each item goes to its section.</p>
+</section>
+
+<section id="q2">
+  <div class="sec-head"><span class="sec-num">2</span><h2 lang="ko">세 층과 재사용</h2><h2 lang="en">Three levels and reuse</h2></div>
+  <ul>
+    <li lang="ko"><strong>3~4쪽 세 층</strong>: unit(주변장치 하나, intra-unit bug), subsystem(같은 bus fabric 의 묶음, inter-unit bug), full chip(SoC 전체, inter-subsystem bug). 위로 갈수록 sim 시간과 debug 복잡도는 High, randomization 은 Low, reuse 는 High. 4쪽 표의 색은 크기가 아니라 좋고 나쁨이다 (<a href="L20-soc-verification.html#s1">01</a>)</li>
+    <li lang="en"><strong>Slides 3 to 4, three levels</strong>: unit (one peripheral, intra-unit bugs), subsystem (a group on one bus fabric, inter-unit bugs), full chip (the whole SoC, inter-subsystem bugs). Going up, sim time and debug complexity go High, randomization Low, reuse High; slide 4's colours mean good or bad, not size (<a href="L20-soc-verification.html#s1">§01</a>)</li>
+    <li lang="ko"><strong>Reuse Potential 의 함정</strong>: unit 이 Low 인 것은 unit 의 agent 가 재사용 안 된다는 뜻이 아니다. 13쪽과 맞추면 "그 층이 아래층의 것을 가져다 쓸 여지" 로 읽힌다. unit 은 주고 full chip 은 받는다</li>
+    <li lang="en"><strong>The Reuse Potential trap</strong>: unit being Low doesn't mean unit agents aren't reused. Matching slide 13, read it as "room for that level to borrow from below": units give, full chip receives</li>
+    <li lang="ko"><strong>"top level" 의 크기</strong>: Lecture 15 의 top level 은 CPU 하나, 이 강의의 top level 은 칩 전체. "무엇의 top 인가" 부터 묻는다</li>
+    <li lang="en"><strong>The size of "top level"</strong>: Lecture 15's top level is one CPU; this lecture's is the whole chip. Ask "top of what?" first</li>
+    <li lang="ko"><strong>5~7쪽 unit</strong>: bench 를 따로 짤 값어치가 있는 가장 작은 module. reference model, 높은 random(내용과 지연), 짧은 debug, "How can I break it?". 사 온 IP 는 verification collateral 을 공부하고 <strong>configuration 과 connectivity</strong> 에 집중, 검증 대부분은 subsystem 과 full chip 에서 (<a href="L20-soc-verification.html#s2">02</a>)</li>
+    <li lang="en"><strong>Slides 5 to 7, unit</strong>: the smallest module worth its own bench; reference models, heavy randomization (content and delay), short debug, "How can I break it?". For bought IP, study the verification collateral and focus on <strong>configuration and connectivity</strong>; most verification at subsystem and full chip (<a href="L20-soc-verification.html#s2">§02</a>)</li>
+    <li lang="ko"><strong>8쪽 unit testbench</strong>: interface 마다 Active Agent / BFM 하나(sequencer, driver, monitor), 둘의 monitor 가 scoreboard 로. monitor 안의 protocol checker 는 "말하는 법", scoreboard 는 "말한 내용" 을 본다. 이 덱은 agent 와 BFM 을 같은 칸에 쓴다 (<a href="L20-soc-verification.html#s3">03</a>)</li>
+    <li lang="en"><strong>Slide 8, unit testbench</strong>: one Active Agent / BFM per interface (sequencer, driver, monitor), both monitors feeding a scoreboard. Protocol checkers in the monitor judge how things were said, the scoreboard what was said. This deck puts agent and BFM in one box (<a href="L20-soc-verification.html#s3">§03</a>)</li>
+    <li lang="ko"><strong>9~11쪽 subsystem</strong>: 바깥 interface 는 active agent, 내부 interface 는 unit bench 에서 가져온 <strong>passive agent</strong> 가 엿본다. 이어진 곳의 stimulus 는 다른 unit 이 낸다. passive monitor 는 이론상 조용하지만 지연이 달라지는 경계의 bug 를 잡고 debug 범위를 좁힌다 (<a href="L20-soc-verification.html#s4">04</a>)</li>
+    <li lang="en"><strong>Slides 9 to 11, subsystem</strong>: active agents on outer interfaces; <strong>passive agents</strong> carried over from unit benches watch internal ones, where the stimulus comes from another unit. Passive monitors are quiet in theory but catch bugs at boundaries where timing shifts, and narrow down debug (<a href="L20-soc-verification.html#s4">§04</a>)</li>
+    <li lang="ko"><strong>12쪽 실제 예</strong>: 사내 AXI fabric, EBI, SRAM 을 검증하려고 CPU 둘과 DMA 자리에 <strong>AXI agent BFM</strong> 셋을 붙였다. C 나 DMA 설정으로는 쉽게 못 만드는 stressful transaction 을 흘리기 위해서다. XIP 는 eXecute-In-Place, EBI 의 풀네임은 슬라이드에 없다</li>
+    <li lang="en"><strong>Slide 12, a real one</strong>: to verify an in-house AXI fabric, EBI and SRAM, three <strong>AXI agent BFMs</strong> replace two CPUs and a DMA, to drive stressful transactions C code or DMA setup couldn't easily make. XIP is eXecute-In-Place; EBI isn't expanded on the slides</li>
+  </ul>
+</section>
+
+<section id="q3">
+  <div class="sec-head"><span class="sec-num">3</span><h2 lang="ko">Full chip: 무엇을, 어떻게</h2><h2 lang="en">Full chip: what and how</h2></div>
+  <ul>
+    <li lang="ko"><strong>13쪽</strong>: SoC 전체가 DUT, 칩 밖은 device model BFM(XTAL, 메모리, 주변장치)이나 loop-back. 마음가짐은 처음 <strong>"make it work"</strong>, 나중에 "break it" (<a href="L20-soc-verification.html#s5">05</a>)</li>
+    <li lang="en"><strong>Slide 13</strong>: the whole SoC is the DUT; off-chip is device model BFMs (XTAL, memories, peripherals) or loop-backs. Mentality: <strong>"make it work"</strong> first, "break it" later (<a href="L20-soc-verification.html#s5">§05</a>)</li>
+    <li lang="ko"><strong>14쪽 두드릴 것</strong>: clock, reset, 주변장치 enable/disable, 모든 master(initiator)와 slave(responder) 사이의 연결(bus, interrupt/DMA request/event/trigger, pad 를 지나 칩 핀까지, pinmux), power-up, boot, reset 순서. 절반 이상이 연결이다</li>
+    <li lang="en"><strong>Slide 14, what to exercise</strong>: clocks, resets, peripheral enable/disable, connectivity between all masters (initiators) and slaves (responders) (buses; interrupt/DMA request/event/trigger; through pads to chip pins; pinmux), power-up, boot and reset sequences. More than half is connectivity</li>
+    <li lang="ko"><strong>15쪽 testbench</strong>: 칩 핀 쪽은 active, 내부 bus 쪽은 passive bus monitor, 그 사이에 scoreboard. 내부 bus 는 이제 진짜 CPU 가 흔든다</li>
+    <li lang="en"><strong>Slide 15, testbench</strong>: active on chip pins, passive bus monitors on the internal bus, a scoreboard between them; the real CPU now drives the internal bus</li>
+    <li lang="ko"><strong>16쪽 directed</strong>: CPU 위의 C/assembly, reset 과 boot 시나리오, use-case, unit 전문가가 모은 주변장치 <strong>"driver" library</strong>(UVM driver 가 아니라 C 함수 묶음), 약하게 randomize, self-checking (<a href="L20-soc-verification.html#s6">06</a>)</li>
+    <li lang="en"><strong>Slide 16, directed</strong>: C/assembly on the CPU, reset and boot scenarios, use-cases, a peripheral <strong>"driver" library</strong> from unit experts (C functions, not a UVM driver), lightly randomized, self-checking (<a href="L20-soc-verification.html#s6">§06</a>)</li>
+    <li lang="ko"><strong>17쪽 random</strong>: random master transaction 은 칩을 쓸모없는 상태로 빠뜨릴 수 있어 조심. golden result 없는 BFM sequence 는 model 이 필요. 가장 좋은 system level random 은 <strong>지연(backpressure)과 clock jitter</strong>, 곧 내용이 아니라 타이밍</li>
+    <li lang="en"><strong>Slide 17, random</strong>: random master transactions can strand the chip in useless states, so be careful; BFM sequences without a golden result need a model; the best system-level randomization is <strong>delays (backpressure) and clock jitter</strong>: timing, not content</li>
+  </ul>
+</section>
+
+<section id="q4">
+  <div class="sec-head"><span class="sec-num">4</span><h2 lang="ko">효율과 top level bench</h2><h2 lang="en">Efficiency and the top-level bench</h2></div>
+  <ul>
+    <li lang="ko"><strong>18쪽</strong>: RTL master 대신 BFM(headless), 중요한 bus interface 의 transaction log, 일관된 debug 메시지, <strong>build once / sim many</strong>(compile 한 번, test 와 seed 를 바꿔 여러 번) (<a href="L20-soc-verification.html#s7">07</a>)</li>
+    <li lang="en"><strong>Slide 18</strong>: BFMs instead of RTL masters (headless), transaction logs at critical bus interfaces, consistent debug messages, <strong>build once / sim many</strong> (compile once, run many tests and seeds) (<a href="L20-soc-verification.html#s7">§07</a>)</li>
+    <li lang="ko"><strong>19쪽 headless</strong>: BFM 이 CPU 나 DMA 같은 master 를 대신하고 RTL master 는 reset 에 묶는다. <code>&#96;ifdef</code> 로, 또는 실행 중 XMR 과 force 로. CPU 를 돌리는 것보다 훨씬 빠르다. 대신 CPU 자체(boot, interrupt 반응)는 못 본다. C 는 CPU 용으로도 시뮬레이터 host 용으로도 compile 되니 portable stimulus 가 된다</li>
+    <li lang="en"><strong>Slide 19, headless</strong>: a BFM stands in for a master such as the CPU or DMA and the RTL master is held in reset, via <code>&#96;ifdef</code> or at run time with XMRs and force. Much faster than simulating a CPU, but the CPU itself (boot, interrupt response) goes unseen. C compiles for the CPU or the simulator host, which makes stimulus portable</li>
+    <li lang="ko"><strong>20쪽 trick box</strong>: C 코드가 bench 와 말하는 memory-mapped register 묶음, 대개 XMR 로 잇는다. printf(putch 나 pointer), 칩 밖 monitor/checker/stimulus 설정, error code, PASS/FAIL 과 시뮬레이션 끝내기. Lecture 15 의 trickbox 와 같은 물건이다</li>
+    <li lang="en"><strong>Slide 20, trick box</strong>: memory-mapped registers through which C code talks to the bench, usually wired by XMR: printf (putch or a pointer), configuring off-chip monitors/checkers/stimulus, error codes, PASS/FAIL and ending the sim. The same thing as Lecture 15's trickbox</li>
+    <li lang="ko"><strong>21~22쪽 security, boot ROM</strong>: root of trust / chain of trust, key 보호, 권한 없는 접근에 bus error, secure boot 와 TrustZone 식 bus 신호, <strong>negative testing</strong>, post-silicon 공격. boot ROM coverage 는 <strong>PC 를 log 로 남겨 disassembly 와 맞춘다</strong>. RTL code coverage 와 다르다 (<a href="L20-soc-verification.html#s8">08</a>)</li>
+    <li lang="en"><strong>Slides 21 to 22, security and boot ROM</strong>: root/chain of trust, protecting keys, bus errors on unprivileged access, secure boot with TrustZone-style bus signalling, <strong>negative testing</strong>, post-silicon attacks. Boot ROM coverage comes from <strong>logging the PC and matching it to the disassembly</strong>, not RTL code coverage (<a href="L20-soc-verification.html#s8">§08</a>)</li>
+    <li lang="ko"><strong>23~24쪽 top level bench</strong>: UVM 밖의 SV 부품. XTAL, Reset, Trick Box(XMR, reset 과 device model 조정), Serial/HDMI/Memory model(pad 를 지나), loop-back, CPU BFM, PC Monitor, Preloader(code, data image, random non-X data) (<a href="L20-soc-verification.html#s9">09</a>)</li>
+    <li lang="en"><strong>Slides 23 to 24, top-level bench</strong>: SV parts outside UVM: XTAL, Reset, Trick Box (XMR; controls reset and the device models), Serial/HDMI/Memory models (through pads), loop-back, CPU BFM, PC Monitor, Preloader (code and data images, random non-X data) (<a href="L20-soc-verification.html#s9">§09</a>)</li>
+  </ul>
+</section>
+
+<section id="q5">
+  <div class="sec-head"><span class="sec-num">5</span><h2 lang="ko">Full chip 에만 있는 검사</h2><h2 lang="en">Checks only full chip has</h2></div>
+  <ul>
+    <li lang="ko"><strong>25~26쪽 connectivity</strong>: full chip 검증의 상당 부분이 연결 확인. formal 의 <strong>connectivity app</strong>, 또는 양끝 일치 assertion <strong>AND toggle coverage</strong>(선이 안 움직이면 0 == 0 으로 통과해 버린다). XMR(OOMR, hierarchical reference)은 gate sim 으로 잘 안 간다 (<a href="L20-soc-verification.html#s10">10</a>)</li>
+    <li lang="en"><strong>Slides 25 to 26, connectivity</strong>: much of full chip verification is checking connections: the formal <strong>connectivity app</strong>, or a both-ends-match assertion <strong>AND toggle coverage</strong> (a wire that never moves passes as 0 == 0). XMRs (OOMRs, hierarchical references) don't carry well into gate sims (<a href="L20-soc-verification.html#s10">§10</a>)</li>
+    <li lang="ko"><strong>27쪽 CDC</strong>: 정적 1-bit 설정은 기능만 확인. handshake 나 qualified multi-bit 은 극단 clock 비, edge jitter, backpressure cover. FIFO 는 거기에 full 과 empty 양쪽 backpressure. CDC 도구 대부분은 "glorified linters" (<a href="L20-soc-verification.html#s11">11</a>)</li>
+    <li lang="en"><strong>Slide 27, CDC</strong>: a static 1-bit setting, just check its function; handshakes or qualified multi-bit, extreme clock ratios, edge jitter, cover backpressure; FIFOs, plus backpressure from both full and empty. Most CDC tools are "glorified linters" (<a href="L20-soc-verification.html#s11">§11</a>)</li>
+    <li lang="ko"><strong>28쪽 power</strong>: level shifter, isolation cell 은 synthesis 가 넣는다. UPF/CPF 로 module 을 끄고 X 를 내게 해서 isolation 을 확인. 이어진 쌍의 on/off 조합 전부</li>
+    <li lang="en"><strong>Slide 28, power</strong>: synthesis inserts level shifters and isolation cells; UPF/CPF shuts modules off to drive X and check isolation, over every on/off combination of connected pairs</li>
+    <li lang="ko"><strong>29쪽 analog</strong>: PLL, DAC, ADC, PHY, pad 의 model 은 얼마나 정확한가(PLL lock 시간을 줄여 두기도). DMS(wreal) 는 빠르고, AMS(SPICE 동시) 는 정확하다. RTL 의 VCD 를 SPICE 에서 다시 틀 수도 있다</li>
+    <li lang="en"><strong>Slide 29, analog</strong>: how accurate are the PLL, DAC, ADC, PHY and pad models (PLL lock time may be shortened)? DMS (wreal) is fast, AMS (simultaneous SPICE) accurate; RTL VCDs can also be played back in SPICE</li>
+    <li lang="ko"><strong>30쪽 gate sim</strong>: 잘못되거나 빠진 timing constraint 의 <strong>마지막 방어선</strong>. unit delay 대 SDF, process corner(silicon, 전압, 온도). RTL 보다 느리니 build once / sim many 가 결정적 (<a href="L20-soc-verification.html#s12">12</a>)</li>
+    <li lang="en"><strong>Slide 30, gate sims</strong>: the <strong>last line of defence</strong> for wrong or missing timing constraints; unit delay vs SDF; process corners (silicon, voltage, temperature). Slower than RTL, so build once / sim many is critical (<a href="L20-soc-verification.html#s12">§12</a>)</li>
+  </ul>
+</section>
+
+<section id="q6">
+  <div class="sec-head"><span class="sec-num">6</span><h2 lang="ko">끝내기: bug rate, coverage, assertion, 생성</h2><h2 lang="en">Finishing: bug rate, coverage, assertions, generation</h2></div>
+  <ul>
+    <li lang="ko"><strong>31쪽 bug rate</strong>: 누적 bug 곡선은 초반에 가파르고 점점 평평해야 정상. 관행: <strong>design freeze 전 2 주 동안 새 logic bug 0</strong> (<a href="L20-soc-verification.html#s13">13</a>)</li>
+    <li lang="en"><strong>Slide 31, bug rate</strong>: the cumulative bug curve should be steep early and flatten. Practice: <strong>no new logic bugs in the two weeks before design freeze</strong> (<a href="L20-soc-verification.html#s13">§13</a>)</li>
+    <li lang="ko"><strong>32쪽 coverage</strong>: toggle, condition, block, FSM extraction(flop 과 case 로 뻔히 짰을 때), functional, assertion. <strong>Necessary but not sufficient!</strong> DB 는 unit, subsystem 에서 top 으로, formal 에서도 옮겨 합친다</li>
+    <li lang="en"><strong>Slide 32, coverage</strong>: toggle, condition, block, FSM extraction (if coded with an obvious flop and case), functional, assertions. <strong>Necessary but not sufficient!</strong> DBs carry from unit and subsystem to top level, and from formal</li>
+    <li lang="ko"><strong>33쪽 assertion</strong>: 가능하면 <strong>SV bind</strong> 로(RTL 을 안 건드리고 module 이름에 붙어 층을 따라간다), macro 로 일관되게, coverage report 에도 잡힌다 (<a href="L20-soc-verification.html#s14">14</a>)</li>
+    <li lang="en"><strong>Slide 33, assertions</strong>: via <strong>SV bind</strong> where possible (no RTL edits, attached to the module name so they follow it up the levels), macros for consistency, and they show in the coverage report (<a href="L20-soc-verification.html#s14">§14</a>)</li>
+    <li lang="ko"><strong>34쪽 correct-by-design</strong>: software 가 접근하는 register 를 한 출처에서 생성하면 C, assembly, define, 문서가 늘 설계와 맞는다. 신호 묶음은 struct 와 interface 로</li>
+    <li lang="en"><strong>Slide 34, correct-by-design</strong>: generate software-accessible registers from one source and the C, assembly, defines and docs always match the design; pass signal bundles as structs and interfaces</li>
+  </ul>
+  <div class="trap">
+    <span class="tag"><span lang="ko">함정 &middot; coverage 100% 와 "끝났다"</span><span lang="en">Trap &middot; 100% coverage vs "done"</span></span>
+    <p lang="ko">coverage 는 "가 봤나" 를 재고 "맞았나" 는 checker 가 말한다. 그래서 31쪽의 bug rate 와 32쪽의 coverage 를 같이 본다. 사흘 전에 logic bug 가 나왔다면 coverage 가 다 찼어도 아직 freeze 하지 않는다.</p>
+    <p lang="en">Coverage measures "did we go there?"; "was it right?" is the checkers' call. So read slide 31's bug rate and slide 32's coverage together: if a logic bug turned up three days ago, don't freeze yet even with full coverage.</p>
+  </div>
+</section>
+
+<section id="q7">
+  <div class="sec-head"><span class="sec-num">7</span><h2 lang="ko">시험에 나올 것</h2><h2 lang="en">What shows up on the quiz</h2></div>
+  <ul>
+    <li lang="ko">4쪽 표의 값, 특히 full chip 의 Randomization Low 와 Reuse High</li>
+    <li lang="en">Slide 4's values, especially full chip's Randomization Low and Reuse High</li>
+    <li lang="ko">unit 의 정의, 사 온 IP 에서 집중할 것(configuration, connectivity)</li>
+    <li lang="en">The definition of a unit; what to focus on for bought IP (configuration, connectivity)</li>
+    <li lang="ko">subsystem 에서 agent 를 passive 로 쓰는 이유, 이어진 곳의 stimulus 출처</li>
+    <li lang="en">Why agents go passive at subsystem; where stimulus at internal joins comes from</li>
+    <li lang="ko">full chip 의 두드릴 것 목록과 마음가짐의 순서(make it work, 그다음 break it)</li>
+    <li lang="en">Full chip's list of things to exercise and the order of mentalities (make it work, then break it)</li>
+    <li lang="ko">system level random 의 좋은 예(지연, clock jitter)</li>
+    <li lang="en">Good system-level randomization (delays, clock jitter)</li>
+    <li lang="ko">headless 의 정의와 두 구현, trick box 의 쓰임</li>
+    <li lang="en">Headless sims and their two implementations; the trick box's uses</li>
+    <li lang="ko">boot ROM coverage 를 재는 법(PC log + disassembly)</li>
+    <li lang="en">Measuring boot ROM coverage (PC log + disassembly)</li>
+    <li lang="ko">connectivity assertion 에 toggle coverage 가 왜 같이 필요한가, XMR 과 gate sim</li>
+    <li lang="en">Why toggle coverage must accompany a connectivity assertion; XMRs and gate sims</li>
+    <li lang="ko">CDC 종류별 두드리는 법, UPF/CPF 와 isolation, DMS 대 AMS</li>
+    <li lang="en">How to exercise each CDC type; UPF/CPF and isolation; DMS vs AMS</li>
+    <li lang="ko">gate sim 이 마지막 방어선인 이유, unit delay 대 SDF</li>
+    <li lang="en">Why gate sims are the last line of defence; unit delay vs SDF</li>
+    <li lang="ko">design freeze 전 2 주 규칙, "Necessary but not sufficient"</li>
+    <li lang="en">The two-weeks-before-freeze rule; "Necessary but not sufficient"</li>
+    <li lang="ko">SV bind 와 correct-by-design 의 register 생성</li>
+    <li lang="en">SV bind and register generation for correct-by-design</li>
+  </ul>
+  <p lang="ko">직접 풀어 보는 문제 14개(어느 층, 어느 방법)는 <a href="L20-soc-verification.html#s15">자세한 판 15절</a>에 있다. 다음 강의는 <strong>Lecture 21, Formal verification overview</strong>(11/25, Amin Rezai)다.</p>
+  <p lang="en">Fourteen hands-on questions (which level, which method) are in <a href="L20-soc-verification.html#s15">§15 of the full version</a>. Next is <strong>Lecture 21, Formal verification overview</strong> (11/25, Amin Rezai).</p>
+</section>
+
+<footer>
+  <span lang="ko">CEN 598 / CSE 598 / CSE 494 Advanced Digital Design and Verification &middot; Lecture 20 개인 학습 노트 (빠른 읽기 판)<br>
+  강의: Aman Arora, Arizona State University &middot; Fall 2026 &middot; 이 강의의 발표자: Brendan Donahe &middot; <a href="https://adventlab.notion.site/addv-fall2026-website">강의 사이트</a><br>
+  이 노트 본문은 수강생이 강의 슬라이드를 재구성하고 보충해 만든 개인 학습 자료이며, 공식 강의 자료가 아닙니다.<br>
+  강의 슬라이드의 저작권은 Aman Arora 교수와 Arizona State University에 있습니다.</span><span lang="en">CEN 598 / CSE 598 / CSE 494 Advanced Digital Design and Verification &middot; Lecture 20 personal study notes (quick read)<br>
+  Course: Aman Arora, Arizona State University &middot; Fall 2026 &middot; guest speaker for this lecture: Brendan Donahe &middot; <a href="https://adventlab.notion.site/addv-fall2026-website">course website</a><br>
+  These notes were written by a student who reorganised and expanded the lecture slides. They are not official course material.<br>
+  Copyright in the lecture slides belongs to Professor Aman Arora and Arizona State University.</span>
+</footer>
+
+</main>
+</div>
+
+<script>
+// 큰 제목이 화면에서 사라지면 목차 위 미니 헤더를 띄운다.
+(function () {
+  var title = document.querySelector('header.top h1.title');
+  var mini = document.querySelector('nav.toc .mini-head');
+  if (!title || !mini || !window.IntersectionObserver) return;
+  new IntersectionObserver(function (es) {
+    mini.classList.toggle('on', !es[0].isIntersecting);
+  }, { threshold: 0 }).observe(title);
+})();
+</script>
+<button class="lang-btn" type="button">English</button>
+<button class="theme-btn" type="button">☾ 다크</button>
+<script>
+// 테마 토글. 기본은 OS 설정을 따르고, 누르면 그 반대로 고정한다.
+// 저장하지 않으므로 페이지를 옮기면 다시 OS 설정을 따른다.
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('.theme-btn');
+  if (!btn) return;
+  var osDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  function current() {
+    return root.dataset.theme || (osDark && osDark.matches ? 'dark' : 'light');
+  }
+  function paint() {
+    var dark = current() === 'dark';
+    btn.textContent = dark ? '☀ 라이트' : '☾ 다크';
+    btn.setAttribute('aria-label', dark ? '라이트 모드로' : '다크 모드로');
+  }
+  btn.addEventListener('click', function () {
+    root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+    paint();
+  });
+  if (osDark && osDark.addEventListener) osDark.addEventListener('change', paint);
+  paint();
+})();
+</script>
+<script>
+// 언어 토글. 기본은 한국어. 저장하지 않으므로 페이지를 옮기면 한국어로 돌아간다.
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('.lang-btn');
+  if (!btn) return;
+  function paint() {
+    var en = root.dataset.lang === 'en';
+    btn.textContent = en ? '한국어' : 'English';
+    btn.setAttribute('aria-label', en ? '한국어로 보기' : 'View in English');
+    root.lang = en ? 'en' : 'ko';
+  }
+  btn.addEventListener('click', function () {
+    root.dataset.lang = root.dataset.lang === 'en' ? 'ko' : 'en';
+    paint();
+    window.dispatchEvent(new Event('langchange'));
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

@@ -34,6 +34,11 @@
 | `23_Lab5_Release` | 강의 아님 (Lab 5) |
 | `24_UVM_Review` | **19 강** |
 | `19_CPU verification` | **15 강** (Material 에 `risc-v-verification_techniques.pdf` 가 딸려 있다) |
+| `27_SoC Verification Brendan` (PDF) | **20 강** (`27_SoC Verification Brendan Notes.pdf` 는 발표자 노트판. 저장소에 안 올린다) |
+| `28_Lab6_Release` | 강의 아님 (Lab 6) |
+| `29_Formal Verification Amin` (PDF) | **21 강** (Schedule 에 Dropbox 영상도 붙어 있다) |
+| `30_Emulation_Vivek` | **22 강** |
+| `Last Day` | **23 강** (번호가 없는 파일. Review + Mock Final Exam) |
 
 강의 사이트의 Schedule 번호는 Lab 을 함께 세므로 여기 번호와 다르다.
 아래 표의 `site` 열이 그 번호다. **강의 사이트와 대조할 때만 쓴다.**
@@ -65,7 +70,7 @@
 | 20 | 27 | 11/18 | Case study: SoC verification | Brendan Donahe |
 | 21 | 29 | 11/25 | Formal verification overview | Amin Rezai |
 | 22 | 30 | 11/30 | Emulation | Vivek Tiwari |
-| 23 | 31 | 12/2 | Testing | Aman Arora |
+| 23 | 31 | 12/2 | Review + Mock Final Exam | Aman Arora | (덱 `Last Day`. 예전 이 자리의 Testing 을 대체) |
 
 ## Lab (7)
 
@@ -85,7 +90,19 @@ Lab overview 강의는 별도 노트를 만들지 않고 `LAB{N}` 공략 페이�
 
 | site | 날짜 | |
 |---|---|---|
-| 32 | 12/7 (월) | Final exam (BAC 116) |
+| 32 | 12/7 (월) 12:10-2:00 PM | Final exam (BAC 116) |
+
+## 2026-12-02 에 고친 것
+
+강의 사이트 Schedule 을 다시 긁었다.
+
+- **12/2 (수) 는 Testing 이 아니라 Review + Mock Final Exam 이다.** 덱은 번호 없는 `Last Day.pptx` 다.
+  강의 수는 그대로 23 이다. 23 강의 주제만 바뀌었다
+- **기말은 12/7 (월) 12:10-2:00 PM, BAC 116.** 시간이 새로 붙었다
+- 20 강 (SoC verification) 은 강사가 PDF 두 벌을 올렸다. 슬라이드판과 발표자 노트판 (`... Notes.pdf`, 세로 쪽) 이다.
+  저장소에는 슬라이드판만 `slides/L20-soc-verification.pdf` 로 올린다
+- 21 강 (Formal verification, Amin Rezai) 은 `29_Formal Verification Amin.pdf` 와 Dropbox 영상이 붙었다
+- Lab 6 은 개별 설명서 페이지 링크가 없다. Schedule Material 은 릴리스 덱뿐이다
 
 ## 2026-11-11 에 고친 것
 

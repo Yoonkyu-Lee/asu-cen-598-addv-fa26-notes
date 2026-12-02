@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEN 598 ADDV &middot; Lecture 23 &middot; Last Day (빠른 읽기)</title>
+<style>
+:root{
+  color-scheme:light dark;
+
+  /* 색 성분. rgba(var(--blue-rgb),.16) 형태로 농도 변형을 만든다. */
+  --ink-rgb:20,22,26;
+  --blue-rgb:18,80,196;
+  --pink-rgb:217,20,122;
+  --violet-rgb:107,47,168;
+  --green-rgb:0,132,95;
+  --amber-rgb:178,106,0;
+  --sel-rgb:75,29,140;
+  --brown-rgb:163,83,43;
+
+  --paper:#FAFAF8;
+  --card:#FFFFFF;
+  --ink:rgb(var(--ink-rgb));
+  --ink2:#565D66;
+  --ink3:#8A9099;
+  --rule:#E2E1DB;
+  --blue:rgb(var(--blue-rgb));
+  --pink:rgb(var(--pink-rgb));
+  --violet:rgb(var(--violet-rgb));
+  --green:rgb(var(--green-rgb));
+  --amber:rgb(var(--amber-rgb));
+  --amber-bg:#FDF6E9;
+  --red:#C02626;
+  --sel:rgb(var(--sel-rgb));
+
+  /* 보조 표면과 진한 변형 */
+  --amber-line:#F0E2C4;
+  --code-bg:#F0EFEA;
+  --chip:#F1F0EB;
+  --sel-soft:#F6F2FB;
+  --pink-deep:#8B0D4E;
+  --green-deep:#005A42;
+  --amber-deep:#7A4A00;
+  --violet-deep:#3B1E70;
+  --brown:rgb(var(--brown-rgb));
+  --teal:#0E7490;
+  --shadow:rgba(var(--ink-rgb),.06);
+
+  --mono:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",monospace;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,"Segoe UI Variable Text","Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,"Times New Roman",serif;
+}
+
+/* 다크 팔레트. 의미 고정 색상(Design=blue, Verification=pink, 도구=violet,
+   물리=brown, 함정=amber)은 그대로 두고 밝기만 어두운 배경에 맞게 올린다. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink-rgb:232,234,238;
+  --blue-rgb:116,164,255;
+  --pink-rgb:255,124,178;
+  --violet-rgb:192,152,247;
+  --green-rgb:74,203,158;
+  --amber-rgb:232,172,82;
+  --sel-rgb:192,152,247;
+  --brown-rgb:201,138,90;
+
+  --paper:#131519;
+  --card:#1B1E24;
+  --ink2:#AEB4BD;
+  --ink3:#7B828C;
+  --rule:#2E333B;
+  --amber-bg:#2A2216;
+  --red:#FF7A7A;
+
+  --amber-line:#4A3A1E;
+  --code-bg:#23272E;
+  --chip:#262B33;
+  --sel-soft:#2A2140;
+  --pink-deep:#FFA8CC;
+  --green-deep:#7EE0BC;
+  --amber-deep:#F0C070;
+  --violet-deep:#3A2A66;
+  --teal:#4FC3DE;
+  --shadow:rgba(0,0,0,.5);
+}}
+:root[data-theme="dark"]{
+  --ink-rgb:232,234,238;
+  --blue-rgb:116,164,255;
+  --pink-rgb:255,124,178;
+  --violet-rgb:192,152,247;
+  --green-rgb:74,203,158;
+  --amber-rgb:232,172,82;
+  --sel-rgb:192,152,247;
+  --brown-rgb:201,138,90;
+
+  --paper:#131519;
+  --card:#1B1E24;
+  --ink2:#AEB4BD;
+  --ink3:#7B828C;
+  --rule:#2E333B;
+  --amber-bg:#2A2216;
+  --red:#FF7A7A;
+
+  --amber-line:#4A3A1E;
+  --code-bg:#23272E;
+  --chip:#262B33;
+  --sel-soft:#2A2140;
+  --pink-deep:#FFA8CC;
+  --green-deep:#7EE0BC;
+  --amber-deep:#F0C070;
+  --violet-deep:#3A2A66;
+  --teal:#4FC3DE;
+  --shadow:rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 120px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:56px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 18px 80px}}
+
+header.top{grid-column:1/-1;padding:64px 0 40px;border-bottom:1px solid var(--rule);margin-bottom:48px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+h1.title{font-size:clamp(30px,5vw,50px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:14px 0 6px}
+.subtitle{font-size:17px;color:var(--ink2);margin:0}
+.meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:5px 11px;border:1px solid var(--rule);border-radius:999px;color:var(--ink2);background:var(--card)}
+.chip.hot{border-color:var(--amber);color:var(--amber);background:var(--amber-bg)}
+.chip.dim{color:var(--ink3);background:var(--chip);border-color:var(--rule)}
+.backlink{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:11.5px;color:var(--blue);text-decoration:none;letter-spacing:.04em}
+.backlink:hover{text-decoration:underline}
+
+nav.toc{position:sticky;top:24px;align-self:start;font-size:13.5px;line-height:1.5}
+nav.toc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+nav.toc a{display:flex;gap:9px;padding:5px 0;color:var(--ink2);text-decoration:none;border-left:2px solid transparent;padding-left:11px;margin-left:-13px}
+nav.toc a:hover{color:var(--ink);border-left-color:var(--blue)}
+nav.toc a .n{font-family:var(--mono);font-size:11px;color:var(--ink3);padding-top:2px;min-width:14px}
+@media(max-width:900px){nav.toc{position:static;margin-bottom:44px;padding-bottom:28px;border-bottom:1px solid var(--rule)}}
+
+/* ── 상단 미니 헤더 ─────────────────────── */
+/* 큰 제목이 화면 밖으로 나가면 목차 위에 작게 나타나 계속 남는다.
+   목차가 이미 sticky라 그 안에 넣으면 따로 고정 장치가 필요 없다. */
+.mini-head{max-height:0;opacity:0;visibility:hidden;overflow:hidden;margin-bottom:0;
+  transition:max-height .22s ease,opacity .18s ease,margin-bottom .22s ease,visibility .18s}
+.mini-head.on{max-height:150px;opacity:1;visibility:visible;margin-bottom:22px}
+nav.toc .mini-head a.back{display:inline-block;margin:0 0 12px;padding:0;border-left:none;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--blue);text-decoration:none}
+nav.toc .mini-head a.back:hover{text-decoration:underline;color:var(--blue);border-left-color:transparent}
+.mini-head .mod{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}
+.mini-head .name{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+.mini-head .rule{height:1px;background:var(--rule);margin-top:16px}
+@media(max-width:900px){.mini-head{display:none}}
+
+section{margin-bottom:76px;scroll-margin-top:20px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.1em;padding-top:4px}
+h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.02em;font-weight:750;margin:0;line-height:1.25}
+.sec-sub{color:var(--ink2);font-size:15px;margin:0 0 30px 0}
+h3{font-size:17.5px;font-weight:700;letter-spacing:-.01em;margin:38px 0 12px}
+h4{font-size:15px;font-weight:700;margin:26px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:var(--mono);font-size:.87em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.cD{color:var(--blue);font-weight:600}
+.cV{color:var(--pink);font-weight:600}
+.cT{color:var(--violet);font-weight:600}
+.cP{color:var(--brown);font-weight:600}
+
+/* ── 코드 블록 ──────────────────────────── */
+/* 이 과목은 수식 대신 SystemVerilog 가 나온다. 하이라이팅은 손으로 span 을 넣는다.
+   칠하는 것은 키워드·문자열·주석·숫자 넷뿐이다. 더 늘리면 유지가 안 된다.
+   가로 스크롤을 자기 안에서 처리하지 않으면 모바일에서 페이지 전체가 밀린다. */
+pre.code{font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:18px 0;
+  overflow-x:auto;max-width:100%}
+pre.code .k{color:var(--violet);font-weight:600}
+pre.code .s{color:var(--green-deep)}
+pre.code .c{color:var(--ink3);font-style:italic}
+pre.code .n{color:var(--brown)}
+
+.def{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0}
+.def .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:7px}
+.def p:last-child,.def ol:last-child,.def ul:last-child{margin-bottom:0}
+
+.trap{background:var(--amber-bg);border:1px solid var(--amber-line);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0}
+.trap .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:7px;font-weight:600}
+.trap p:last-child,.trap ul:last-child,.trap table:last-child{margin-bottom:0}
+.trap h4{margin-top:18px;font-size:14.5px}
+.trap h4:first-of-type{margin-top:0}
+
+.ex{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:18px 22px;margin:20px 0}
+.ex .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:7px;font-weight:600}
+.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+details{margin-top:12px;border-top:1px dashed var(--rule);padding-top:12px}
+details summary{cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--blue);list-style:none;user-select:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"\25b8\a0";display:inline-block}
+details[open] summary::before{content:"\25be\a0"}
+details .body{margin-top:12px}
+details .body p:last-child,details .body ol:last-child,details .body ul:last-child{margin-bottom:0}
+
+.callout{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0;margin:26px 0;font-size:15px;color:var(--ink2)}
+.callout strong{color:var(--ink)}
+
+/* ── 슬라이드 출처 표시 ─────────────────── */
+/* data-slide 값에서 라벨을 직접 만든다. 라벨과 앵커가 어긋날 수 없다. */
+.sec-head[data-slide],h3[data-slide]{display:flex;align-items:baseline;gap:14px}
+.sec-head[data-slide]>h2,h3[data-slide]{min-width:0}
+.sec-head[data-slide]::before,h3[data-slide]::before{
+  content:"";order:1;flex:1 1 auto;min-width:16px;height:1px;
+  background:var(--rule);align-self:center;opacity:.75}
+.sec-head[data-slide]::after,h3[data-slide]::after{
+  content:"슬라이드 " attr(data-slide) "쪽";order:2;flex:none;
+  font-family:var(--mono);font-size:10px;letter-spacing:.05em;
+  color:var(--ink3);white-space:nowrap;align-self:center}
+html[data-lang="en"] .sec-head[data-slide]::after,
+html[data-lang="en"] h3[data-slide]::after{content:"slide " attr(data-slide)}
+@media(max-width:900px){
+  .sec-head[data-slide]::before,h3[data-slide]::before{min-width:10px}
+  .sec-head[data-slide]::after,h3[data-slide]::after{font-size:9.5px}
+}
+
+figure{margin:28px 0;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:13px;color:var(--ink2);margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);line-height:1.6}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.mini{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.mini .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink2);text-align:center;margin-top:8px;line-height:1.4}
+.mini svg{display:block;width:100%;height:auto}
+/* 이 과목 도해는 블록도와 흐름도다. 세리프를 쓰면 도면이 아니라 논문처럼 보인다. */
+.svgtxt{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svglab{font-family:var(--mono);font-size:11px;fill:var(--ink2)}
+.svgnum{font-family:var(--mono);font-size:13px;font-weight:600}
+
+/* ── 용어 뜯어보기 ────────────────────────────────────────────────
+   이 노트의 핵심 장치. 개념이 어려운 게 아니라 그 말이 어느 세계의 말인지
+   몰라서 막히는 걸 푼다. 기본은 펼쳐둔다(open). 모르는 사람에게 보이지
+   않으면 의미가 없기 때문이다. 대신 접을 수 있다. */
+.jargon{margin:18px 0;border:1px dashed var(--rule);border-radius:8px;background:var(--chip)}
+.jargon>summary{cursor:pointer;list-style:none;padding:9px 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:8px;user-select:none;border-top:none;padding-top:9px}
+.jargon>summary::-webkit-details-marker{display:none}
+.jargon>summary::before{content:"\25be";font-size:9px;display:inline-block;transition:transform .15s}
+.jargon:not([open])>summary::before{transform:rotate(-90deg)}
+.jargon>summary:hover{color:var(--ink2)}
+.jargon{border-top:1px dashed var(--rule);padding-top:0}
+.jargon .body{padding:2px 16px 14px;font-size:14px;color:var(--ink2);line-height:1.7;margin-top:0}
+.jargon .body>*:first-child{margin-top:0}
+.jargon .body>*:last-child{margin-bottom:0}
+.jargon .parts{width:100%;border-collapse:collapse;margin:8px 0}
+.jargon .parts td{padding:6px 12px 6px 0;vertical-align:top;border-bottom:1px solid var(--rule);font-size:13.5px}
+.jargon .parts tr:last-child td{border-bottom:0}
+.jargon .parts td:first-child{white-space:nowrap;width:1%;color:var(--ink3);padding-right:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:9px}
+@media(max-width:900px){.jargon .parts td:first-child{white-space:normal}}
+
+/* ── 인터랙티브 도구 ────────────────────── */
+.play{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px;margin:28px 0}
+.plab{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin:20px 0 9px}
+.plab:first-child{margin-top:0}
+.qrow{border:1px solid var(--rule);border-radius:8px;padding:13px 15px;margin-bottom:9px;background:var(--paper);transition:.15s}
+.qrow.ok{border-color:var(--green);background:rgba(var(--green-rgb),.06)}
+.qrow.no{border-color:var(--amber);background:var(--amber-bg)}
+.qrow .q{font-size:14.5px;line-height:1.55;margin-bottom:10px}
+.qrow .opts{display:flex;flex-wrap:wrap;gap:6px}
+.qrow .opts button{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:6px 11px;background:var(--card);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer;transition:.13s}
+.qrow .opts button:hover:not(:disabled){border-color:var(--sel);color:var(--sel);background:var(--sel-soft)}
+.qrow .opts button:disabled{cursor:default;opacity:.5}
+.qrow .opts button.pick{opacity:1}
+.qrow .opts button.right{border-color:var(--green);color:var(--green);background:rgba(var(--green-rgb),.1);font-weight:600;opacity:1}
+.qrow .opts button.wrong{border-color:var(--amber);color:var(--amber);background:rgba(var(--amber-rgb),.12);font-weight:600;opacity:1}
+.qrow .why{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule);font-size:13.5px;color:var(--ink2);line-height:1.6;display:none}
+.qrow.done .why{display:block}
+.score{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink2);margin-bottom:14px;padding:9px 13px;background:var(--chip);border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.score button{font-family:var(--mono);font-size:11px;padding:5px 10px;background:var(--card);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer}
+.score button:hover{border-color:var(--sel);color:var(--sel)}
+.presets{display:flex;flex-wrap:wrap;gap:7px}
+.presets button{font-family:var(--sans);font-size:12.5px;padding:7px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer;transition:.13s}
+.presets button:hover{border-color:var(--sel);color:var(--sel);background:var(--sel-soft)}
+.presets button.act{border-color:var(--green);color:var(--green);background:rgba(var(--green-rgb),.06);font-weight:600}
+.verdict{border-radius:8px;padding:15px 18px;font-size:14.5px;line-height:1.65}
+.verdict.ok{background:rgba(var(--green-rgb),.08);border:1px solid rgba(var(--green-rgb),.3);color:var(--green-deep)}
+.verdict.bad{background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-deep)}
+.verdict .hd{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:8px}
+.verdict strong{font-weight:700}
+#tbsvg [data-part]{transition:opacity .22s ease}
+@media(prefers-reduced-motion:reduce){#tbsvg [data-part]{transition:none}}
+.hintline{font-size:13px;color:var(--ink2);margin-top:16px;line-height:1.6;border-top:1px solid var(--rule);padding-top:13px}
+/* 애니메이션 슬라이더. 덱이 같은 그림을 여러 장에 걸쳐 움직이는 구간을 한 자리에서 밟아본다. */
+/* 마크업 규약과 동작은 anim.js 가 단일 출처다. 스크립트가 없으면 첫 프레임만 보이고 막대가 안 생긴다. */
+.anim [data-f]{display:none}
+.anim [data-f~="0"]{display:revert}
+.anim.js-anim [data-f]{display:none}
+.anim.js-anim [data-f].on{display:revert}
+.anim:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.animbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px;padding-top:15px;border-top:1px solid var(--rule)}
+.animbar button{font-family:var(--mono);font-size:12px;line-height:1.2;padding:8px 11px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer;transition:.13s}
+.animbar button:hover:not(:disabled){border-color:var(--sel);color:var(--sel);background:var(--sel-soft)}
+.animbar button:disabled{opacity:.35;cursor:default}
+.animbar .animplay{width:104px;min-width:0;text-align:center;white-space:nowrap}
+.animrange{flex:1 1 110px;min-width:0;accent-color:var(--blue);height:22px;cursor:pointer}
+.animstep{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;color:var(--ink3);flex:none;width:68px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.animcap{margin-top:15px;background:var(--paper);border-left:3px solid var(--ink);border-radius:0 7px 7px 0;padding:13px 16px;font-size:14px;line-height:1.65;color:var(--ink2)}
+.animcap[data-src]::before{content:"슬라이드 " attr(data-src) "쪽";display:block;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+html[data-lang="en"] .animcap[data-src]::before{content:"slide " attr(data-src)}
+@media(prefers-reduced-motion:reduce){.animbar button{transition:none}}
+
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px}
+@media(max-width:900px){table{display:block;max-width:100%;overflow-x:auto}}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:500}
+td.hd{font-weight:650;color:var(--ink)}
+
+footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:28px;margin-top:20px;font-size:13.5px;color:var(--ink3);line-height:1.7}
+footer a{color:var(--blue)}
+/* 본문 링크. 규칙이 없으면 브라우저 기본 남색이 나오고 다크모드에서 묻는다. */
+main a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(var(--blue-rgb),.4)}
+main a:hover{border-bottom-color:var(--blue);background:rgba(var(--blue-rgb),.09)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ── 테마 토글 ──────────────────────────── */
+.theme-btn{position:fixed;left:16px;bottom:16px;z-index:70;
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  padding:7px 11px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--card);color:var(--ink2);cursor:pointer;
+  box-shadow:0 1px 6px var(--shadow);transition:.13s}
+.theme-btn:hover{border-color:var(--sel);color:var(--sel)}
+@media(max-width:900px){.theme-btn{left:10px;bottom:10px;font-size:10.5px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.theme-btn{transition:none}}
+
+/* ── 언어 전환 ──────────────────────────── */
+/* 언어 표시는 어떤 규칙보다 우선해야 한다. 더 구체적인 선택자가 display 를 되살린다. */
+html[data-lang="ko"] [lang="en"]{display:none!important}
+html[data-lang="en"] [lang="ko"]{display:none!important}
+.lang-btn{position:fixed;left:16px;bottom:56px;z-index:70;
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  padding:7px 11px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--card);color:var(--ink2);cursor:pointer;
+  box-shadow:0 1px 6px var(--shadow);transition:.13s}
+.lang-btn:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:900px){.lang-btn{left:10px;bottom:46px;font-size:10.5px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.lang-btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">CEN 598 &middot; Advanced Digital Design and Verification &middot; Aman Arora</div>
+  <h1 class="title">Lecture 23<br>Last Day</h1>
+  <p class="subtitle" lang="ko">마지막 강의. 한 학기를 <strong>설계 엔지니어와 검증 엔지니어의 하루</strong>로 다시 묶고, CDV 와 regression 을 그림 두 장으로 보여 준 뒤, <strong>기말 형식과 시험 환경</strong>을 안내하고 45분 mock exam 을 본다.</p>
+  <p class="subtitle" lang="en">The last lecture. The semester re-tied as <strong>a day in the life of a design engineer and a verification engineer</strong>, CDV and regression in two pictures, then <strong>the final exam's format and environment</strong> and a 45-minute mock exam.</p>
+  <div class="meta" lang="ko">
+    <span class="chip hot">빠른 읽기 판</span>
+    <span class="chip"><a href="L23-last-day.html">자세한 판 보기</a></span>
+    <span class="chip dim">12/2 (수) &middot; Review + Mock Final Exam</span>
+  </div>
+  <div class="meta" lang="en">
+    <span class="chip hot">Quick read</span>
+    <span class="chip"><a href="L23-last-day.html">Full version</a></span>
+    <span class="chip dim">Wed 12/2 &middot; Review + Mock Final Exam</span>
+  </div>
+  <a class="backlink" href="../index.html" lang="ko">&larr; 강의 목록으로</a>
+  <a class="backlink" href="../index.html" lang="en">&larr; All lectures</a>
+</header>
+<nav class="toc">
+  <div class="mini-head">
+    <a class="back" href="../index.html" lang="ko">&larr; 강의 목록</a>
+    <a class="back" href="../index.html" lang="en">&larr; All lectures</a>
+    <div class="mod">Lecture 23</div>
+    <div class="name">Last Day</div>
+  </div>
+  <p class="toc-h" lang="ko">목차</p>
+  <p class="toc-h" lang="en">Contents</p>
+  <a href="#q1"><span class="n">1</span><span lang="ko">결론부터</span><span lang="en">The short version</span></a>
+  <a href="#q2"><span class="n">2</span><span lang="ko">한 학기 지도와 흐름</span><span lang="en">The semester map and trends</span></a>
+  <a href="#q3"><span class="n">3</span><span lang="ko">두 엔지니어의 하루</span><span lang="en">A day for each engineer</span></a>
+  <a href="#q4"><span class="n">4</span><span lang="ko">CDV, regression, 그래프</span><span lang="en">CDV, regression, the graph</span></a>
+  <a href="#q5"><span class="n">5</span><span lang="ko">다섯 짝</span><span lang="en">Five pairs</span></a>
+  <a href="#q6"><span class="n">6</span><span lang="ko">기말 안내</span><span lang="en">The final exam briefing</span></a>
+  <a href="#q7"><span class="n">7</span><span lang="ko">다시 볼 것</span><span lang="en">What to review</span></a>
+</nav>
+
+<main>
+
+<section id="q1">
+  <div class="sec-head"><span class="sec-num">1</span><h2 lang="ko">결론부터</h2><h2 lang="en">The short version</h2></div>
+  <p lang="ko">12/2 (수) Aman Arora 의 마지막 강의다(21쪽 덱). 원래 이 자리는 "Testing" 이었는데 "Review + Mock Final Exam" 으로 바뀌었다. 12, 13쪽은 숨김 슬라이드라 넘겼다. 8, 10쪽 그림의 출처는 Kerstin Eder 다.</p>
+  <p lang="en">Aman Arora's last lecture, Wednesday 12/2 (a 21-slide deck). This slot was originally "Testing" and became "Review + Mock Final Exam". Slides 12 and 13 are hidden and were skipped. The figures on slides 8 and 10 are Kerstin Eder's.</p>  <p lang="ko">새 개념은 CDV 와 regression 의 주기 정도다. 나머지는 한 학기의 정리와 기말 안내다. <strong>하나만 고르면 5, 6쪽이다.</strong> RTL 을 쓰는 것은 설계 엔지니어의 여덟 칸 중 하나이고, 검증 엔지니어는 멈추는 조건 셋을 채운 뒤에도 "never stop" 한다. <strong>기말은 12/7 (월) 12:10-2:00 PM, BAC 116(BYAC 아님)</strong>이고, AI 와 cheat sheet 가 금지되며, 도구는 Lab 의 VCS 가 아니라 Verilator 와 Surfer 다.</p>
+  <p lang="en">The only new ideas are CDV and regression cadences; the rest is a semester recap and the exam briefing. <strong>If you take one thing, take slides 5 and 6:</strong> writing RTL is one of a design engineer's eight boxes, and a verification engineer "never stops" even after the three stop conditions are met. <strong>The final is Monday 12/7, 12:10-2:00 PM, in BAC 116 (not BYAC)</strong>; no AI, no cheat sheet, and the tools are Verilator and Surfer, not the labs' VCS.</p></section>
+
+<section id="q2">
+  <div class="sec-head"><span class="sec-num">2</span><h2 lang="ko">한 학기 지도와 흐름</h2><h2 lang="en">The semester map and trends</h2></div>
+  <ul>
+    <li lang="ko"><strong>2쪽 한 학기</strong>: Design 여섯 주제(SV for Design, SoC architecture and interconnect, pipelined MIPS, FIFO, matrix multiplication accelerator, floating point unit), Verification 여섯 주제(SV for Verification, UVM, CPU verification, SoC verification, formal verification, emulation), 그리고 "6 Labs, 5 Quizzes, 1 Mock Exam, 1 Exam". 강의와 Lab 링크는 <a href="L23-last-day.html#s1">자세한 판 01절</a>. 표에 칸이 없는 Lecture 1, 2, 4, 7, 13, 14 도 기말 범위 밖이라는 뜻은 아니다</li>
+    <li lang="en"><strong>Slide 2, the semester</strong>: six Design topics (SV for Design, SoC architecture and interconnect, pipelined MIPS, FIFO, matrix multiplication accelerator, floating point unit), six Verification topics (SV for Verification, UVM, CPU verification, SoC verification, formal verification, emulation), plus "6 Labs, 5 Quizzes, 1 Mock Exam, 1 Exam". Lecture and lab links in <a href="L23-last-day.html#s1">§01 of the full version</a>. Lectures 1, 2, 4, 7, 13 and 14 have no cell, which doesn't put them outside the final</li>
+    <li lang="ko"><strong>3쪽 흐름</strong>: RISC-V, Chiplets, Hardware for ML, ML for hardware(architecture, design, verification, EDA), 그리고 open-source hardware movement 의 IPs, Tools, Methodologies. 기말 환경의 Verilator, Surfer 가 그 오픈소스 도구의 예다. <a href="L23-last-day.html#s2">02절</a></li>
+    <li lang="en"><strong>Slide 3, trends</strong>: RISC-V, chiplets, hardware for ML, ML for hardware (architecture, design, verification, EDA), and the open-source hardware movement's IPs, tools and methodologies. The final's Verilator and Surfer are examples of those open-source tools. <a href="L23-last-day.html#s2">§02</a></li>
+    <li lang="ko"><strong>4쪽 진로</strong>: 여기서 배운 기술은 Industry 와 Academia(Research) 양쪽에 쓰인다. 수업 밖에서 중요한 기술 여섯: Documentation, Writing good quality code, Working in a team, Version control, Presenting your work, Task tracking/management. <a href="L23-last-day.html#s3">03절</a></li>
+    <li lang="en"><strong>Slide 4, careers</strong>: the skills apply in both industry and academia (research). Six skills that matter beyond coursework: documentation, writing good quality code, working in a team, version control, presenting your work, task tracking/management. <a href="L23-last-day.html#s3">§03</a></li>
+  </ul>
+</section>
+
+<section id="q3">
+  <div class="sec-head"><span class="sec-num">3</span><h2 lang="ko">두 엔지니어의 하루</h2><h2 lang="en">A day for each engineer</h2></div>
+  <ul>
+    <li lang="ko"><strong>5쪽 설계 엔지니어</strong>: 1 사양 문서 읽기 &rarr; 2 설계 계획(microarchitecture) &rarr; <strong>3 Coding RTL</strong> &rarr; 4 sanity testing(간단한 testbench) &rarr; 5 검증 엔지니어와 주고받기 &rarr; 6 합성 &rarr; 7 STA 엔지니어와 주고받기 &rarr; 8 ECO. <strong>RTL 은 여덟 칸 중 하나</strong>이고, 5번과 7번이 다른 팀과 왔다 갔다 하는 칸이다. 그림은 <a href="L23-last-day.html#s4">04절</a></li>
+    <li lang="en"><strong>Slide 5, the design engineer</strong>: 1 read the spec &rarr; 2 design plan (microarchitecture) &rarr; <strong>3 coding RTL</strong> &rarr; 4 sanity testing (a simple testbench) &rarr; 5 iterate with verification &rarr; 6 synthesize &rarr; 7 iterate with STA &rarr; 8 ECOs. <strong>RTL is one box of eight</strong>; boxes 5 and 7 are the back-and-forth with other teams. Figure in <a href="L23-last-day.html#s4">§04</a></li>
+    <li lang="ko"><strong>6쪽 검증 엔지니어</strong>: 사양 &rarr; verification plan &rarr; testbench &rarr; testbench 와 DUT bringup &rarr; checker 와 functional coverage &rarr; constrained random test &harr; coverage 분석과 실패 디버그. <strong>멈추는 조건 셋</strong>: coverage 목표 달성, test 통과율 높음, bug rate 가 평평해짐. 그리고 "<strong>Actually, never stop!</strong>" 그림은 <a href="L23-last-day.html#s5">05절</a></li>
+    <li lang="en"><strong>Slide 6, the verification engineer</strong>: spec &rarr; verification plan &rarr; testbench &rarr; testbench and DUT bringup &rarr; checkers and functional coverage &rarr; constrained random tests &harr; coverage analysis and failure debug. <strong>Three stop conditions</strong>: coverage goals met, test pass rate high, bug rate flattened. Then "<strong>Actually, never stop!</strong>" Figure in <a href="L23-last-day.html#s5">§05</a></li>
+    <li lang="ko">"never stop" 은 멈추는 조건과 모순이 아니다. 조건을 채우면 sign-off 하지만 regression 과 soak 는 tapeout 뒤에도 계속 돈다는 뜻으로 읽는다(이 해석은 노트의 것)</li>
+    <li lang="en">"Never stop" doesn't contradict the stop conditions: meeting them lets you sign off, but regression and soaking keep running even after tapeout (this reading is the note's)</li>
+    <li lang="ko"><strong>7쪽 SV 말고 하는 일</strong>: scripting, bug tracking, debug, regression, coverage closure(슬라이드는 "90:10 Rule" 을 붙였다), testbench bringup, GLS, simulation profiling. 표는 <a href="L23-last-day.html#s6">06절</a></li>
+    <li lang="en"><strong>Slide 7, work besides SV</strong>: scripting, bug tracking, debug, regression, coverage closure (tagged "90:10 Rule" on the slide), testbench bringup, GLS, simulation profiling. Table in <a href="L23-last-day.html#s6">§06</a></li>
+  </ul>
+</section>
+
+<section id="q4">
+  <div class="sec-head"><span class="sec-num">4</span><h2 lang="ko">CDV, regression, 그래프</h2><h2 lang="en">CDV, regression, the graph</h2></div>
+  <ul>
+    <li lang="ko"><strong>8쪽 CDV(coverage-driven verification)</strong>: verification plan 에서 초기 coverage model 과 test 를 만들고(<strong>random</strong> 이 들어오는 곳) &rarr; 돌리며 coverage 를 모으고 &rarr; coverage hole 을 찾고 &rarr; 사람이 model 을 보강하고 구멍을 겨냥한 test 를 더한다(<strong>directed</strong> 가 들어오는 곳) &rarr; 다시 돌린다. 그림은 <a href="L23-last-day.html#s7">07절</a></li>
+    <li lang="en"><strong>Slide 8, CDV (coverage-driven verification)</strong>: from the verification plan, build the initial coverage model and tests (where <strong>random</strong> comes in) &rarr; run and collect coverage &rarr; find coverage holes &rarr; people enhance the model and add tests aimed at the holes (where <strong>directed</strong> comes in) &rarr; run again. Figure in <a href="L23-last-day.html#s7">§07</a></li>
+    <li lang="ko"><strong>9쪽 regression</strong>: <strong>sanity</strong> 는 code check-in 마다, <strong>nightly</strong> 는 매일 밤, <strong>weekly</strong> 는 주말마다. 목표 셋은 되던 것이 계속 되는지, 새 seed 로 예상 못 한 버그 찾기, 그리고 soak testing. 달력 그림은 <a href="L23-last-day.html#s8">08절</a></li>
+    <li lang="en"><strong>Slide 9, regression</strong>: <strong>sanity</strong> on every code check-in, <strong>nightly</strong> every night, <strong>weekly</strong> every weekend. Three goals: what worked keeps working, new seeds find unexpected bugs, and soak testing. Calendar figure in <a href="L23-last-day.html#s8">§08</a></li>
+    <li lang="ko"><strong>10쪽 그래프</strong>: 30주 동안 failure rate 가 먼저 치솟고(이 노트가 읽은 꼭대기는 11~12주) coverage 가 뒤따라 오른다(16주쯤 약 90%). <strong>마지막 10% 가 긴 꼬리</strong>(100% 는 28주쯤). 숫자는 그래프에서 눈으로 읽은 근삿값이다. <a href="L23-last-day.html#s9">09절</a></li>
+    <li lang="en"><strong>Slide 10, the graph</strong>: over 30 weeks failures spike first (peak around weeks 11 to 12 as this note reads it) and coverage follows (about 90% near week 16). <strong>The last 10% is a long tail</strong> (100% around week 28). Values are eye-read approximations. <a href="L23-last-day.html#s9">§09</a></li>
+  </ul>
+</section>
+
+<section id="q5">
+  <div class="sec-head"><span class="sec-num">5</span><h2 lang="ko">다섯 짝</h2><h2 lang="en">Five pairs</h2></div>
+  <p lang="ko">11쪽은 "Talk about the ..." 로 짝 다섯을 던진다. 슬라이드에는 짝 이름만 있고, 구별 기준은 이 노트가 하나씩 붙였다. 상황 문제 13개는 <a href="L23-last-day.html#s15">자세한 판 15절</a>.</p>
+  <p lang="en">Slide 11 lists five pairs under "Talk about the ...". The slide only names them; the deciding criterion for each is this note's. Thirteen situation questions are in <a href="L23-last-day.html#s15">§15 of the full version</a>.</p>  <table>
+    <thead><tr><th><span lang="ko">짝</span><span lang="en">Pair</span></th><th><span lang="ko">한 질문으로 가르기</span><span lang="en">One question settles it</span></th></tr></thead>
+    <tbody>
+      <tr><td>Design / Verification</td><td><span lang="ko">무엇을 내놓나. 칩에 들어갈 RTL 이냐, 옳다는 근거(plan, testbench, coverage)냐</span><span lang="en">what ships: RTL that goes into the chip, or evidence it's right (plan, testbench, coverage)</span></td></tr>
+      <tr><td>Formal / Simulation</td><td><span lang="ko">입력 벡터를 넣나. 넣어서 흘려 보면 simulation, 넣지 않고 모든 경우를 증명하면 formal. assertion 은 둘의 공통 언어</span><span lang="en">are input vectors applied: run them and it's simulation; prove all cases without them and it's formal. Assertions are shared</span></td></tr>
+      <tr><td>FPGA / ASIC</td><td><span lang="ko">만든 뒤에 회로를 바꿀 수 있나</span><span lang="en">can the circuit change after it's built</span></td></tr>
+      <tr><td>Architecture / Design</td><td><span lang="ko">무엇이냐(밖에서 보이는 동작, ISA) 어떻게냐. <strong>microarchitecture 는 Design 쪽</strong>(5쪽 2번 칸)</span><span lang="en">what (externally visible behaviour, the ISA) or how. <strong>Microarchitecture is on the Design side</strong> (slide 5, box 2)</span></td></tr>
+      <tr><td>Unit / SoC level</td><td><span lang="ko">DUT 경계가 어디냐. 블록 하나냐, CPU 위의 프로그램이 stimulus 인 칩 전체냐</span><span lang="en">where the DUT boundary is: one block, or the whole chip with a program on the CPU as the stimulus</span></td></tr>
+    </tbody>
+  </table>
+  <p lang="ko">자세한 설명과 함정은 <a href="L23-last-day.html#s10">10절</a>. 숨김 슬라이드 12, 13쪽(Functionality++, Real world experiences)은 <a href="L23-last-day.html#s11">11절</a>에 짧게 옮겼다.</p>
+  <p lang="en">Details and traps in <a href="L23-last-day.html#s10">§10</a>. The hidden slides 12 and 13 (Functionality++, Real world experiences) are briefly in <a href="L23-last-day.html#s11">§11</a>.</p></section>
+
+<section id="q6">
+  <div class="sec-head"><span class="sec-num">6</span><h2 lang="ko">기말 안내</h2><h2 lang="en">The final exam briefing</h2></div>
+  <p lang="ko">날짜는 슬라이드에 없다. 강의 사이트 Schedule 기준 <strong>12/7 (월) 12:10-2:00 PM</strong>. 문제 내용은 싣지 않는다.</p>
+  <p lang="en">The date isn't on the slides; per the course website it's <strong>Monday 12/7, 12:10-2:00 PM</strong>. No question content here.</p>  <ul>
+    <li lang="ko"><strong>14쪽 형식</strong>: quiz 형식(MCQ, T/F, 빈칸) + coding 문제. coding 은 설계 코드와 검증 코드가 주어지고 그것을 고치거나 더한다. Lab template 과 기존 코드가 제공된다. <strong>cheat sheet 금지</strong></li>
+    <li lang="en"><strong>Slide 14, format</strong>: quiz-style (MCQ, T/F, fill-in) plus a coding question that gives you design and verification code to edit or extend. Lab templates and existing code are provided. <strong>No cheat sheet</strong></li>
+    <li lang="ko"><strong>15쪽 장소와 규칙</strong>: 대면, <strong>BAC 116</strong>(경영대 Business Administration C-Wing, <strong>BYAC 아님</strong>), 351석, 띄어 앉기. Canvas + Lockdown Browser, 자기 노트북(충전, Lockdown 설치와 시험, 카메라, Cisco VPN). <strong>AI 도구 금지.</strong> Duo 로 로그인한 뒤 휴대폰과 가방, 기기는 앞으로</li>
+    <li lang="en"><strong>Slide 15, room and rules</strong>: in person, <strong>BAC 116</strong> (Business Administration C-Wing, <strong>not BYAC</strong>), 351 seats, spread out. Canvas plus Lockdown Browser on your own laptop (charged, Lockdown installed and tested, camera, Cisco VPN). <strong>No AI tools.</strong> After logging in with Duo, phone, bags and devices go to the front</li>
+    <li lang="ko"><strong>16~17쪽 환경</strong>: 신분증 지참(출석). Linux 에 Terminal, VS Code(<code>code .</code>), LibreOffice, <strong>Verilator(시뮬레이터)와 Surfer(waveform viewer)</strong>, 그리고 Makefile. 홈의 <code>Addv-labs</code> 에 Lab 0~6 샘플과 assertion, randomization, coverage 샘플. 제출은 <code>submit</code> 폴더에 코드와 <strong>PDF 리포트</strong>(File &rarr; Export As &rarr; PDF). <strong>시간이 끝나면 환경이 꺼지고 저장 안 한 것은 되살릴 수 없다</strong></li>
+    <li lang="en"><strong>Slides 16 to 17, environment</strong>: bring ID (attendance). Linux with a terminal, VS Code (<code>code .</code>), LibreOffice, <strong>Verilator (simulator) and Surfer (waveform viewer)</strong>, and a Makefile. <code>Addv-labs</code> in home holds Lab 0 to 6 samples plus assertion, randomization and coverage samples. Submit code and a <strong>PDF report</strong> (File &rarr; Export As &rarr; PDF) into the <code>submit</code> folder. <strong>The environment dies when time's up; anything unsaved is gone</strong></li>
+    <li lang="ko"><strong>18쪽 mock exam</strong>: 45분, coding 문제 하나, Canvas. 답보다 Makefile, Surfer, PDF 내보내기, <code>submit</code> 까지의 손길을 미리 익히는 데 쓴다(노트의 보충)</li>
+    <li lang="en"><strong>Slide 18, mock exam</strong>: 45 minutes, one coding question, on Canvas. Use it to rehearse the Makefile, Surfer, PDF export and getting into <code>submit</code>, more than for the answer (the note's supplement)</li>
+    <li lang="ko">Lab 과 다른 것 셋: <strong>AI 금지</strong>, 도구가 <strong>VCS/Verdi 가 아니라 Verilator/Surfer</strong>(Verilator 는 기본이 2-state 라 X 가 VCS 처럼 보이지 않을 수 있다. 보충), <strong>시간 제한과 저장</strong>. 끝나기 전에는 먼저 저장부터. <a href="L23-last-day.html#s12">12절</a></li>
+    <li lang="en">Three differences from the labs: <strong>no AI</strong>, tools are <strong>Verilator/Surfer, not VCS/Verdi</strong> (Verilator is two-state by default, so X may not show as in VCS; supplement), and <strong>a clock plus saving</strong>. Near the end, save first. <a href="L23-last-day.html#s12">§12</a></li>
+    <li lang="ko">19~21쪽: What's next?, 감사 인사, 강의 평가(<a href="https://fultonapps.asu.edu/eval">fultonapps.asu.edu/eval</a>)</li>
+    <li lang="en">Slides 19 to 21: What's next?, thanks, and the course evaluation (<a href="https://fultonapps.asu.edu/eval">fultonapps.asu.edu/eval</a>)</li>
+  </ul>
+</section>
+
+<section id="q7">
+  <div class="sec-head"><span class="sec-num">7</span><h2 lang="ko">다시 볼 것</h2><h2 lang="en">What to review</h2></div>
+  <p lang="ko">기말 범위는 한 학기 전체다. 이 강의에서 나올 만한 주제(주제만):</p>
+  <p lang="en">The final covers the whole semester. Topics from this lecture likely to appear (topics only):</p>  <ul>
+    <li lang="ko">두 엔지니어의 하루에서 단계의 순서와 다른 팀과 주고받는 칸(5, 6쪽)</li>
+    <li lang="en">the order of steps in each role's day and which boxes iterate with another team (slides 5, 6)</li>
+    <li lang="ko">검증을 멈추는 조건 셋과 "never stop"(6쪽)</li>
+    <li lang="en">the three stop conditions and "never stop" (slide 6)</li>
+    <li lang="ko">CDV 고리에서 random 과 directed 의 자리(8쪽)</li>
+    <li lang="en">where random and directed sit in the CDV loop (slide 8)</li>
+    <li lang="ko">sanity, nightly, weekly 의 주기와 regression 의 세 목표(9쪽)</li>
+    <li lang="en">sanity, nightly and weekly cadences and the three goals of regression (slide 9)</li>
+    <li lang="ko">coverage 와 failure rate 그래프의 모양(10쪽)</li>
+    <li lang="en">the shape of the coverage and failure rate graph (slide 10)</li>
+    <li lang="ko">다섯 짝의 구별(11쪽)</li>
+    <li lang="en">telling the five pairs apart (slide 11)</li>
+  </ul>
+  <p lang="ko"><strong>coding 문제 대비</strong>: 17쪽이 따로 준다고 한 assertion, randomization, coverage 부터. assertion 은 <a href="L13-verification-concepts.html#s9">L13 09절</a>과 <a href="LAB4-fifo-verification.html#s8">Lab 4 Part 4</a>, randomization 은 <a href="L12-sv-for-verification.html#s9">L12 09절</a>과 <a href="L13-verification-concepts.html#s5">L13 05절</a>, coverage 는 <a href="L12-sv-for-verification.html#s12">L12 12절</a>, <a href="L13-verification-concepts.html#s15">L13 15절</a>, <a href="LAB5-mips-verification.html#s7">Lab 5 07절</a>. 설계 쪽은 Lab 1~3 의 자기 코드. 강의 전체 복습은 <a href="L23-last-day.html#s1">자세한 판 01절의 표</a>에서 각 노트로 들어간다. 다음 강의는 없다.</p>
+  <p lang="en"><strong>For the coding question</strong>: start with what slide 17 provides separately, assertions, randomization and coverage. Assertions: <a href="L13-verification-concepts.html#s9">L13 §09</a> and <a href="LAB4-fifo-verification.html#s8">Lab 4 Part 4</a>; randomization: <a href="L12-sv-for-verification.html#s9">L12 §09</a> and <a href="L13-verification-concepts.html#s5">L13 §05</a>; coverage: <a href="L12-sv-for-verification.html#s12">L12 §12</a>, <a href="L13-verification-concepts.html#s15">L13 §15</a>, <a href="LAB5-mips-verification.html#s7">Lab 5 §07</a>. For the design side, your own Lab 1 to 3 code. For a whole-course review, enter each note from <a href="L23-last-day.html#s1">the table in §01 of the full version</a>. There is no next lecture.</p></section>
+
+<footer>
+  <span lang="ko">CEN 598 / CSE 598 / CSE 494 Advanced Digital Design and Verification &middot; Lecture 23 개인 학습 노트 (빠른 읽기 판)<br>
+  강의: Aman Arora, Arizona State University &middot; Fall 2026 &middot; <a href="https://adventlab.notion.site/addv-fall2026-website">강의 사이트</a><br>
+  이 노트 본문은 수강생이 강의 슬라이드를 재구성하고 보충해 만든 개인 학습 자료이며, 공식 강의 자료가 아닙니다.<br>
+  강의 슬라이드의 저작권은 Aman Arora 교수와 Arizona State University에 있으며, 일부 그림은 슬라이드에 표시된 출처의 것입니다(8, 10쪽 Kerstin Eder). 기말 문제와 mock exam 문제는 싣지 않았습니다.</span><span lang="en">CEN 598 / CSE 598 / CSE 494 Advanced Digital Design and Verification &middot; Lecture 23 personal study notes (quick read)<br>
+  Course: Aman Arora, Arizona State University &middot; Fall 2026 &middot; <a href="https://adventlab.notion.site/addv-fall2026-website">course website</a><br>
+  These notes were written by a student who reorganised and expanded the lecture slides. They are not official course material.<br>
+  Copyright in the lecture slides belongs to Professor Aman Arora and Arizona State University; some figures belong to the sources marked on the slides (Kerstin Eder on slides 8 and 10). No final exam or mock exam questions are included.</span>
+</footer>
+
+</main>
+</div>
+
+<script>
+// 큰 제목이 화면에서 사라지면 목차 위 미니 헤더를 띄운다.
+(function () {
+  var title = document.querySelector('header.top h1.title');
+  var mini = document.querySelector('nav.toc .mini-head');
+  if (!title || !mini || !window.IntersectionObserver) return;
+  new IntersectionObserver(function (es) {
+    mini.classList.toggle('on', !es[0].isIntersecting);
+  }, { threshold: 0 }).observe(title);
+})();
+</script>
+<button class="lang-btn" type="button">English</button>
+<button class="theme-btn" type="button">☾ 다크</button>
+<script>
+// 테마 토글. 기본은 OS 설정을 따르고, 누르면 그 반대로 고정한다.
+// 저장하지 않으므로 페이지를 옮기면 다시 OS 설정을 따른다.
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('.theme-btn');
+  if (!btn) return;
+  var osDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  function current() {
+    return root.dataset.theme || (osDark && osDark.matches ? 'dark' : 'light');
+  }
+  function paint() {
+    var dark = current() === 'dark';
+    btn.textContent = dark ? '☀ 라이트' : '☾ 다크';
+    btn.setAttribute('aria-label', dark ? '라이트 모드로' : '다크 모드로');
+  }
+  btn.addEventListener('click', function () {
+    root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+    paint();
+  });
+  if (osDark && osDark.addEventListener) osDark.addEventListener('change', paint);
+  paint();
+})();
+</script>
+<script>
+// 언어 토글. 기본은 한국어. 저장하지 않으므로 페이지를 옮기면 한국어로 돌아간다.
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('.lang-btn');
+  if (!btn) return;
+  function paint() {
+    var en = root.dataset.lang === 'en';
+    btn.textContent = en ? '한국어' : 'English';
+    btn.setAttribute('aria-label', en ? '한국어로 보기' : 'View in English');
+    root.lang = en ? 'en' : 'ko';
+  }
+  btn.addEventListener('click', function () {
+    root.dataset.lang = root.dataset.lang === 'en' ? 'ko' : 'en';
+    paint();
+    window.dispatchEvent(new Event('langchange'));
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

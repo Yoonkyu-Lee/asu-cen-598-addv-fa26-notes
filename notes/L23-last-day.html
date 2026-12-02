@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEN 598 ADDV &middot; Lecture 23 &middot; Last Day</title>
+<style>
+:root{
+  color-scheme:light dark;
+
+  /* 색 성분. rgba(var(--blue-rgb),.16) 형태로 농도 변형을 만든다. */
+  --ink-rgb:20,22,26;
+  --blue-rgb:18,80,196;
+  --pink-rgb:217,20,122;
+  --violet-rgb:107,47,168;
+  --green-rgb:0,132,95;
+  --amber-rgb:178,106,0;
+  --sel-rgb:75,29,140;
+  --brown-rgb:163,83,43;
+
+  --paper:#FAFAF8;
+  --card:#FFFFFF;
+  --ink:rgb(var(--ink-rgb));
+  --ink2:#565D66;
+  --ink3:#8A9099;
+  --rule:#E2E1DB;
+  --blue:rgb(var(--blue-rgb));
+  --pink:rgb(var(--pink-rgb));
+  --violet:rgb(var(--violet-rgb));
+  --green:rgb(var(--green-rgb));
+  --amber:rgb(var(--amber-rgb));
+  --amber-bg:#FDF6E9;
+  --red:#C02626;
+  --sel:rgb(var(--sel-rgb));
+
+  /* 보조 표면과 진한 변형 */
+  --amber-line:#F0E2C4;
+  --code-bg:#F0EFEA;
+  --chip:#F1F0EB;
+  --sel-soft:#F6F2FB;
+  --pink-deep:#8B0D4E;
+  --green-deep:#005A42;
+  --amber-deep:#7A4A00;
+  --violet-deep:#3B1E70;
+  --brown:rgb(var(--brown-rgb));
+  --teal:#0E7490;
+  --shadow:rgba(var(--ink-rgb),.06);
+
+  --mono:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",monospace;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,"Segoe UI Variable Text","Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,"Times New Roman",serif;
+}
+
+/* 다크 팔레트. 의미 고정 색상(Design=blue, Verification=pink, 도구=violet,
+   물리=brown, 함정=amber)은 그대로 두고 밝기만 어두운 배경에 맞게 올린다. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink-rgb:232,234,238;
+  --blue-rgb:116,164,255;
+  --pink-rgb:255,124,178;
+  --violet-rgb:192,152,247;
+  --green-rgb:74,203,158;
+  --amber-rgb:232,172,82;
+  --sel-rgb:192,152,247;
+  --brown-rgb:201,138,90;
+
+  --paper:#131519;
+  --card:#1B1E24;
+  --ink2:#AEB4BD;
+  --ink3:#7B828C;
+  --rule:#2E333B;
+  --amber-bg:#2A2216;
+  --red:#FF7A7A;
+
+  --amber-line:#4A3A1E;
+  --code-bg:#23272E;
+  --chip:#262B33;
+  --sel-soft:#2A2140;
+  --pink-deep:#FFA8CC;
+  --green-deep:#7EE0BC;
+  --amber-deep:#F0C070;
+  --violet-deep:#3A2A66;
+  --teal:#4FC3DE;
+  --shadow:rgba(0,0,0,.5);
+}}
+:root[data-theme="dark"]{
+  --ink-rgb:232,234,238;
+  --blue-rgb:116,164,255;
+  --pink-rgb:255,124,178;
+  --violet-rgb:192,152,247;
+  --green-rgb:74,203,158;
+  --amber-rgb:232,172,82;
+  --sel-rgb:192,152,247;
+  --brown-rgb:201,138,90;
+
+  --paper:#131519;
+  --card:#1B1E24;
+  --ink2:#AEB4BD;
+  --ink3:#7B828C;
+  --rule:#2E333B;
+  --amber-bg:#2A2216;
+  --red:#FF7A7A;
+
+  --amber-line:#4A3A1E;
+  --code-bg:#23272E;
+  --chip:#262B33;
+  --sel-soft:#2A2140;
+  --pink-deep:#FFA8CC;
+  --green-deep:#7EE0BC;
+  --amber-deep:#F0C070;
+  --violet-deep:#3A2A66;
+  --teal:#4FC3DE;
+  --shadow:rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 120px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:56px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 18px 80px}}
+
+header.top{grid-column:1/-1;padding:64px 0 40px;border-bottom:1px solid var(--rule);margin-bottom:48px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+h1.title{font-size:clamp(30px,5vw,50px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:14px 0 6px}
+.subtitle{font-size:17px;color:var(--ink2);margin:0}
+.meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:5px 11px;border:1px solid var(--rule);border-radius:999px;color:var(--ink2);background:var(--card)}
+.chip.hot{border-color:var(--amber);color:var(--amber);background:var(--amber-bg)}
+.chip.dim{color:var(--ink3);background:var(--chip);border-color:var(--rule)}
+.backlink{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:11.5px;color:var(--blue);text-decoration:none;letter-spacing:.04em}
+.backlink:hover{text-decoration:underline}
+
+nav.toc{position:sticky;top:24px;align-self:start;font-size:13.5px;line-height:1.5}
+nav.toc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+nav.toc a{display:flex;gap:9px;padding:5px 0;color:var(--ink2);text-decoration:none;border-left:2px solid transparent;padding-left:11px;margin-left:-13px}
+nav.toc a:hover{color:var(--ink);border-left-color:var(--blue)}
+nav.toc a .n{font-family:var(--mono);font-size:11px;color:var(--ink3);padding-top:2px;min-width:14px}
+@media(max-width:900px){nav.toc{position:static;margin-bottom:44px;padding-bottom:28px;border-bottom:1px solid var(--rule)}}
+
+/* ── 상단 미니 헤더 ─────────────────────── */
+/* 큰 제목이 화면 밖으로 나가면 목차 위에 작게 나타나 계속 남는다.
+   목차가 이미 sticky라 그 안에 넣으면 따로 고정 장치가 필요 없다. */
+.mini-head{max-height:0;opacity:0;visibility:hidden;overflow:hidden;margin-bottom:0;
+  transition:max-height .22s ease,opacity .18s ease,margin-bottom .22s ease,visibility .18s}
+.mini-head.on{max-height:150px;opacity:1;visibility:visible;margin-bottom:22px}
+nav.toc .mini-head a.back{display:inline-block;margin:0 0 12px;padding:0;border-left:none;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--blue);text-decoration:none}
+nav.toc .mini-head a.back:hover{text-decoration:underline;color:var(--blue);border-left-color:transparent}
+.mini-head .mod{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}
+.mini-head .name{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+.mini-head .rule{height:1px;background:var(--rule);margin-top:16px}
+@media(max-width:900px){.mini-head{display:none}}
+
+section{margin-bottom:76px;scroll-margin-top:20px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.1em;padding-top:4px}
+h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.02em;font-weight:750;margin:0;line-height:1.25}
+.sec-sub{color:var(--ink2);font-size:15px;margin:0 0 30px 0}
+h3{font-size:17.5px;font-weight:700;letter-spacing:-.01em;margin:38px 0 12px}
+h4{font-size:15px;font-weight:700;margin:26px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:var(--mono);font-size:.87em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.cD{color:var(--blue);font-weight:600}
+.cV{color:var(--pink);font-weight:600}
+.cT{color:var(--violet);font-weight:600}
+.cP{color:var(--brown);font-weight:600}
+
+/* ── 코드 블록 ──────────────────────────── */
+/* 이 과목은 수식 대신 SystemVerilog 가 나온다. 하이라이팅은 손으로 span 을 넣는다.
+   칠하는 것은 키워드·문자열·주석·숫자 넷뿐이다. 더 늘리면 유지가 안 된다.
+   가로 스크롤을 자기 안에서 처리하지 않으면 모바일에서 페이지 전체가 밀린다. */
+pre.code{font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:18px 0;
+  overflow-x:auto;max-width:100%}
+pre.code .k{color:var(--violet);font-weight:600}
+pre.code .s{color:var(--green-deep)}
+pre.code .c{color:var(--ink3);font-style:italic}
+pre.code .n{color:var(--brown)}
+
+.def{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0}
+.def .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:7px}
+.def p:last-child,.def ol:last-child,.def ul:last-child{margin-bottom:0}
+
+.trap{background:var(--amber-bg);border:1px solid var(--amber-line);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0}
+.trap .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:7px;font-weight:600}
+.trap p:last-child,.trap ul:last-child,.trap table:last-child{margin-bottom:0}
+.trap h4{margin-top:18px;font-size:14.5px}
+.trap h4:first-of-type{margin-top:0}
+
+.ex{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:18px 22px;margin:20px 0}
+.ex .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:7px;font-weight:600}
+.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+details{margin-top:12px;border-top:1px dashed var(--rule);padding-top:12px}
+details summary{cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--blue);list-style:none;user-select:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"\25b8\a0";display:inline-block}
+details[open] summary::before{content:"\25be\a0"}
+details .body{margin-top:12px}
+details .body p:last-child,details .body ol:last-child,details .body ul:last-child{margin-bottom:0}
+
+.callout{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0;margin:26px 0;font-size:15px;color:var(--ink2)}
+.callout strong{color:var(--ink)}
+
+/* ── 슬라이드 출처 표시 ─────────────────── */
+/* data-slide 값에서 라벨을 직접 만든다. 라벨과 앵커가 어긋날 수 없다. */
+.sec-head[data-slide],h3[data-slide]{display:flex;align-items:baseline;gap:14px}
+.sec-head[data-slide]>h2,h3[data-slide]{min-width:0}
+.sec-head[data-slide]::before,h3[data-slide]::before{
+  content:"";order:1;flex:1 1 auto;min-width:16px;height:1px;
+  background:var(--rule);align-self:center;opacity:.75}
+.sec-head[data-slide]::after,h3[data-slide]::after{
+  content:"슬라이드 " attr(data-slide) "쪽";order:2;flex:none;
+  font-family:var(--mono);font-size:10px;letter-spacing:.05em;
+  color:var(--ink3);white-space:nowrap;align-self:center}
+html[data-lang="en"] .sec-head[data-slide]::after,
+html[data-lang="en"] h3[data-slide]::after{content:"slide " attr(data-slide)}
+@media(max-width:900px){
+  .sec-head[data-slide]::before,h3[data-slide]::before{min-width:10px}
+  .sec-head[data-slide]::after,h3[data-slide]::after{font-size:9.5px}
+}
+
+figure{margin:28px 0;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:13px;color:var(--ink2);margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);line-height:1.6}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.mini{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.mini .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink2);text-align:center;margin-top:8px;line-height:1.4}
+.mini svg{display:block;width:100%;height:auto}
+/* 이 과목 도해는 블록도와 흐름도다. 세리프를 쓰면 도면이 아니라 논문처럼 보인다. */
+.svgtxt{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svglab{font-family:var(--mono);font-size:11px;fill:var(--ink2)}
+.svgnum{font-family:var(--mono);font-size:13px;font-weight:600}
+
+/* ── 용어 뜯어보기 ────────────────────────────────────────────────
+   이 노트의 핵심 장치. 개념이 어려운 게 아니라 그 말이 어느 세계의 말인지
+   몰라서 막히는 걸 푼다. 기본은 펼쳐둔다(open). 모르는 사람에게 보이지
+   않으면 의미가 없기 때문이다. 대신 접을 수 있다. */
+.jargon{margin:18px 0;border:1px dashed var(--rule);border-radius:8px;background:var(--chip)}
+.jargon>summary{cursor:pointer;list-style:none;padding:9px 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:8px;user-select:none;border-top:none;padding-top:9px}
+.jargon>summary::-webkit-details-marker{display:none}
+.jargon>summary::before{content:"\25be";font-size:9px;display:inline-block;transition:transform .15s}
+.jargon:not([open])>summary::before{transform:rotate(-90deg)}
+.jargon>summary:hover{color:var(--ink2)}
+.jargon{border-top:1px dashed var(--rule);padding-top:0}
+.jargon .body{padding:2px 16px 14px;font-size:14px;color:var(--ink2);line-height:1.7;margin-top:0}
+.jargon .body>*:first-child{margin-top:0}
+.jargon .body>*:last-child{margin-bottom:0}
+.jargon .parts{width:100%;border-collapse:collapse;margin:8px 0}
+.jargon .parts td{padding:6px 12px 6px 0;vertical-align:top;border-bottom:1px solid var(--rule);font-size:13.5px}
+.jargon .parts tr:last-child td{border-bottom:0}
+.jargon .parts td:first-child{white-space:nowrap;width:1%;color:var(--ink3);padding-right:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:9px}
+@media(max-width:900px){.jargon .parts td:first-child{white-space:normal}}
+
+/* ── 인터랙티브 도구 ────────────────────── */
+.play{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px;margin:28px 0}
+.plab{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin:20px 0 9px}
+.plab:first-child{margin-top:0}
+.qrow{border:1px solid var(--rule);border-radius:8px;padding:13px 15px;margin-bottom:9px;background:var(--paper);transition:.15s}
+.qrow.ok{border-color:var(--green);background:rgba(var(--green-rgb),.06)}
+.qrow.no{border-color:var(--amber);background:var(--amber-bg)}
+.qrow .q{font-size:14.5px;line-height:1.55;margin-bottom:10px}
+.qrow .opts{display:flex;flex-wrap:wrap;gap:6px}
+.qrow .opts button{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:6px 11px;background:var(--card);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer;transition:.13s}
+.qrow .opts button:hover:not(:disabled){border-color:var(--sel);color:var(--sel);background:var(--sel-soft)}
+.qrow .opts button:disabled{cursor:default;opacity:.5}
+.qrow .opts button.pick{opacity:1}
+.qrow .opts button.right{border-color:var(--green);color:var(--green);background:rgba(var(--green-rgb),.1);font-weight:600;opacity:1}
+.qrow .opts button.wrong{border-color:var(--amber);color:var(--amber);background:rgba(var(--amber-rgb),.12);font-weight:600;opacity:1}
+.qrow .why{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule);font-size:13.5px;color:var(--ink2);line-height:1.6;display:none}
+.qrow.done .why{display:block}
+.score{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink2);margin-bottom:14px;padding:9px 13px;background:var(--chip);border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.score button{font-family:var(--mono);font-size:11px;padding:5px 10px;background:var(--card);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer}
+.score button:hover{border-color:var(--sel);color:var(--sel)}
+.presets{display:flex;flex-wrap:wrap;gap:7px}
+.presets button{font-family:var(--sans);font-size:12.5px;padding:7px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer;transition:.13s}
+.presets button:hover{border-color:var(--sel);color:var(--sel);background:var(--sel-soft)}
+.presets button.act{border-color:var(--green);color:var(--green);background:rgba(var(--green-rgb),.06);font-weight:600}
+.verdict{border-radius:8px;padding:15px 18px;font-size:14.5px;line-height:1.65}
+.verdict.ok{background:rgba(var(--green-rgb),.08);border:1px solid rgba(var(--green-rgb),.3);color:var(--green-deep)}
+.verdict.bad{background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-deep)}
+.verdict .hd{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:8px}
+.verdict strong{font-weight:700}
+#tbsvg [data-part]{transition:opacity .22s ease}
+@media(prefers-reduced-motion:reduce){#tbsvg [data-part]{transition:none}}
+.hintline{font-size:13px;color:var(--ink2);margin-top:16px;line-height:1.6;border-top:1px solid var(--rule);padding-top:13px}
+/* 애니메이션 슬라이더. 덱이 같은 그림을 여러 장에 걸쳐 움직이는 구간을 한 자리에서 밟아본다. */
+/* 마크업 규약과 동작은 anim.js 가 단일 출처다. 스크립트가 없으면 첫 프레임만 보이고 막대가 안 생긴다. */
+.anim [data-f]{display:none}
+.anim [data-f~="0"]{display:revert}
+.anim.js-anim [data-f]{display:none}
+.anim.js-anim [data-f].on{display:revert}
+.anim:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.animbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px;padding-top:15px;border-top:1px solid var(--rule)}
+.animbar button{font-family:var(--mono);font-size:12px;line-height:1.2;padding:8px 11px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--ink2);cursor:pointer;transition:.13s}
+.animbar button:hover:not(:disabled){border-color:var(--sel);color:var(--sel);background:var(--sel-soft)}
+.animbar button:disabled{opacity:.35;cursor:default}
+.animbar .animplay{width:104px;min-width:0;text-align:center;white-space:nowrap}
+.animrange{flex:1 1 110px;min-width:0;accent-color:var(--blue);height:22px;cursor:pointer}
+.animstep{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;color:var(--ink3);flex:none;width:68px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.animcap{margin-top:15px;background:var(--paper);border-left:3px solid var(--ink);border-radius:0 7px 7px 0;padding:13px 16px;font-size:14px;line-height:1.65;color:var(--ink2)}
+.animcap[data-src]::before{content:"슬라이드 " attr(data-src) "쪽";display:block;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+html[data-lang="en"] .animcap[data-src]::before{content:"slide " attr(data-src)}
+@media(prefers-reduced-motion:reduce){.animbar button{transition:none}}
+
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px}
+@media(max-width:900px){table{display:block;max-width:100%;overflow-x:auto}}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:500}
+td.hd{font-weight:650;color:var(--ink)}
+
+footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:28px;margin-top:20px;font-size:13.5px;color:var(--ink3);line-height:1.7}
+footer a{color:var(--blue)}
+/* 본문 링크. 규칙이 없으면 브라우저 기본 남색이 나오고 다크모드에서 묻는다. */
+main a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(var(--blue-rgb),.4)}
+main a:hover{border-bottom-color:var(--blue);background:rgba(var(--blue-rgb),.09)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ── 테마 토글 ──────────────────────────── */
+.theme-btn{position:fixed;left:16px;bottom:16px;z-index:70;
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  padding:7px 11px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--card);color:var(--ink2);cursor:pointer;
+  box-shadow:0 1px 6px var(--shadow);transition:.13s}
+.theme-btn:hover{border-color:var(--sel);color:var(--sel)}
+@media(max-width:900px){.theme-btn{left:10px;bottom:10px;font-size:10.5px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.theme-btn{transition:none}}
+
+/* ── 언어 전환 ──────────────────────────── */
+/* 언어 표시는 어떤 규칙보다 우선해야 한다. 더 구체적인 선택자가 display 를 되살린다. */
+html[data-lang="ko"] [lang="en"]{display:none!important}
+html[data-lang="en"] [lang="ko"]{display:none!important}
+.lang-btn{position:fixed;left:16px;bottom:56px;z-index:70;
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  padding:7px 11px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--card);color:var(--ink2);cursor:pointer;
+  box-shadow:0 1px 6px var(--shadow);transition:.13s}
+.lang-btn:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:900px){.lang-btn{left:10px;bottom:46px;font-size:10.5px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.lang-btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">CEN 598 &middot; Advanced Digital Design and Verification &middot; Aman Arora</div>
+  <h1 class="title">Lecture 23<br>Last Day</h1>
+  <p class="subtitle" lang="ko">한 학기의 마지막 수업이다. 배운 것을 <strong>Design 과 Verification 두 줄로 다시 세우고</strong>, 두 직무의 하루, coverage 로 굴러가는 검증, regression, 그리고 <strong>12/7 기말의 형식과 시험 환경</strong>을 알려 준다. 새 개념보다 지도가 중요한 강의라 이 노트도 <strong>앞 강의로 보내는 길잡이</strong>로 쓴다.</p>
+  <p class="subtitle" lang="en">The last class of the semester. It <strong>lays everything back out as two tracks, Design and Verification</strong>, walks through a day in each role, coverage-driven verification and regression, and then covers <strong>the format and environment of the 12/7 final.</strong> The map matters more than any new concept here, so this note works mainly as <strong>a guide back into earlier lectures.</strong></p>
+  <div class="meta" lang="ko">
+    <span class="chip">슬라이드 21쪽</span>
+    <span class="chip">2026년 12월 2일 (수)</span>
+    <span class="chip hot">기말 12/7 (월) 12:10-2:00 PM &middot; BAC 116</span>
+    <span class="chip dim">Review + Mock Final Exam</span>
+    <span class="chip dim">12, 13쪽은 덱에서 숨김</span>
+  </div>
+  <div class="meta" lang="en">
+    <span class="chip">21 slides</span>
+    <span class="chip">Wednesday, December 2, 2026</span>
+    <span class="chip hot">final 12/7 (Mon) 12:10-2:00 PM &middot; BAC 116</span>
+    <span class="chip dim">Review + Mock Final Exam</span>
+    <span class="chip dim">slides 12 and 13 are hidden in the deck</span>
+  </div>
+  <a class="backlink" href="../index.html" lang="ko">&larr; 강의 목록으로</a>
+  <a class="backlink" href="../index.html" lang="en">&larr; All lectures</a>
+</header>
+<nav class="toc">
+  <div class="mini-head">
+    <a class="back" href="../index.html" lang="ko">&larr; 강의 목록</a>
+    <a class="back" href="../index.html" lang="en">&larr; All lectures</a>
+    <div class="mod">Lecture 23</div>
+    <div class="name">Last Day</div>
+    <div class="rule"></div>
+  </div>
+  <div class="lab" lang="ko">목차</div>
+  <div class="lab" lang="en">Contents</div>
+  <a href="#s0"><span class="n">00</span><span lang="ko">이 강의가 하는 일</span><span lang="en">What this lecture does</span></a>
+  <a href="#s1"><span class="n">01</span><span lang="ko">한 학기 지도 (Recap)</span><span lang="en">The semester map (Recap)</span></a>
+  <a href="#s2"><span class="n">02</span><span lang="ko">앞으로의 흐름 (Future Trends)</span><span lang="en">Future trends</span></a>
+  <a href="#s3"><span class="n">03</span><span lang="ko">진로와 수업 밖의 기술</span><span lang="en">Careers and skills beyond coursework</span></a>
+  <a href="#s4"><span class="n">04</span><span lang="ko">설계 엔지니어의 하루</span><span lang="en">Life of a design engineer</span></a>
+  <a href="#s5"><span class="n">05</span><span lang="ko">검증 엔지니어의 하루</span><span lang="en">Life of a verification engineer</span></a>
+  <a href="#s6"><span class="n">06</span><span lang="ko">SV 코드 말고 하는 일</span><span lang="en">What engineers do besides writing SV</span></a>
+  <a href="#s7"><span class="n">07</span><span lang="ko">Coverage Driven Verification</span><span lang="en">Coverage Driven Verification</span></a>
+  <a href="#s8"><span class="n">08</span><span lang="ko">Regression</span><span lang="en">Regression</span></a>
+  <a href="#s9"><span class="n">09</span><span lang="ko">Coverage 와 regression pass rate</span><span lang="en">Coverage and regression pass rate</span></a>
+  <a href="#s10"><span class="n">10</span><span lang="ko">다섯 개의 짝 (Discussion topics)</span><span lang="en">Five pairs (discussion topics)</span></a>
+  <a href="#s11"><span class="n">11</span><span lang="ko">숨김 슬라이드 두 장</span><span lang="en">The two hidden slides</span></a>
+  <a href="#s12"><span class="n">12</span><span lang="ko">기말 형식과 시험 환경</span><span lang="en">Final exam format and environment</span></a>
+  <a href="#s13"><span class="n">13</span><span lang="ko">Mock exam</span><span lang="en">Mock exam</span></a>
+  <a href="#s14"><span class="n">14</span><span lang="ko">마지막 인사와 강의 평가</span><span lang="en">Closing and course evaluation</span></a>
+  <a href="#s15"><span class="n">15</span><span lang="ko">직접 해보기: 어느 쪽인가</span><span lang="en">Try it: which side is it?</span></a>
+  <a href="#s16"><span class="n">16</span><span lang="ko">정리 &amp; 기말 준비</span><span lang="en">Recap &amp; final exam prep</span></a>
+</nav>
+
+<main>
+<section id="s0">
+  <div class="sec-head" data-slide="1"><span class="sec-num">00</span><h2 lang="ko">이 강의가 하는 일</h2><h2 lang="en">What this lecture does</h2></div>
+  <p lang="ko">12/2 (수), 담당 강사 Aman Arora 의 <strong>마지막 수업</strong>이다. 강의 사이트 Schedule 은 이 날을 <strong>Review + Mock Final Exam</strong> 이라고 부르고, 올라온 덱의 제목은 <strong>Last Day</strong> 다. 예전 일정표에서 이 자리는 <strong>Testing</strong> 이었는데 그 강의는 빠지고 이 복습이 들어왔다. 그래서 이 과목에서 manufacturing test(DFT 쪽)는 <a href="L01-course-intro.html#s9">Lecture 1 의 Verification 대 Testing 구분</a> 정도로만 남는다.</p>
+  <p lang="en">Wednesday 12/2, the <strong>last class</strong>, taught by the course instructor Aman Arora. The course website's Schedule calls the day <strong>Review + Mock Final Exam</strong>; the deck that went up is titled <strong>Last Day</strong>. In the old schedule this slot was <strong>Testing</strong>; that lecture was dropped for this review, so manufacturing test (the DFT side) stays at the level of <a href="L01-course-intro.html#s9">Lecture 1's Verification vs Testing distinction</a>.</p>
+  <p lang="ko">덱은 21쪽이다. <strong>12쪽과 13쪽은 원본 PPTX 에서 숨김 처리</strong>되어 있다. 이 저장소는 숨김 슬라이드를 되살려 변환하므로 PDF 에는 들어 있고 쪽 번호도 원본과 같다. 두 쪽은 강의에서는 넘긴 슬라이드라 <a href="#s11">11절</a>에 따로 모았다. 렌더해서 보니 펜 필기 같은 흔적은 없다. 발표자 노트는 1쪽과 2쪽에 똑같이 <strong>"Talk about the cycle"</strong> 한 줄뿐이다. 무슨 cycle 인지는 적혀 있지 않다. 5, 6쪽의 두 그림이 둘 다 되돌아가는 고리를 품고 있고 8쪽의 CDV 도 고리라서 그 이야기일 수 있지만, 이건 이 노트의 짐작이다.</p>
+  <p lang="en">The deck has 21 slides. <strong>Slides 12 and 13 are hidden in the original PPTX.</strong> This repository un-hides slides before converting, so the PDF has them and the page numbers match the original. They were skipped in class, so <a href="#s11">§11</a> collects them separately; the renders show no pen annotations. The speaker notes hold one line, <strong>"Talk about the cycle"</strong>, on both slide 1 and slide 2, without saying which cycle. The two pictures on slides 5 and 6 each contain a loop, and slide 8's CDV is a loop too, so that may be it, but that's this note's guess.</p>
+  <p lang="ko"><strong>이 강의는 Design Flow 지도의 어디인가.</strong> 한 칸이 아니라 <strong>지도 전체</strong>다. <a href="L01-course-intro.html#s2">Lecture 1 의 일곱 단계</a>에서 이 과목이 맡은 곳은 RTL 과 그 검증, 곧 front-end 였다(<a href="L01-course-intro.html#s4">L01 04절</a>). 오늘 덱은 그 front-end 를 두 직무로 갈라서 사람의 하루로 다시 보여 주고(4, 5절), 검증이 언제 끝나는지를 숫자로 보여 준다(7~9절). 지도 바깥에 있는 synthesis 와 STA 는 "그 사람들과 주고받는다" 는 칸으로만 나온다.</p>
+  <p lang="en"><strong>Where is this lecture on the Design Flow map?</strong> Not in one box: <strong>the whole map.</strong> Of <a href="L01-course-intro.html#s2">Lecture 1's seven stages</a>, this course owned RTL and its verification, the front-end (<a href="L01-course-intro.html#s4">L01 §04</a>). Today's deck splits that front-end into the two roles and shows each as a working day (§4, §5), then shows with numbers when verification is done (§7 to §9). Synthesis and STA, outside the course's patch, appear only as boxes saying "iterate with those people".</p>
+  <table>
+    <thead><tr><th><span lang="ko">쪽</span><span lang="en">Slides</span></th><th><span lang="ko">주제</span><span lang="en">Topic</span></th><th><span lang="ko">이 노트</span><span lang="en">This note</span></th><th><span lang="ko">다시 볼 곳</span><span lang="en">Look back at</span></th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>Recap</td><td><a href="#s1">01</a></td><td><span lang="ko">01절 표가 전 강의로 간다</span><span lang="en">§01's table links every lecture</span></td></tr>
+      <tr><td>3-4</td><td>Future Trends, Careers</td><td><a href="#s2">02</a>, <a href="#s3">03</a></td><td><a href="L10-soc-architecture.html#s16">L10 &middot; 16</a>, <a href="L15-cpu-verification.html#s12">L15 &middot; 12</a></td></tr>
+      <tr><td>5-6</td><td>Life of a Design / Verification Engineer</td><td><a href="#s4">04</a>, <a href="#s5">05</a></td><td><a href="L02-design-and-verification-overview.html#s3">L02 &middot; 03</a>, <a href="L02-design-and-verification-overview.html#s20">20</a></td></tr>
+      <tr><td>7-10</td><td><span lang="ko">SV 밖의 일, CDV, regression, 그래프</span><span lang="en">non-SV work, CDV, regression, the graph</span></td><td><a href="#s6">06</a>~<a href="#s9">09</a></td><td><a href="L13-verification-concepts.html#s14">L13 &middot; 14</a>~<a href="L13-verification-concepts.html#s16">16</a>, <a href="L15-cpu-verification.html#s1">L15 &middot; 01</a>, <a href="L15-cpu-verification.html#s2">02</a></td></tr>
+      <tr><td>11-13</td><td>Discussion topics <span lang="ko">(12, 13 숨김)</span><span lang="en">(12, 13 hidden)</span></td><td><a href="#s10">10</a>, <a href="#s11">11</a></td><td><span lang="ko">짝마다 따로</span><span lang="en">per pair</span></td></tr>
+      <tr><td>14-18</td><td><span lang="ko">기말 형식, 시험 환경, mock exam</span><span lang="en">final format, environment, mock exam</span></td><td><a href="#s12">12</a>, <a href="#s13">13</a></td><td><a href="LAB0-tools-tutorial.html#s1">Lab 0 &middot; 01</a></td></tr>
+      <tr><td>19-21</td><td><span lang="ko">마무리, 강의 평가</span><span lang="en">closing, course evaluation</span></td><td><a href="#s14">14</a></td><td></td></tr>
+    </tbody>
+  </table>
+  <p lang="ko"><strong>오늘 나오는 약어와 새 용어.</strong> 새로 푸는 것은 <strong>RISC-V</strong>, <strong>coverage closure</strong> 와 슬라이드의 <strong>90:10 Rule</strong>, <strong>simulation profiling</strong>, <strong>CDV</strong>(Coverage Driven Verification), <strong>coverage hole</strong>, <strong>sanity / nightly / weekly regression</strong>, 그리고 기말 환경의 <strong>Verilator</strong> 와 <strong>Surfer</strong> 다. ECO, STA, bring-up, soak, GLS 는 앞 강의에서 풀었으니 그리로 보낸다. <strong>하나만 고르라면 CDV 다.</strong> 5쪽부터 10쪽까지가 전부 "coverage 숫자가 다음 행동을 정한다" 는 한 생각의 여러 얼굴이다.</p>
+  <p lang="en"><strong>Acronyms and new terms today.</strong> Newly unpacked: <strong>RISC-V</strong>, <strong>coverage closure</strong> with the slide's <strong>90:10 Rule</strong>, <strong>simulation profiling</strong>, <strong>CDV</strong> (Coverage Driven Verification), <strong>coverage hole</strong>, <strong>sanity / nightly / weekly regression</strong>, and the exam environment's <strong>Verilator</strong> and <strong>Surfer</strong>. ECO, STA, bring-up, soak and GLS were unpacked earlier and point back there. <strong>If you pick one, pick CDV:</strong> slides 5 to 10 are all faces of one idea, coverage numbers deciding what you do next.</p>
+</section>
+
+<section id="s1">
+  <div class="sec-head" data-slide="2"><span class="sec-num">01</span><h2 lang="ko">한 학기 지도 (Recap)</h2><h2 lang="en">The semester map (Recap)</h2></div>
+  <p lang="ko">2쪽은 표 하나다. 왼쪽 칸이 <strong>Design</strong> 과 <strong>Verification</strong> 둘이고, 오른쪽에 그 줄기에서 배운 주제가 여섯 개씩 붙는다. 오른쪽 위에 <strong>"+ 6 Labs, 5 Quizzes, 1 Mock Exam, 1 Exam"</strong> 이 따로 적혀 있다. 아래 표는 그 2쪽을 그대로 옮기고 <strong>각 주제를 이 저장소의 노트에 연결한 것</strong>이다. 연결은 이 노트가 붙였다.</p>
+  <p lang="en">Slide 2 is one table. The left column has two cells, <strong>Design</strong> and <strong>Verification</strong>, and each gets six topics on the right. Top right, separately: <strong>"+ 6 Labs, 5 Quizzes, 1 Mock Exam, 1 Exam"</strong>. The table below reproduces slide 2 and <strong>links each topic to its note in this repository</strong>; the links are this note's addition.</p>
+  <table>
+    <thead><tr><th><span lang="ko">줄기</span><span lang="en">Track</span></th><th><span lang="ko">2쪽의 주제</span><span lang="en">Topic on slide 2</span></th><th><span lang="ko">강의 노트</span><span lang="en">Lecture notes</span></th><th>Lab</th></tr></thead>
+    <tbody>
+      <tr><td class="cD" rowspan="6">Design</td><td>System Verilog for Design</td><td><a href="L03-system-verilog-for-design.html">Lecture 3</a></td><td><a href="LAB0-tools-tutorial.html">Lab 0</a></td></tr>
+      <tr><td>SoC Architecture and Interconnect</td><td><a href="L10-soc-architecture.html">Lecture 10</a>, <a href="L11-soc-interconnect.html">11</a></td><td><a href="LAB3-systolic-matmul.html#s10">Lab 3 Part 4 (APB)</a></td></tr>
+      <tr><td>Pipelined MIPS processor design</td><td><a href="L06-pipelined-cpu-design.html">Lecture 6</a></td><td><a href="LAB2-mips-processor-design.html">Lab 2</a></td></tr>
+      <tr><td>FIFO design</td><td><a href="L05-fifo-design.html">Lecture 5</a></td><td><a href="LAB1-fifo-design.html">Lab 1</a></td></tr>
+      <tr><td>Matrix multiplication accelerator design</td><td><a href="L09-matmul-accelerator.html">Lecture 9</a></td><td><a href="LAB3-systolic-matmul.html">Lab 3</a></td></tr>
+      <tr><td>Floating point unit design</td><td><a href="L08-floating-point.html">Lecture 8</a></td><td><a href="LAB3-systolic-matmul.html#s3">Lab 3 (FP8)</a></td></tr>
+      <tr><td class="cV" rowspan="6">Verification</td><td>System Verilog for Verification</td><td><a href="L12-sv-for-verification.html">Lecture 12</a></td><td><a href="LAB4-fifo-verification.html">Lab 4</a></td></tr>
+      <tr><td>UVM</td><td><a href="L16-uvm-1.html">Lecture 16</a>, <a href="L17-uvm-2.html">17</a>, <a href="L18-uvm-3.html">18</a>, <a href="L19-uvm-review.html">19</a></td><td><span lang="ko">Lab 6 (APB agent, 노트 없음)</span><span lang="en">Lab 6 (APB agent, no page)</span></td></tr>
+      <tr><td>CPU verification</td><td><a href="L15-cpu-verification.html">Lecture 15</a></td><td><a href="LAB5-mips-verification.html">Lab 5</a></td></tr>
+      <tr><td>SoC verification</td><td><a href="L20-soc-verification.html#s1">Lecture 20</a></td><td></td></tr>
+      <tr><td>Formal verification</td><td><span lang="ko">Lecture 21 (노트 아직 없음)</span><span lang="en">Lecture 21 (no note yet)</span></td><td></td></tr>
+      <tr><td>Emulation</td><td><a href="L22-emulation.html#s1">Lecture 22</a></td><td></td></tr>
+    </tbody>
+  </table>
+  <p lang="ko"><strong>표에 이름이 없는 강의도 있다.</strong> 2쪽은 주제별로 묶었기 때문에 다음 여섯 강의는 칸이 없다. 그래도 기말 범위 밖이라는 뜻은 아니다. 오히려 Design 과 Verification 을 잇는 개념이 여기 몰려 있다.</p>
+  <p lang="en"><strong>Some lectures have no row.</strong> Slide 2 groups by topic, so these six have no cell. That doesn't put them outside the final; if anything, the concepts tying Design to Verification live here.</p>
+  <table>
+    <thead><tr><th><span lang="ko">강의</span><span lang="en">Lecture</span></th><th><span lang="ko">무엇을 했나</span><span lang="en">What it covered</span></th><th><span lang="ko">어느 줄기에 붙나</span><span lang="en">Which track it feeds</span></th></tr></thead>
+    <tbody>
+      <tr><td><a href="L01-course-intro.html">Lecture 1</a></td><td>Course Intro and Design Flow</td><td><span lang="ko">둘 다. 이 과목 전체의 지도</span><span lang="en">both; the map for the whole course</span></td></tr>
+      <tr><td><a href="L02-design-and-verification-overview.html">Lecture 2</a></td><td>Digital Design and Verif Review</td><td><span lang="ko">둘 다. 4, 5절 그림의 원본이 여기 있다</span><span lang="en">both; §4 and §5's pictures first appeared here</span></td></tr>
+      <tr><td><a href="L04-clock-and-reset.html">Lecture 4</a></td><td>Clock and Reset (Timing, CDC, RDC)</td><td class="cD">Design</td></tr>
+      <tr><td><a href="L07-efficient-design.html">Lecture 7</a></td><td>Efficient design methods</td><td class="cD">Design</td></tr>
+      <tr><td><a href="L13-verification-concepts.html">Lecture 13</a></td><td>Verification Concepts</td><td class="cV">Verification</td></tr>
+      <tr><td><a href="L14-efficient-verification.html">Lecture 14</a></td><td>Efficient verification methods</td><td class="cV">Verification</td></tr>
+    </tbody>
+  </table>
+  <div class="def">
+    <span class="tag"><span lang="ko">표 읽기</span><span lang="en">Reading the table</span></span>
+    <div lang="ko"><ol><li><strong>왼쪽 두 칸</strong>: Design 줄기 여섯 주제, Verification 줄기 여섯 주제. 2쪽 원본은 두 줄기 모두 맨 아래에 빈 줄이 하나씩 더 있다. 내용은 없다</li><li><strong>Design 의 순서</strong>는 수업 순서가 아니다. SV for Design(3강) 다음에 SoC(10, 11강)가 먼저 나오고, MIPS(6강), FIFO(5강), Matmul(9강), FP(8강) 순이다. 같은 줄기 안에서도 날짜순이 아니다</li><li><strong>Verification 은 거의 수업 순서</strong>다. SV for Verification(12강) &rarr; UVM(16~19강) &rarr; CPU verification(15강) &rarr; SoC(20강) &rarr; Formal(21강) &rarr; Emulation(22강). CPU verification 만 UVM 보다 먼저 했다</li><li><strong>"6 Labs"</strong>: Schedule 에는 Lab 0 부터 6 까지 일곱이 있다. Lab 0 은 도구 실습이라 빼고 센 것으로 보인다(이 노트의 짐작). 앞 셋(1~3)이 설계, 뒤 셋(4~6)이 검증이다</li><li><strong>"5 Quizzes, 1 Mock Exam, 1 Exam"</strong>: Mock Exam 은 오늘 수업의 것(13절), Exam 은 12/7 기말(12절)이다</li></ol></div>
+    <div lang="en"><ol><li><strong>The two left cells</strong>: six Design topics and six Verification topics. On the original slide each track also has one blank row at the bottom, with nothing in it</li><li><strong>The Design order</strong> isn't class order: SV for Design (L3), then SoC (L10, 11), then MIPS (L6), FIFO (L5), Matmul (L9), FP (L8). Not chronological even within the track</li><li><strong>Verification is nearly class order</strong>: SV for Verification (L12) &rarr; UVM (L16 to 19) &rarr; CPU verification (L15) &rarr; SoC (L20) &rarr; Formal (L21) &rarr; Emulation (L22). Only CPU verification came before UVM</li><li><strong>"6 Labs"</strong>: the Schedule has seven, Lab 0 to Lab 6. Lab 0 is the tools tutorial and seems to be left out of the count (this note's guess). The first three (1 to 3) are design, the last three (4 to 6) verification</li><li><strong>"5 Quizzes, 1 Mock Exam, 1 Exam"</strong>: the mock exam is today's (§13); the exam is the 12/7 final (§12)</li></ol></div>
+  </div>
+  <div class="callout">
+    <p lang="ko"><strong>Lab 의 모양이 두 줄기를 그대로 잇는다.</strong> Lab 4 는 Lab 1 의 FIFO 를, Lab 5 는 Lab 2 의 MIPS 를 검증 대상으로 다시 가져왔다. 자기 손으로 짠 RTL 을 다른 모자를 쓰고 다시 두들긴 셈이다. 4절 그림의 5번 칸 "검증 엔지니어와 주고받기" 를 혼자서 양쪽 다 해 본 것이 Lab 4, 5 다(<a href="LAB4-fifo-verification.html#s1">Lab 4 01절</a>, <a href="LAB5-mips-verification.html#s1">Lab 5 01절</a>).</p>
+    <p lang="en"><strong>The labs connect the two tracks directly.</strong> Lab 4 brought back Lab 1's FIFO and Lab 5 brought back Lab 2's MIPS as the things to verify: your own RTL, hit again wearing the other hat. Labs 4 and 5 are box 5 of §4's picture, "iterate with verification engineers", played from both sides by one person (<a href="LAB4-fifo-verification.html#s1">Lab 4 §01</a>, <a href="LAB5-mips-verification.html#s1">Lab 5 §01</a>).</p>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sec-head" data-slide="3"><span class="sec-num">02</span><h2 lang="ko">앞으로의 흐름 (Future Trends)</h2><h2 lang="en">Future trends</h2></div>
+  <p lang="ko">3쪽은 불릿 두 덩어리다. <strong>하드웨어 설계와 검증의 흐름</strong>으로 RISC-V, Chiplets, Hardware for machine learning, Machine learning for hardware(그 아래 "Arch, design, verif, EDA")를 들고, 따로 <strong>The open-source hardware movement</strong> 아래에 IPs, Tools, Methodologies 를 든다. 슬라이드는 이름만 적었다. 아래 표의 "이 과목에서 본 곳" 은 이 노트가 이은 것이다.</p>
+  <p lang="en">Slide 3 is two groups of bullets. Under <strong>trends in hardware design and verification</strong>: RISC-V, Chiplets, Hardware for machine learning, and Machine learning for hardware (with "Arch, design, verif, EDA" beneath it). Separately, under <strong>the open-source hardware movement</strong>: IPs, Tools, Methodologies. The slide only names them; the "where we saw it" column below is this note's linking.</p>
+  <table>
+    <thead><tr><th><span lang="ko">3쪽의 항목</span><span lang="en">Item on slide 3</span></th><th><span lang="ko">이 과목에서 본 곳</span><span lang="en">Where we saw it in this course</span></th></tr></thead>
+    <tbody>
+      <tr><td>RISC-V</td><td><span lang="ko"><a href="L15-cpu-verification.html#s12">Lecture 15 의 12절</a>: CORE-V 와 Ibex, riscv-dv 가 전부 RISC-V 쪽 공개 프로젝트였다</span><span lang="en"><a href="L15-cpu-verification.html#s12">Lecture 15, §12</a>: CORE-V, Ibex and riscv-dv are all open RISC-V projects</span></td></tr>
+      <tr><td>Chiplets</td><td><span lang="ko"><a href="L10-soc-architecture.html#s16">Lecture 10 의 16절</a>: 한 패키지 안에 die 여럿</span><span lang="en"><a href="L10-soc-architecture.html#s16">Lecture 10, §16</a>: several dies in one package</span></td></tr>
+      <tr><td>Hardware for machine learning</td><td><span lang="ko"><a href="L09-matmul-accelerator.html#s4">Lecture 9 의 04절</a>: DNN 은 결국 행렬곱이고, 그 가속기가 Lab 3 의 systolic array 다. <a href="L08-floating-point.html">Lecture 8</a> 의 작은 FP 형식도 같은 흐름이다</span><span lang="en"><a href="L09-matmul-accelerator.html#s4">Lecture 9, §04</a>: DNNs come down to matrix multiplication, and Lab 3's systolic array is that accelerator. <a href="L08-floating-point.html">Lecture 8</a>'s small FP formats belong to the same trend</span></td></tr>
+      <tr><td>Machine learning for hardware</td><td><span lang="ko"><a href="L07-efficient-design.html#s9">Lecture 7 의 09절</a>: LLM 으로 RTL 최적화하기. 슬라이드는 architecture, design, verification, EDA 네 곳 모두에 ML 이 들어온다고 적었다</span><span lang="en"><a href="L07-efficient-design.html#s9">Lecture 7, §09</a>: optimizing RTL with an LLM. The slide says ML is coming into all four of architecture, design, verification and EDA</span></td></tr>
+      <tr><td>Open-source: IPs</td><td><span lang="ko"><a href="L07-efficient-design.html#s11">Lecture 7 의 11절</a>, <a href="L14-efficient-verification.html#s13">Lecture 14 의 13절</a>: OpenTitan 저장소</span><span lang="en"><a href="L07-efficient-design.html#s11">Lecture 7, §11</a> and <a href="L14-efficient-verification.html#s13">Lecture 14, §13</a>: the OpenTitan repository</span></td></tr>
+      <tr><td>Open-source: Tools</td><td><span lang="ko">기말 환경이 바로 이것이다. Lab 은 Synopsys VCS, Verdi 로 했지만 기말은 <strong>Verilator 와 Surfer</strong> 로 본다(<a href="#s12">12절</a>)</span><span lang="en">The final's environment is exactly this: the labs used Synopsys VCS and Verdi, but the final runs on <strong>Verilator and Surfer</strong> (<a href="#s12">§12</a>)</span></td></tr>
+      <tr><td>Open-source: Methodologies</td><td><span lang="ko"><a href="L14-efficient-verification.html#s13">Lecture 14 의 13절</a>: OpenTitan 의 DV 방법론 문서. UVM 자체도 Accellera 가 공개한 표준이다(<a href="L16-uvm-1.html#s13">Lecture 16 의 13절</a>)</span><span lang="en"><a href="L14-efficient-verification.html#s13">Lecture 14, §13</a>: OpenTitan's DV methodology docs. UVM itself is an open Accellera standard (<a href="L16-uvm-1.html#s13">Lecture 16, §13</a>)</span></td></tr>
+    </tbody>
+  </table>
+  <details class="jargon" open>
+    <summary><span lang="ko">용어 뜯어보기 &middot; RISC-V</span><span lang="en">Unpacking the jargon &middot; RISC-V</span></summary>
+    <div class="body">
+      <table class="parts" lang="ko">
+        <tr><td>풀네임</td><td>약어가 아니다. "risk five" 로 읽는다. RISC 는 Reduced Instruction Set Computer</td></tr>
+        <tr><td>한 줄</td><td>누구나 라이선스 비용 없이 쓰도록 공개된 <strong>명령어 집합(ISA) 규격</strong></td></tr>
+        <tr><td>언제</td><td>CPU 를 새로 설계하거나 SoC 에 넣을 코어를 고를 때. 이 과목에서는 Lecture 15 의 CORE-V, Ibex 가 RISC-V 코어였다</td></tr>
+        <tr><td>누가</td><td>ISA 를 고르는 것은 architecture 쪽, 그 ISA 를 microarchitecture 로 짓는 것은 설계 엔지니어, ISS 와 random instruction generator 로 맞는지 보는 것은 검증 엔지니어</td></tr>
+        <tr><td>헷갈리는 것</td><td><strong>칩도 코어도 아니고 규격이다.</strong> 같은 RISC-V 위에 서로 다른 microarchitecture 가 여럿 있다(Lecture 1 08절의 architecture 대 microarchitecture). Lab 2 의 MIPS 도 RISC 계열이지만 다른 ISA 다</td></tr>
+      </table>
+      <table class="parts" lang="en">
+        <tr><td>Full name</td><td>not an acronym; read "risk five". RISC is Reduced Instruction Set Computer</td></tr>
+        <tr><td>One line</td><td>an <strong>instruction set architecture</strong> published so anyone can use it without licence fees</td></tr>
+        <tr><td>When</td><td>when designing a CPU or picking a core for an SoC; Lecture 15's CORE-V and Ibex are RISC-V cores</td></tr>
+        <tr><td>Who</td><td>architecture picks the ISA, design engineers build a microarchitecture for it, verification checks it with an ISS and a random instruction generator</td></tr>
+        <tr><td>Easy to confuse</td><td><strong>a specification, not a chip or a core</strong>; many microarchitectures implement the same RISC-V (Lecture 1 §08). Lab 2's MIPS is also RISC-style, but a different ISA</td></tr>
+      </table>
+    </div>
+  </details>
+  <p lang="ko">RISC-V 의 기원(UC Berkeley 에서 시작했고 지금은 RISC-V International 이 관리한다)은 슬라이드 밖 보충이다. 슬라이드가 이것을 "흐름" 에 넣은 이유는 적혀 있지 않다. 이 과목 안에서 보면 Lecture 15 가 Arm 자료와 RISC-V 공개 프로젝트 자료를 섞어 쓴 것이 이유를 짐작하게 한다. 공개 ISA 라서 검증 도구(riscv-dv)와 참조 코어(Ibex)까지 공개되어 있고, 그래서 수업에서 실물을 열어 볼 수 있었다.</p>
+  <p lang="en">RISC-V's origins (it started at UC Berkeley and is now governed by RISC-V International) are a supplement from outside the slides. The slide doesn't say why it lists RISC-V as a trend. Within this course, Lecture 15 mixing Arm material with open RISC-V projects hints at a reason: because the ISA is open, verification tools (riscv-dv) and reference cores (Ibex) are open too, which is why class could open real ones.</p>
+</section>
+
+<section id="s3">
+  <div class="sec-head" data-slide="4"><span class="sec-num">03</span><h2 lang="ko">진로와 수업 밖의 기술</h2><h2 lang="en">Careers and skills beyond coursework</h2></div>
+  <p lang="ko">4쪽은 두 가지를 말한다. 첫째, 여기서 배운 기술은 <strong>Industry 와 Academia (Research) 양쪽</strong>에 다 쓰인다. 둘째, <strong>"Skills that matter beyond coursework"</strong> 로 여섯 가지를 든다. Documentation, Writing good quality code, Working in a team, Version control, Presenting your work, Task tracking/management. 슬라이드는 목록만 있다. 이 과목의 Lab 이 이미 그 여섯을 한 번씩 시켰다는 대응은 이 노트가 붙인 것이다.</p>
+  <p lang="en">Slide 4 says two things. First, the skills learned here apply to <strong>both industry and academia (research).</strong> Second, under <strong>"Skills that matter beyond coursework"</strong> it lists six: documentation, writing good quality code, working in a team, version control, presenting your work, task tracking/management. The slide is just the list; matching each to something the labs already made you do is this note's addition.</p>
+  <table>
+    <thead><tr><th><span lang="ko">4쪽의 기술</span><span lang="en">Skill on slide 4</span></th><th><span lang="ko">이 과목에서 해 본 곳</span><span lang="en">Where this course made you do it</span></th></tr></thead>
+    <tbody>
+      <tr><td>Documentation</td><td><span lang="ko">Lab 리포트, 그리고 검증 쪽의 verification plan(<a href="LAB4-fifo-verification.html#s2">Lab 4 Part 1</a>, <a href="LAB5-mips-verification.html#s2">Lab 5 Part 1</a>)</span><span lang="en">lab reports, and on the verification side the verification plan (<a href="LAB4-fifo-verification.html#s2">Lab 4 Part 1</a>, <a href="LAB5-mips-verification.html#s2">Lab 5 Part 1</a>)</span></td></tr>
+      <tr><td>Writing good quality code</td><td><span lang="ko"><a href="L02-design-and-verification-overview.html#s8">Lecture 2 의 lint</a>, <a href="L03-system-verilog-for-design.html#s17">Lecture 3 의 설계 가이드라인</a></span><span lang="en"><a href="L02-design-and-verification-overview.html#s8">Lecture 2's lint</a>, <a href="L03-system-verilog-for-design.html#s17">Lecture 3's design guidelines</a></span></td></tr>
+      <tr><td>Working in a team</td><td><span lang="ko">2 인 1 조 Lab, 그리고 4 인 1 조였던 Lab 3</span><span lang="en">the two-person labs, and Lab 3 in teams of four</span></td></tr>
+      <tr><td>Version control</td><td><span lang="ko">팀 저장소에서 Part 별로 나눠 commit 한 것</span><span lang="en">splitting work by Part in a shared team repository</span></td></tr>
+      <tr><td>Presenting your work</td><td><span lang="ko">Lab 데모</span><span lang="en">lab demos</span></td></tr>
+      <tr><td>Task tracking/management</td><td><span lang="ko">Part 별 담당 나누기와 마감 관리. 슬라이드의 이 줄은 7쪽의 "Bug filing, analysis, tracking" 과 같은 계열의 일이다</span><span lang="en">dividing Parts and managing deadlines; this line belongs with slide 7's "bug filing, analysis, tracking"</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p lang="ko"><strong>Lecture 1 과 이어 읽기.</strong> 강사가 첫날 자기 소개에서 밝힌 이력이 NVIDIA 에서 Design, Verification, Architecture 8년, 그다음 박사 과정이었다(<a href="L01-course-intro.html#s1">L01 01절</a>). 4쪽의 "Industry 와 Academia 양쪽" 은 그 이력 그대로다. 숨김 슬라이드 13쪽 "My personal journey" 도 같은 이야기로, <a href="#s11">11절</a>에서 다시 본다.</p>
+    <p lang="en"><strong>Read it with Lecture 1.</strong> On day one the instructor introduced himself as eight years on design, verification and architecture at NVIDIA, then a PhD (<a href="L01-course-intro.html#s1">L01 §01</a>). Slide 4's "both industry and academia" is that same path. Hidden slide 13, "My personal journey", tells the same story; see <a href="#s11">§11</a>.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="sec-head" data-slide="5"><span class="sec-num">04</span><h2 lang="ko">설계 엔지니어의 하루</h2><h2 lang="en">Life of a design engineer</h2></div>
+  <p lang="ko">5쪽은 설계 엔지니어가 하는 일을 여덟 칸으로 이은 그림이다. 글은 없고 칸만 있다. <a href="L02-design-and-verification-overview.html#s3">Lecture 2 의 03절</a>에서 같은 그림을 이미 봤다. 그때는 처음 듣는 말투성이였다면 지금은 <strong>칸마다 "이건 몇 강, 몇 번 Lab 에서 해 봤다" 를 붙일 수 있다.</strong> 이 절의 그림이 바로 그것을 붙인 판이다.</p>
+  <p lang="en">Slide 5 links what a design engineer does into eight boxes, with no prose. <a href="L02-design-and-verification-overview.html#s3">Lecture 2, §03</a> showed the same picture. Back then it was mostly unfamiliar words; now <strong>every box can carry "this was lecture N, lab M".</strong> This section's figure is the version with those tags added.</p>
+  <figure>
+    <svg viewBox="0 0 720 328" role="img" aria-label="설계 엔지니어의 하루 여덟 단계, 칸마다 이 과목에서 배운 곳">
+      <defs>
+        <marker id="l23-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink3)"/></marker>
+      </defs>
+      <rect x="20" y="24" width="190" height="64" rx="7" fill="rgba(var(--blue-rgb),0.1)" stroke="var(--blue)" stroke-width="1.3"/>
+      <text class="svgtxt" x="115" y="52" text-anchor="middle" style="font-size:12px" lang="ko">1. 사양 문서 읽기</text>
+      <text class="svgtxt" x="115" y="52" text-anchor="middle" style="font-size:12px" lang="en">1. Reading specifications</text>
+      <text class="svglab" x="115" y="67" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">Lab 1-3 handouts</text>
+      <rect x="20" y="114" width="190" height="64" rx="7" fill="rgba(var(--blue-rgb),0.14)" stroke="var(--blue)" stroke-width="1.3"/>
+      <text class="svgtxt" x="115" y="134.5" text-anchor="middle" style="font-size:12px" lang="ko">2. 설계 계획 세우기</text>
+      <text class="svgtxt" x="115" y="149.5" text-anchor="middle" style="font-size:12px" lang="ko">(microarchitecture)</text>
+      <text class="svgtxt" x="115" y="134.5" text-anchor="middle" style="font-size:12px" lang="en">2. Chart a design plan</text>
+      <text class="svgtxt" x="115" y="149.5" text-anchor="middle" style="font-size:12px" lang="en">(microarchitecture)</text>
+      <text class="svglab" x="115" y="164.5" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">L01 §08 · L06 · L09</text>
+      <rect x="20" y="204" width="190" height="64" rx="7" fill="rgba(var(--blue-rgb),0.22)" stroke="var(--blue)" stroke-width="2"/>
+      <text class="svgtxt" x="115" y="232" text-anchor="middle" style="font-size:12px;font-weight:700">3. Coding RTL</text>
+      <text class="svglab" x="115" y="247" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">L03 · L05 · Lab 1-3</text>
+      <rect x="270" y="204" width="190" height="64" rx="7" fill="rgba(var(--blue-rgb),0.1)" stroke="var(--blue)" stroke-width="1.3"/>
+      <text class="svgtxt" x="365" y="224.5" text-anchor="middle" style="font-size:12px" lang="ko">4. Sanity testing</text>
+      <text class="svgtxt" x="365" y="239.5" text-anchor="middle" style="font-size:12px" lang="ko">(간단한 testbench)</text>
+      <text class="svgtxt" x="365" y="224.5" text-anchor="middle" style="font-size:12px" lang="en">4. Sanity testing</text>
+      <text class="svgtxt" x="365" y="239.5" text-anchor="middle" style="font-size:12px" lang="en">(simple testbenches)</text>
+      <text class="svglab" x="365" y="254.5" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">Lab 1-3 testbenches</text>
+      <rect x="270" y="114" width="190" height="64" rx="7" fill="rgba(var(--pink-rgb),0.14)" stroke="var(--pink)" stroke-width="1.3"/>
+      <text class="svgtxt" x="365" y="134.5" text-anchor="middle" style="font-size:12px" lang="ko">5. 검증 엔지니어와</text>
+      <text class="svgtxt" x="365" y="149.5" text-anchor="middle" style="font-size:12px" lang="ko">주고받기</text>
+      <text class="svgtxt" x="365" y="134.5" text-anchor="middle" style="font-size:12px" lang="en">5. Iterate with</text>
+      <text class="svgtxt" x="365" y="149.5" text-anchor="middle" style="font-size:12px" lang="en">verification engineers</text>
+      <text class="svglab" x="365" y="164.5" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">Lab 4-5 (own RTL)</text>
+      <rect x="270" y="24" width="190" height="64" rx="7" fill="rgba(var(--violet-rgb),0.14)" stroke="var(--violet)" stroke-width="1.3"/>
+      <text class="svgtxt" x="365" y="52" text-anchor="middle" style="font-size:12px" lang="ko">6. 합성 (Synthesize)</text>
+      <text class="svgtxt" x="365" y="52" text-anchor="middle" style="font-size:12px" lang="en">6. Synthesize</text>
+      <text class="svglab" x="365" y="67" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">Lab 0 · Design Compiler</text>
+      <rect x="520" y="24" width="190" height="64" rx="7" fill="rgba(var(--violet-rgb),0.14)" stroke="var(--violet)" stroke-width="1.3"/>
+      <text class="svgtxt" x="615" y="44.5" text-anchor="middle" style="font-size:12px" lang="ko">7. STA 엔지니어와</text>
+      <text class="svgtxt" x="615" y="59.5" text-anchor="middle" style="font-size:12px" lang="ko">주고받기</text>
+      <text class="svgtxt" x="615" y="44.5" text-anchor="middle" style="font-size:12px" lang="en">7. Iterate with</text>
+      <text class="svgtxt" x="615" y="59.5" text-anchor="middle" style="font-size:12px" lang="en">STA engineers</text>
+      <text class="svglab" x="615" y="74.5" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">L02 §04 · L04</text>
+      <rect x="520" y="114" width="190" height="64" rx="7" fill="rgba(var(--brown-rgb),0.14)" stroke="var(--brown)" stroke-width="1.3"/>
+      <text class="svgtxt" x="615" y="142" text-anchor="middle" style="font-size:12px">8. ECOs</text>
+      <text class="svglab" x="615" y="157" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">L01 §07</text>
+      <line x1="115" y1="90" x2="115" y2="111" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-ar)"/>
+      <line x1="115" y1="180" x2="115" y2="201" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-ar)"/>
+      <line x1="212" y1="236" x2="267" y2="236" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-ar)"/>
+      <line x1="365" y1="202" x2="365" y2="181" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-ar)"/>
+      <line x1="365" y1="112" x2="365" y2="91" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-ar)"/>
+      <line x1="462" y1="56" x2="517" y2="56" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-ar)"/>
+      <line x1="615" y1="90" x2="615" y2="111" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-ar)"/>
+      <text class="svglab" x="615" y="226" text-anchor="middle" style="fill:var(--ink2)" lang="ko">여덟 칸 중 RTL 을</text>
+      <text class="svglab" x="615" y="242" text-anchor="middle" style="fill:var(--ink2)" lang="ko">쓰는 칸은 3 하나</text>
+      <text class="svglab" x="615" y="226" text-anchor="middle" style="fill:var(--ink2)" lang="en">of eight boxes, only</text>
+      <text class="svglab" x="615" y="242" text-anchor="middle" style="fill:var(--ink2)" lang="en">box 3 writes RTL</text>
+      <text class="svglab" x="20" y="298" style="font-size:10px" lang="ko">파랑 설계 · 분홍 검증과 주고받기 · 보라 도구 · 갈색 back-end 쪽 수정</text>
+      <text class="svglab" x="20" y="314" style="font-size:10px" lang="ko">화살표 = 다음 단계 · 칸 아래 회색 글씨 = 이 과목에서 배운 곳</text>
+      <text class="svglab" x="20" y="298" style="font-size:10px" lang="en">blue design · pink syncing with verification · violet tools · brown back-end fixes</text>
+      <text class="svglab" x="20" y="314" style="font-size:10px" lang="en">arrow = next step · grey line in a box = where this course taught it</text>
+    </svg>
+    <figcaption lang="ko">슬라이드 5쪽을 다시 그렸다. 칸의 이름과 순서는 슬라이드 그대로이고, <strong>칸마다 붙은 회색 글씨(이 과목의 어느 강의, 어느 Lab 에서 그 일을 해 봤나)는 이 노트가 붙였다.</strong> 원본은 파랑에서 보라로 번지는 그라데이션이라 색에 뜻이 없다. 여기서는 이 저장소의 색 규칙으로 다시 칠했다. 같은 그림이 <a href="L02-design-and-verification-overview.html#s3">Lecture 2 의 03절</a>(그 덱의 7쪽)에 이미 나왔다.</figcaption>
+    <figcaption lang="en">Slide 5 redrawn. Box names and order are the slide's; <strong>the grey line under each box (which lecture or lab had you do it) is this note's addition.</strong> The original shades from blue to purple with no meaning in the colours; here it's recoloured with this repository's colour rules. The same picture already appeared in <a href="L02-design-and-verification-overview.html#s3">Lecture 2, §03</a> (slide 7 of that deck).</figcaption>
+  </figure>
+
+  <div class="def">
+    <span class="tag"><span lang="ko">그림 읽기</span><span lang="en">Reading the picture</span></span>
+    <div lang="ko"><p>왼쪽 열은 위에서 아래로, 가운데 열은 아래에서 위로, 오른쪽 열은 다시 위에서 아래로 읽는다. 원본 슬라이드도 같은 ㄹ자 순서로 칸을 굵은 막대로 이었다.</p><ol><li><strong>사양 문서 읽기</strong> (Reading specifications): 무엇을 만들지 적힌 문서. 이 과목에서는 Lab 1~3 의 설명서가 그 자리였다. 회색 글씨 "Lab 1-3 handouts"</li><li><strong>설계 계획 세우기</strong> (Chart a design plan): 괄호 속 microarchitecture 는 블록을 어떻게 나누고 register 와 pipeline 단을 어디 둘지 정한 내부 구조다(<a href="L01-course-intro.html#s8">L01 08절</a>). Lecture 6 의 5단 pipeline, Lecture 9 의 systolic array 블록도가 그 예다</li><li><strong>Coding RTL</strong>: 유일하게 굵게 칠한 칸. 여덟 칸 중 RTL 을 직접 쓰는 것은 이 하나다. Lecture 3 의 문법, Lecture 5 의 FIFO, Lab 1~3</li><li><strong>Sanity testing (simple testbenches)</strong>: 설계자가 직접 짠 가벼운 testbench 로 기본 동작만 확인한다. Lab 1~3 에서 낸 testbench 가 이 수준이었다</li><li><strong>검증 엔지니어와 주고받기</strong>: 분홍. 검증 쪽이 찾은 버그를 고치고 사양 해석을 맞춘다. 회색 글씨 "Lab 4-5 (own RTL)" 은 Lab 4, 5 에서 자기 Lab 1, 2 RTL 을 검증 대상으로 다시 가져온 것을 가리킨다</li><li><strong>Synthesize</strong>: 보라, 도구 칸. RTL 을 gate netlist 로 바꾼다. Lab 0 에서 Design Compiler 로 처음 해 봤다</li><li><strong>STA 엔지니어와 주고받기</strong>: 보라. STA(Static Timing Analysis)는 입력 없이 모든 경로의 지연을 더해 clock 주기 안에 드는지 본다(<a href="L02-design-and-verification-overview.html#s4">L02 04절</a>). clock 과 CDC 는 Lecture 4. 안 맞으면 RTL 로 돌아간다</li><li><strong>ECOs</strong>: 갈색. Engineering Change Order. logic freeze 뒤에 합성을 다시 돌리지 않고 netlist 를 직접 고치는 것(<a href="L01-course-intro.html#s7">L01 07절</a>). back-end 결과를 지키려는 수정이라 갈색으로 칠했다</li></ol><p>오른쪽 아래 빈자리의 회색 글은 이 노트가 넣은 한 줄이다. 여덟 칸 중 둘(5, 7)이 다른 팀과 주고받기이고, 그중 하나가 검증이다.</p></div>
+    <div lang="en"><p>Read the left column top to bottom, the middle column bottom to top, then the right column top to bottom. The original slide joins its boxes with thick bars in the same snake order.</p><ol><li><strong>Reading specifications</strong>: the document saying what to build. In this course, the Lab 1 to 3 handouts. Grey line "Lab 1-3 handouts"</li><li><strong>Chart a design plan</strong>: the microarchitecture in brackets is the internal structure, how blocks split and where registers and pipeline stages go (<a href="L01-course-intro.html#s8">L01 §08</a>). Lecture 6's five-stage pipeline and Lecture 9's systolic array block diagram are examples</li><li><strong>Coding RTL</strong>: the only bold box. Of eight, it's the one where you write RTL. Lecture 3's syntax, Lecture 5's FIFO, Labs 1 to 3</li><li><strong>Sanity testing (simple testbenches)</strong>: the designer's own light testbench checking basic behaviour; the testbenches handed in for Labs 1 to 3 were at this level</li><li><strong>Iterate with verification engineers</strong>: pink. Fix the bugs verification finds and agree on how to read the spec. "Lab 4-5 (own RTL)" points at Labs 4 and 5 bringing your own Lab 1 and 2 RTL back as the thing under test</li><li><strong>Synthesize</strong>: violet, a tool box. RTL to gate netlist; first done in Lab 0 with Design Compiler</li><li><strong>Iterate with STA engineers</strong>: violet. STA adds up every path's delay without inputs to see whether it fits the clock period (<a href="L02-design-and-verification-overview.html#s4">L02 §04</a>); clocks and CDC were Lecture 4. If it doesn't fit, back to the RTL</li><li><strong>ECOs</strong>: brown. Engineering Change Orders, patching the netlist directly after logic freeze instead of re-synthesizing (<a href="L01-course-intro.html#s7">L01 §07</a>). Brown because the point is protecting back-end results</li></ol><p>The grey text in the empty bottom-right spot is this note's line. Two of the eight boxes (5 and 7) are iterating with another team, and one of those is verification.</p></div>
+  </div>
+  <div class="ex">
+    <span class="tag"><span lang="ko">현장 감각 &middot; 합성 후에 timing 이 안 맞는다</span><span lang="en">In practice &middot; timing fails after synthesis</span></span>
+    <p lang="ko">Lab 2 처럼 MIPS 를 합성했더니 STA 리포트가 EX 단의 경로가 clock 주기를 넘는다고 한다. 이 그림의 몇 번 칸으로 돌아가나. 그리고 그 수정이 끝나면 다시 거쳐야 하는 칸은 어디인가.</p>
+    <p lang="en">As in Lab 2, you synthesize the MIPS and the STA report says a path in the EX stage exceeds the clock period. Which box of this picture do you go back to, and which boxes must you pass through again once the fix is in?</p>
+    <details>
+      <summary><span lang="ko">답 보기</span><span lang="en">Show answer</span></summary>
+      <div class="body">
+        <p lang="ko"><strong>2번(설계 계획)이나 3번(RTL)으로 돌아간다.</strong> pipeline 단을 더 나누는 건 microarchitecture 결정이라 2번, 같은 구조에서 식을 고쳐 짧게 만드는 건 3번이다. 그다음은 <strong>4번 sanity 와 5번 검증 쪽 확인을 다시 거친다.</strong> 단을 하나 더 넣으면 hazard 처리가 바뀌므로 검증 쪽 regression 이 다시 돌아야 한다(<a href="#s8">08절</a>). 그리고 6, 7번을 다시 지난다. 그림이 한 줄로 그려져 있어도 실제로는 7번에서 2, 3번으로 되돌아가는 고리가 있다는 것, 그게 <a href="L02-design-and-verification-overview.html#s4">Lecture 2 의 STA</a> 가 앞쪽 설계에 영향을 주는 방식이다. 이 고리는 슬라이드에 화살표로 그려져 있지 않다. 이 노트의 해석이다.</p>
+        <p lang="en"><strong>Back to box 2 (design plan) or 3 (RTL).</strong> Splitting the stage further is a microarchitecture decision, box 2; reshaping the logic within the same structure is box 3. Then <strong>through box 4's sanity and box 5's verification check again</strong>: an extra stage changes hazard handling, so verification's regression has to rerun (<a href="#s8">§08</a>). Then boxes 6 and 7 again. Drawn as one line, the picture still hides a loop from 7 back to 2 or 3; that's how <a href="L02-design-and-verification-overview.html#s4">Lecture 2's STA</a> pushes back on earlier design. The slide has no arrow for that loop; it's this note's reading.</p>
+      </div>
+    </details>
+  </div>
+  <div class="callout">
+    <p lang="ko"><strong>Lecture 1 의 지도와 겹쳐 보기.</strong> <a href="L01-course-intro.html#s2">Lecture 1 의 Design Flow 일곱 단계</a>에서 이 그림은 RTL 단계와 그 앞뒤 경계에 놓인다. 1~2번이 architecture 에서 RTL 로 넘어오는 입구, 3~5번이 front-end 의 한가운데, 6~8번이 back-end 로 넘기는 출구다. <a href="L01-course-intro.html#s6">L01 06절의 "각 단계가 넘기는 것"</a>으로 말하면 이 사람이 내는 산출물은 RTL 이고, 받는 것은 spec 과 STA 리포트와 버그 리포트다.</p>
+    <p lang="en"><strong>Lay it over Lecture 1's map.</strong> On <a href="L01-course-intro.html#s2">Lecture 1's seven-stage Design Flow</a>, this picture sits on the RTL stage and its two borders: boxes 1 and 2 are the way in from architecture, 3 to 5 the middle of the front-end, 6 to 8 the hand-off to the back-end. In terms of <a href="L01-course-intro.html#s6">L01 §06's "what each stage hands over"</a>, this person ships RTL and receives a spec, STA reports and bug reports.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="sec-head" data-slide="6"><span class="sec-num">05</span><h2 lang="ko">검증 엔지니어의 하루</h2><h2 lang="en">Life of a verification engineer</h2></div>
+  <p lang="ko">6쪽은 5쪽의 짝이다. 같은 ㄹ자 모양에 검증 엔지니어의 일이 일곱 칸 들어가고, 마지막 칸 아래에 <strong>멈추는 조건 셋</strong>, 그 아래 구름 모양 말풍선에 <strong>"Actually, never stop!"</strong>, 오른쪽에 <strong>"+Reviews, Checklists"</strong> 가 붙는다. <a href="L02-design-and-verification-overview.html#s20">Lecture 2 의 20절</a>에서 같은 그림을 봤다. 이번에도 칸마다 배운 곳을 붙였다.</p>
+  <p lang="en">Slide 6 is slide 5's partner: the same snake shape with seven verification boxes, then <strong>three stop conditions</strong> under the last box, a cloud saying <strong>"Actually, never stop!"</strong> below that, and <strong>"+Reviews, Checklists"</strong> on the right. <a href="L02-design-and-verification-overview.html#s20">Lecture 2, §20</a> showed it too. Again, each box is tagged with where we learned it.</p>
+  <figure>
+    <svg viewBox="0 0 720 372" role="img" aria-label="검증 엔지니어의 하루 일곱 단계와 멈추는 조건, 칸마다 이 과목에서 배운 곳">
+      <defs>
+        <marker id="l23-arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink3)"/></marker>
+        <marker id="l23-arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--pink)"/></marker>
+      </defs>
+      <rect x="20" y="52" width="190" height="64" rx="7" fill="rgba(var(--pink-rgb),0.08)" stroke="var(--pink)" stroke-width="1.3"/>
+      <text class="svgtxt" x="115" y="80" text-anchor="middle" style="font-size:12px" lang="ko">1. 사양 문서 읽기</text>
+      <text class="svgtxt" x="115" y="80" text-anchor="middle" style="font-size:12px" lang="en">1. Reading specifications</text>
+      <text class="svglab" x="115" y="95" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">Lab 4-6 handouts</text>
+      <rect x="20" y="146" width="190" height="64" rx="7" fill="rgba(var(--pink-rgb),0.12)" stroke="var(--pink)" stroke-width="1.3"/>
+      <text class="svgtxt" x="115" y="166.5" text-anchor="middle" style="font-size:12px" lang="ko">2. Verification plan</text>
+      <text class="svgtxt" x="115" y="181.5" text-anchor="middle" style="font-size:12px" lang="ko">세우기</text>
+      <text class="svgtxt" x="115" y="166.5" text-anchor="middle" style="font-size:12px" lang="en">2. Charting out a</text>
+      <text class="svgtxt" x="115" y="181.5" text-anchor="middle" style="font-size:12px" lang="en">verification plan</text>
+      <text class="svglab" x="115" y="196.5" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">L02 §20 · L13 §01</text>
+      <rect x="20" y="240" width="190" height="64" rx="7" fill="rgba(var(--pink-rgb),0.16)" stroke="var(--pink)" stroke-width="1.3"/>
+      <text class="svgtxt" x="115" y="268" text-anchor="middle" style="font-size:12px" lang="ko">3. Testbench 만들기</text>
+      <text class="svgtxt" x="115" y="268" text-anchor="middle" style="font-size:12px" lang="en">3. Building a testbench</text>
+      <text class="svglab" x="115" y="283" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">L12 · L16-19</text>
+      <rect x="270" y="240" width="190" height="64" rx="7" fill="rgba(var(--pink-rgb),0.16)" stroke="var(--pink)" stroke-width="1.3"/>
+      <text class="svgtxt" x="365" y="260.5" text-anchor="middle" style="font-size:12px" lang="ko">4. Testbench 와 DUT</text>
+      <text class="svgtxt" x="365" y="275.5" text-anchor="middle" style="font-size:12px" lang="ko">bringup</text>
+      <text class="svgtxt" x="365" y="260.5" text-anchor="middle" style="font-size:12px" lang="en">4. Testbench and</text>
+      <text class="svgtxt" x="365" y="275.5" text-anchor="middle" style="font-size:12px" lang="en">DUT bringup</text>
+      <text class="svglab" x="365" y="290.5" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">Lab 4 · Lab 5</text>
+      <rect x="270" y="146" width="190" height="64" rx="7" fill="rgba(var(--pink-rgb),0.12)" stroke="var(--pink)" stroke-width="1.3"/>
+      <text class="svgtxt" x="365" y="166.5" text-anchor="middle" style="font-size:12px" lang="ko">5. Checker 와 functional</text>
+      <text class="svgtxt" x="365" y="181.5" text-anchor="middle" style="font-size:12px" lang="ko">coverage 작성</text>
+      <text class="svgtxt" x="365" y="166.5" text-anchor="middle" style="font-size:12px" lang="en">5. Write checkers and</text>
+      <text class="svgtxt" x="365" y="181.5" text-anchor="middle" style="font-size:12px" lang="en">functional coverage</text>
+      <text class="svglab" x="365" y="196.5" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">L13 §07-11 · §15</text>
+      <rect x="270" y="52" width="190" height="64" rx="7" fill="rgba(var(--pink-rgb),0.12)" stroke="var(--pink)" stroke-width="1.3"/>
+      <text class="svgtxt" x="365" y="72.5" text-anchor="middle" style="font-size:12px" lang="ko">6. Constrained random</text>
+      <text class="svgtxt" x="365" y="87.5" text-anchor="middle" style="font-size:12px" lang="ko">test 작성</text>
+      <text class="svgtxt" x="365" y="72.5" text-anchor="middle" style="font-size:12px" lang="en">6. Writing constrained</text>
+      <text class="svgtxt" x="365" y="87.5" text-anchor="middle" style="font-size:12px" lang="en">random tests</text>
+      <text class="svglab" x="365" y="102.5" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">L12 §09-10 · L13 §04</text>
+      <rect x="520" y="52" width="190" height="64" rx="7" fill="rgba(var(--pink-rgb),0.18)" stroke="var(--pink)" stroke-width="2"/>
+      <text class="svgtxt" x="615" y="72.5" text-anchor="middle" style="font-size:12px" lang="ko">7. Coverage 분석,</text>
+      <text class="svgtxt" x="615" y="87.5" text-anchor="middle" style="font-size:12px" lang="ko">실패 디버그</text>
+      <text class="svgtxt" x="615" y="72.5" text-anchor="middle" style="font-size:12px" lang="en">7. Analyzing coverage,</text>
+      <text class="svgtxt" x="615" y="87.5" text-anchor="middle" style="font-size:12px" lang="en">debug failures</text>
+      <text class="svglab" x="615" y="102.5" text-anchor="middle" style="font-size:9.5px;fill:var(--ink3)">L13 §14-16 · Verdi</text>
+      <rect x="520" y="146" width="190" height="72" rx="7" fill="rgba(var(--green-rgb),.10)" stroke="var(--green)" stroke-width="1.3"/>
+      <text class="svglab" x="615" y="163" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:var(--green)">Stop when:</text>
+      <text class="svglab" x="615" y="179" text-anchor="middle" style="font-size:10px">coverage goals met</text>
+      <text class="svglab" x="615" y="194" text-anchor="middle" style="font-size:10px">test pass% is high</text>
+      <text class="svglab" x="615" y="209" text-anchor="middle" style="font-size:10px">bug rate has flattened</text>
+      <rect x="545" y="252" width="140" height="34" rx="17" fill="rgba(var(--pink-rgb),.06)" stroke="var(--pink)" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text class="svgtxt" x="615" y="274" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--pink)">Actually, never stop!</text>
+      <text class="svgtxt" x="615" y="312" text-anchor="middle" style="font-size:12px;fill:var(--ink2)">+ Reviews, Checklists</text>
+      <line x1="115" y1="118" x2="115" y2="143" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arv)"/>
+      <line x1="115" y1="212" x2="115" y2="237" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arv)"/>
+      <line x1="212" y1="272" x2="267" y2="272" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arv)"/>
+      <line x1="365" y1="238" x2="365" y2="213" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arv)"/>
+      <line x1="365" y1="144" x2="365" y2="119" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arv)"/>
+      <line x1="462" y1="84" x2="517" y2="84" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arv)"/>
+      <line x1="615" y1="118" x2="615" y2="143" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arv)"/>
+      <line x1="615" y1="220" x2="615" y2="249" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arv)"/>
+      <path d="M 432 50 Q 490 8 548 50" fill="none" stroke="var(--pink)" stroke-width="1.8" marker-start="url(#l23-arp)" marker-end="url(#l23-arp)"/>
+      <text class="svglab" x="490" y="22" text-anchor="middle" style="font-size:10px;fill:var(--pink)" lang="ko">반복</text>
+      <text class="svglab" x="490" y="22" text-anchor="middle" style="font-size:10px;fill:var(--pink)" lang="en">iterate</text>
+      <path d="M 528 118 Q 500 160 464 182" fill="none" stroke="var(--pink)" stroke-width="1.8" marker-start="url(#l23-arp)" marker-end="url(#l23-arp)"/>
+      <text class="svglab" x="476" y="140" text-anchor="middle" style="font-size:10px;fill:var(--pink)" lang="ko">반복</text>
+      <text class="svglab" x="476" y="140" text-anchor="middle" style="font-size:10px;fill:var(--pink)" lang="en">iterate</text>
+      <text class="svglab" x="20" y="342" style="font-size:10px" lang="ko">분홍 검증 · 초록 멈추는 조건(sign-off) · 회색 화살표 = 다음 단계 · 분홍 곡선 = 양쪽으로 왔다 갔다</text>
+      <text class="svglab" x="20" y="358" style="font-size:10px" lang="ko">칸 아래 회색 글씨 = 이 과목에서 배운 곳</text>
+      <text class="svglab" x="20" y="342" style="font-size:10px" lang="en">pink verification · green stop conditions (sign-off) · grey arrow = next step</text>
+      <text class="svglab" x="20" y="358" style="font-size:10px" lang="en">pink curve = back and forth · grey line in a box = where this course taught it</text>
+    </svg>
+    <figcaption lang="ko">슬라이드 6쪽을 다시 그렸다. 칸, 멈추는 조건 셋, "Actually, never stop!" 구름, 오른쪽의 "+Reviews, Checklists" 는 슬라이드 그대로이고(구름은 점선 타원으로 바꿨다), <strong>칸 아래 회색 글씨는 이 노트가 붙였다.</strong> 원본의 주황 양쪽 화살표 둘은 분홍 곡선으로 그렸다. 이 저장소에서 주황(amber)은 버그와 함정의 색이기 때문이다. 같은 그림이 <a href="L02-design-and-verification-overview.html#s20">Lecture 2 의 20절</a>(그 덱의 53쪽)에 이미 나왔다.</figcaption>
+    <figcaption lang="en">Slide 6 redrawn. The boxes, the three stop conditions, the "Actually, never stop!" cloud and "+Reviews, Checklists" on the right are the slide's (the cloud became a dashed pill); <strong>the grey line under each box is this note's addition.</strong> The original's two orange double-headed arrows are drawn as pink curves, since amber means bugs and traps in this repository. The same picture already appeared in <a href="L02-design-and-verification-overview.html#s20">Lecture 2, §20</a> (slide 53 of that deck).</figcaption>
+  </figure>
+
+  <div class="def">
+    <span class="tag"><span lang="ko">그림 읽기</span><span lang="en">Reading the picture</span></span>
+    <div lang="ko"><p>5쪽 그림과 같은 순서로 읽는다. 왼쪽 열 아래로, 가운데 열 위로, 오른쪽 열 아래로.</p><ol><li><strong>사양 문서 읽기</strong>: 설계자와 같은 문서에서 출발한다. 둘이 같은 spec 을 <strong>따로</strong> 읽는다는 게 요점이다(<a href="L02-design-and-verification-overview.html#s21">L02 21절 관심사의 분리</a>)</li><li><strong>Verification plan</strong>: 기능마다 stimulus, checking, coverage 세 줄을 적는 문서(<a href="L02-design-and-verification-overview.html#s20">L02 20절</a>, <a href="L13-verification-concepts.html#s1">L13 01절</a>). Lab 4, 5 의 Part 1 이 이것이었다</li><li><strong>Testbench 만들기</strong>: Lecture 12 의 SV class testbench, Lecture 16~19 의 UVM testbench</li><li><strong>Testbench 와 DUT bringup</strong>: 둘을 처음 붙여 무엇이든 돌아가게 만드는 단계. bring-up 은 원래 새 칩을 처음 켤 때 쓰는 말이다(<a href="L01-course-intro.html#s10">L01 10절</a>)</li><li><strong>Checker 와 functional coverage 작성</strong>: checking 의 네 가지와 assertion(<a href="L13-verification-concepts.html#s7">L13 07절</a>~<a href="L13-verification-concepts.html#s11">11절</a>), functional coverage(<a href="L13-verification-concepts.html#s15">L13 15절</a>)</li><li><strong>Constrained random test 작성</strong>: randomize 와 constraint(<a href="L12-sv-for-verification.html#s9">L12 09절</a>, <a href="L12-sv-for-verification.html#s10">10절</a>), directed 에서 constrained random 까지(<a href="L13-verification-concepts.html#s4">L13 04절</a>)</li><li><strong>Coverage 분석, 실패 디버그</strong>: 굵은 테두리. code coverage 와 functional coverage 를 읽고 merge 하고(<a href="L13-verification-concepts.html#s14">L13 14절</a>~<a href="L13-verification-concepts.html#s16">16절</a>), 실패는 파형으로 쫓는다(Lab 0 의 Verdi)</li></ol><p><strong>분홍 곡선 두 개</strong>가 양쪽 끝에 화살촉을 단 반복이다. 위쪽 곡선은 6번(test 작성)과 7번(coverage 분석) 사이, 아래쪽 곡선은 7번과 5번(checker 와 coverage 작성) 사이다. coverage 를 보고 나서 고치는 대상이 둘이라는 뜻이다. <strong>constraint 를 고쳐 test 를 바꾸거나</strong>(위), <strong>coverage model 이나 checker 자체를 고친다</strong>(아래). 이 두 갈래가 <a href="#s7">07절</a>의 CDV 고리에서 "Add tests" 와 "enhance coverage models" 로 다시 나온다.</p><p><strong>초록 상자, 멈추는 조건 셋.</strong> coverage goals met(목표 coverage 에 닿음), test pass% is high(regression 통과율이 높음), bug rate has flattened(더 돌려도 새 버그가 거의 안 나옴). 셋 다 <a href="#s9">09절</a> 그래프에서 눈으로 볼 수 있다. 그 아래 점선 말풍선 <strong>"Actually, never stop!"</strong> 은 강사가 조건 바로 밑에 붙인 반대말이다. 맨 아래 <strong>"+ Reviews, Checklists"</strong> 는 원본에서 그림 오른쪽 바깥에 따로 떠 있다. 숫자 셋만으로 끝내지 말고 사람이 plan 과 결과를 검토하고 체크리스트로 빠진 것을 확인한다는 뜻으로 읽힌다(슬라이드는 이 두 단어만 적었다).</p></div>
+    <div lang="en"><p>Same reading order as slide 5's picture: down the left, up the middle, down the right.</p><ol><li><strong>Reading specifications</strong>: the same document the designer starts from. The point is that the two read it <strong>separately</strong> (<a href="L02-design-and-verification-overview.html#s21">L02 §21, separation of concerns</a>)</li><li><strong>Verification plan</strong>: three lines per feature, stimulus, checking, coverage (<a href="L02-design-and-verification-overview.html#s20">L02 §20</a>, <a href="L13-verification-concepts.html#s1">L13 §01</a>). Part 1 of Labs 4 and 5</li><li><strong>Building a testbench</strong>: Lecture 12's SV class testbench, Lectures 16 to 19's UVM testbench</li><li><strong>Testbench and DUT bringup</strong>: hooking the two together and getting anything at all to run. Bring-up is originally the word for first powering a new chip (<a href="L01-course-intro.html#s10">L01 §10</a>)</li><li><strong>Write checkers and functional coverage</strong>: the four kinds of checking and assertions (<a href="L13-verification-concepts.html#s7">L13 §07</a> to <a href="L13-verification-concepts.html#s11">§11</a>), functional coverage (<a href="L13-verification-concepts.html#s15">L13 §15</a>)</li><li><strong>Writing constrained random tests</strong>: randomize and constraints (<a href="L12-sv-for-verification.html#s9">L12 §09</a>, <a href="L12-sv-for-verification.html#s10">§10</a>), from directed to constrained random (<a href="L13-verification-concepts.html#s4">L13 §04</a>)</li><li><strong>Analyzing coverage, debug failures</strong>: heavy border. Read and merge code and functional coverage (<a href="L13-verification-concepts.html#s14">L13 §14</a> to <a href="L13-verification-concepts.html#s16">§16</a>); chase failures in waveforms (Lab 0's Verdi)</li></ol><p><strong>The two pink curves</strong> are loops with arrowheads at both ends. The top one runs between box 6 (writing tests) and box 7 (coverage analysis), the lower one between box 7 and box 5 (checkers and coverage). After looking at coverage there are two things to fix: <strong>the constraints, which changes the tests</strong> (top), or <strong>the coverage model or checkers themselves</strong> (bottom). Those two branches come back in §07's CDV loop as "add tests" and "enhance coverage models" (<a href="#s7">§07</a>).</p><p><strong>The green box, three stop conditions.</strong> Coverage goals met, test pass% is high (a high regression pass rate), bug rate has flattened (running more finds almost nothing new). All three are visible on the graph in <a href="#s9">§09</a>. The dashed pill under it, <strong>"Actually, never stop!"</strong>, is the instructor's contradiction placed right under the conditions. <strong>"+ Reviews, Checklists"</strong> at the bottom floats outside the picture on the original slide; read it as: don't stop on three numbers alone, have people review the plan and the results and use checklists for what's missing (the slide has only those two words).</p></div>
+  </div>
+  <div class="trap">
+    <span class="tag"><span lang="ko">"멈출 때" 와 "Never stop" 은 서로 모순이 아니다</span><span lang="en">"Stop when" and "never stop" don't contradict</span></span>
+    <p lang="ko">구별 기준: <strong>무엇을 멈추나.</strong> 초록 상자의 조건 셋은 <strong>sign-off</strong>, 곧 "이 RTL 을 다음 단계로 넘겨도 된다" 는 결정의 근거다(<a href="L13-verification-concepts.html#s1">L13 01절의 sign-off metric</a>). "never stop" 은 넘긴 뒤에도 <strong>random regression 은 계속 돈다</strong>는 말로 읽어야 맞는다. <a href="L15-cpu-verification.html#s2">Lecture 15 의 02절</a>이 정확히 이 이야기였다. coverage 가 100% 여도 coverage model 은 사람이 정의한 칸만큼만 좋으니, seed 를 바꿔 오래 돌리는 soak 로 아무도 생각 못 한 조합을 찾는다. 그래서 시험에 "coverage 100% 면 검증 끝?" 이 나오면 답은 둘로 갈린다. sign-off 의 근거 중 하나는 맞고, 검증이 끝났다는 뜻은 아니다.</p>
+    <p lang="en">The test: <strong>what stops?</strong> The green box's three conditions back <strong>sign-off</strong>, the decision that this RTL can go to the next stage (<a href="L13-verification-concepts.html#s1">L13 §01's sign-off metrics</a>). "Never stop" should be read as <strong>random regression keeps running</strong> even after that. <a href="L15-cpu-verification.html#s2">Lecture 15, §02</a> said exactly this: at 100% coverage the model is still only as good as the bins people wrote, so soaking with fresh seeds hunts for combinations nobody thought of. If a question asks "100% coverage means verification is done?", the answer splits: it's one ground for sign-off, but it doesn't mean verification is over.</p>
+  </div>
+  <div class="ex">
+    <span class="tag"><span lang="ko">현장 감각 &middot; 설계자의 sanity test 와 검증자의 test</span><span lang="en">In practice &middot; the designer's sanity test vs the verifier's tests</span></span>
+    <p lang="ko">5쪽의 4번 칸에도 testbench 가 있고 6쪽의 3번 칸에도 testbench 가 있다. 설계자가 짠 sanity testbench 가 잘 돌면 검증 엔지니어의 일은 줄어드나.</p>
+    <p lang="en">Box 4 on slide 5 has a testbench and so does box 3 on slide 6. If the designer's sanity testbench passes, does the verification engineer have less to do?</p>
+    <details>
+      <summary><span lang="ko">답 보기</span><span lang="en">Show answer</span></summary>
+      <div class="body">
+        <p lang="ko"><strong>거의 안 줄어든다.</strong> 설계자의 sanity test 는 "기본 동작이 되나" 를 자기가 이해한 spec 대로 본다. 검증자가 따로 있는 이유가 바로 그 "자기가 이해한 대로" 를 믿지 않기 위해서다(<a href="L02-design-and-verification-overview.html#s21">L02 21절</a>). 같은 사람이 spec 을 잘못 읽으면 RTL 과 test 가 같은 방향으로 틀려서 test 가 통과한다. 그래서 검증 엔지니어는 spec 에서 다시 출발해 plan 을 쓰고, constrained random 으로 설계자가 생각 안 한 순서까지 찌르고, coverage 로 어디까지 했는지 센다. sanity test 가 해 주는 것은 4번 칸, 곧 <strong>bringup 이 빨리 끝나게</strong> 하는 정도다. Lab 4 에서 자기 Lab 1 FIFO 를 다시 검증했을 때 Lab 1 testbench 가 못 본 것이 나왔다면 그게 이 이야기다.</p>
+        <p lang="en"><strong>Barely.</strong> The designer's sanity test checks basic behaviour against the spec as the designer understood it. A separate verifier exists precisely so that understanding isn't trusted (<a href="L02-design-and-verification-overview.html#s21">L02 §21</a>): if one person misreads the spec, RTL and test go wrong in the same direction and the test passes. So the verifier starts again from the spec, writes a plan, pokes orderings the designer never imagined with constrained random, and counts how far they got with coverage. What the sanity test buys is box 4, <strong>a faster bringup.</strong> If re-verifying your own Lab 1 FIFO in Lab 4 turned up something the Lab 1 testbench missed, that's this story.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="sec-head" data-slide="7"><span class="sec-num">06</span><h2 lang="ko">SV 코드 말고 하는 일</h2><h2 lang="en">What engineers do besides writing SV</h2></div>
+  <p lang="ko">7쪽 제목은 <strong>"Things that design and verification engineers do … other than writing SV code"</strong> 다. 설계와 검증 <strong>둘 다</strong>에 해당한다고 적었다. 항목은 여덟이고, 다섯째 줄 <strong>Coverage analysis/closure</strong> 에만 오른쪽에서 회색 화살표가 와서 <strong>"90:10 Rule"</strong> 이라는 말이 붙는다. 다른 항목에는 설명이 없다. 아래 표의 오른쪽 열은 이 노트가 앞 강의로 이은 것이다.</p>
+  <p lang="en">Slide 7's title is <strong>"Things that design and verification engineers do … other than writing SV code"</strong>, for <strong>both</strong> roles. Eight items; only the fifth, <strong>Coverage analysis/closure</strong>, gets a grey arrow from the right labelled <strong>"90:10 Rule"</strong>. Nothing else is explained. The right column below is this note's links back.</p>
+  <table>
+    <thead><tr><th><span lang="ko">7쪽의 항목</span><span lang="en">Item on slide 7</span></th><th><span lang="ko">무슨 일인가 (보충)</span><span lang="en">What it is (supplement)</span></th><th><span lang="ko">본 곳</span><span lang="en">Seen in</span></th></tr></thead>
+    <tbody>
+      <tr><td>Scripting/Automation</td><td><span lang="ko">컴파일, 실행, 결과 모으기를 손 대신 스크립트와 Makefile 로. 기말 환경도 Makefile 로 도구를 부른다</span><span lang="en">compiling, running and collecting results with scripts and Makefiles instead of by hand; the final's environment drives its tools through a Makefile</span></td><td><a href="L14-efficient-verification.html#s3">L14 &middot; 03</a></td></tr>
+      <tr><td>Bug filing, analysis, tracking</td><td><span lang="ko">찾은 버그를 기록하고, 원인을 좁히고, 고쳐질 때까지 추적한다. 9절 그래프의 failure rate 가 이 기록에서 나오는 숫자 계열이다</span><span lang="en">recording a bug, narrowing its cause, tracking it until fixed; §09's failure rate is the kind of number these records produce</span></td><td><a href="#s9">09</a></td></tr>
+      <tr><td>Debug</td><td><span lang="ko">실패한 run 을 파형과 log 로 거슬러 올라간다. 실패한 seed 로 다시 돌려 재현하는 데서 시작한다</span><span lang="en">tracing a failing run back through waveforms and logs, starting by rerunning its seed to reproduce it</span></td><td><a href="LAB0-tools-tutorial.html#s10">Lab 0 &middot; 10</a>, <a href="L14-efficient-verification.html#s6">L14 &middot; 06</a></td></tr>
+      <tr><td>Regression management</td><td><span lang="ko">regression 묶음을 짜고, 주기를 정하고, 결과를 본다</span><span lang="en">building the suites, setting their cadence, reading the results</span></td><td><a href="#s8">08</a></td></tr>
+      <tr><td><strong>Coverage analysis/closure</strong> &larr; 90:10 Rule</td><td><span lang="ko">아래 용어 뜯어보기</span><span lang="en">see the jargon box below</span></td><td><a href="L13-verification-concepts.html#s16">L13 &middot; 16</a></td></tr>
+      <tr><td>Bringup</td><td><span lang="ko">testbench 와 DUT 를 처음 붙여 돌게 만드는 것, 또는 새 칩을 처음 켜는 것</span><span lang="en">getting testbench and DUT running together for the first time, or powering up a new chip</span></td><td><a href="L01-course-intro.html#s10">L01 &middot; 10</a></td></tr>
+      <tr><td>Gate level sims</td><td><span lang="ko">합성한 netlist 로 돌리는 시뮬레이션(GLS)</span><span lang="en">simulating the synthesized netlist (GLS)</span></td><td><a href="L14-efficient-verification.html#s10">L14 &middot; 10</a></td></tr>
+      <tr><td>Simulation profiling</td><td><span lang="ko">아래 용어 뜯어보기</span><span lang="en">see the jargon box below</span></td><td></td></tr>
+    </tbody>
+  </table>
+  <details class="jargon" open>
+    <summary><span lang="ko">용어 뜯어보기 &middot; coverage closure 와 90:10 Rule</span><span lang="en">Unpacking the jargon &middot; coverage closure and the 90:10 Rule</span></summary>
+    <div class="body">
+      <table class="parts" lang="ko">
+        <tr><td>풀네임</td><td>약어가 아니다. 슬라이드는 "Coverage analysis/closure" 라고 쓰고, 옆에 "90:10 Rule" 이라는 이름만 단다</td></tr>
+        <tr><td>한 줄</td><td>coverage 목표(verification plan 에 적은 숫자)를 실제로 채워 <strong>닫는</strong> 일. 남은 구멍을 하나씩 보고 test 를 더하거나, 도달할 수 없는 칸이면 이유를 적고 제외한다</td></tr>
+        <tr><td>언제</td><td>검증 후반. 9절 그래프에서 coverage 가 90% 를 넘긴 16주차 뒤의 긴 꼬리가 이 구간이다</td></tr>
+        <tr><td>누가</td><td>검증 엔지니어. "이 칸은 원래 도달할 수 없다" 는 판정은 설계자와 같이 내린다(<a href="L13-verification-concepts.html#s16">L13 16절의 exclusion list</a>)</td></tr>
+        <tr><td>헷갈리는 것</td><td><strong>coverage 를 모으는 것(collect)은 도구가 자동으로 하고, 닫는 것(closure)은 사람이 구멍마다 판단한다.</strong> 90:10 Rule 은 슬라이드에 이름만 있다. 흔히 "coverage 의 처음 90% 는 비교적 빨리 차고 마지막 10% 에 노력의 대부분이 든다" 는 뜻으로 쓰인다. 수업에서 강사가 다른 숫자 뜻으로 말했다면 그쪽이 기준이다</td></tr>
+      </table>
+      <table class="parts" lang="en">
+        <tr><td>Full name</td><td>not an acronym; the slide writes "Coverage analysis/closure" and attaches just the name "90:10 Rule"</td></tr>
+        <tr><td>One line</td><td>actually filling the coverage targets in the verification plan, i.e. <strong>closing</strong> them: look at each remaining hole and add a test, or, if the bin is unreachable, document why and exclude it</td></tr>
+        <tr><td>When</td><td>late in verification; on §09's graph, the long tail after week 16 when coverage passes 90%</td></tr>
+        <tr><td>Who</td><td>verification engineers; "this bin can never be reached" is decided together with the designer (L13 §16, exclusion lists)</td></tr>
+        <tr><td>Easy to confuse</td><td><strong>collecting coverage is automatic; closing it is a human judgement per hole.</strong> The slide only names the 90:10 Rule. It's commonly used to mean "the first 90% of coverage comes relatively fast and the last 10% takes most of the effort"; if the instructor gave it a different meaning in class, that wins</td></tr>
+      </table>
+    </div>
+  </details>
+  <details class="jargon" open>
+    <summary><span lang="ko">용어 뜯어보기 &middot; simulation profiling</span><span lang="en">Unpacking the jargon &middot; simulation profiling</span></summary>
+    <div class="body">
+      <table class="parts" lang="ko">
+        <tr><td>풀네임</td><td>약어가 아니다</td></tr>
+        <tr><td>한 줄</td><td>시뮬레이션이 <strong>wall clock 시간을 어디에 쓰는지</strong> 재서 느린 곳을 찾는 일</td></tr>
+        <tr><td>언제</td><td>regression 이 너무 오래 걸려 하룻밤에 다 안 들어갈 때. 같은 밤에 더 많은 seed 를 돌리려면 한 run 이 빨라야 한다</td></tr>
+        <tr><td>누가</td><td>주로 검증 엔지니어(testbench 쪽 병목). RTL 쪽이 느리면 설계자도. 상용 시뮬레이터에는 profiler 가 붙어 있다(슬라이드 밖 보충)</td></tr>
+        <tr><td>헷갈리는 것</td><td><strong>설계의 성능을 재는 게 아니다.</strong> Lab 2 의 perfmon 처럼 DUT 가 몇 cycle 에 일을 끝내나를 세는 것과 달리, 여기서 재는 건 시뮬레이터가 그 cycle 들을 흉내내는 데 컴퓨터 시간을 얼마나 쓰나다. simulated time 과 wall clock time 의 차이다</td></tr>
+      </table>
+      <table class="parts" lang="en">
+        <tr><td>Full name</td><td>not an acronym</td></tr>
+        <tr><td>One line</td><td>measuring <strong>where a simulation spends its wall-clock time</strong> to find what is slow</td></tr>
+        <tr><td>When</td><td>when regression takes too long to fit in a night; more seeds per night needs faster runs</td></tr>
+        <tr><td>Who</td><td>mostly verification engineers (testbench bottlenecks), designers when the RTL is the slow part. Commercial simulators ship a profiler (supplement)</td></tr>
+        <tr><td>Easy to confuse</td><td><strong>not measuring the design's performance.</strong> Unlike Lab 2's perfmon counting how many cycles the DUT takes, this measures how much computer time the simulator burns imitating those cycles: simulated time vs wall-clock time</td></tr>
+      </table>
+    </div>
+  </details>
+  <div class="callout">
+    <p lang="ko"><strong>Lab 에서 이미 한 일.</strong> 여덟 항목 중 이 과목 Lab 에서 손으로 해 본 것이 꽤 된다. Makefile 과 스크립트(Lab 0 부터), Verdi 로 디버그(<a href="LAB0-tools-tutorial.html#s8">Lab 0 08절</a>), seed 를 바꿔 여러 번 돌리고 coverage 를 merge 하기(<a href="LAB5-mips-verification.html#s7">Lab 5 07절</a>), code coverage 를 읽고 빈 곳 찾기(<a href="LAB5-mips-verification.html#s9">Lab 5 09절</a>), Lab 0 의 합성 netlist. 빠진 것은 bug tracking 시스템과 profiling 정도다.</p>
+    <p lang="en"><strong>Things the labs already had you do.</strong> A fair share of the eight: Makefiles and scripts (from Lab 0), debugging in Verdi (<a href="LAB0-tools-tutorial.html#s8">Lab 0 §08</a>), running many seeds and merging coverage (<a href="LAB5-mips-verification.html#s7">Lab 5 §07</a>), reading code coverage for gaps (<a href="LAB5-mips-verification.html#s9">Lab 5 §09</a>), Lab 0's synthesized netlist. What's missing is roughly a bug tracking system and profiling.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="sec-head" data-slide="8"><span class="sec-num">07</span><h2 lang="ko">Coverage Driven Verification</h2><h2 lang="en">Coverage Driven Verification</h2></div>
+  <p lang="ko">8쪽 제목이 곧 방법론의 이름이다. <strong>Coverage Driven Verification Methodology.</strong> 그림 하나가 전부다. verification plan 에서 출발해 coverage model 과 test 를 만들고, 돌려서 coverage 를 모으고, 구멍을 찾고, 사람이 그 구멍을 보고 coverage model 을 고치거나 test 를 더한 뒤 다시 돌린다. 오른쪽 위에서 <strong>random</strong> 이, 아래에서 <strong>directed</strong> 가 들어온다.</p>
+  <p lang="en">Slide 8's title is the method's name: <strong>Coverage Driven Verification Methodology.</strong> One picture is all there is. Start from the verification plan, build a coverage model and tests, run them and collect coverage, find the holes, have people look at the holes and fix the coverage model or add tests, then run again. <strong>Random</strong> comes in at the top right, <strong>directed</strong> at the bottom.</p>
+  <figure>
+    <svg viewBox="0 0 720 410" role="img" aria-label="Coverage Driven Verification 고리: verification plan 에서 coverage model 과 test 를 만들고, 돌리고, 구멍을 찾고, 메운다">
+      <defs>
+        <marker id="l23-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink3)"/></marker>
+        <marker id="l23-arcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--pink)"/></marker>
+      </defs>
+      <text class="svgtxt" x="20" y="64" style="font-size:12.5px;fill:var(--pink);font-weight:600" lang="ko">Verification plan 에서:</text>
+      <text class="svgtxt" x="20" y="64" style="font-size:12.5px;fill:var(--pink);font-weight:600" lang="en">From Verification Plan:</text>
+      <rect x="210" y="30" width="320" height="64" rx="7" fill="rgba(var(--pink-rgb),.10)" stroke="var(--pink)" stroke-width="1.5"/>
+      <text class="svgtxt" x="370" y="56" text-anchor="middle" style="font-size:12.5px" lang="ko">초기 coverage model 만들기</text>
+      <text class="svgtxt" x="370" y="78" text-anchor="middle" style="font-size:12.5px" lang="ko">test 생성</text>
+      <text class="svgtxt" x="370" y="56" text-anchor="middle" style="font-size:12.5px" lang="en">Create initial coverage model</text>
+      <text class="svgtxt" x="370" y="78" text-anchor="middle" style="font-size:12.5px" lang="en">Generate tests</text>
+      <line x1="640" y1="74" x2="536" y2="74" stroke="var(--ink3)" stroke-width="2" marker-end="url(#l23-arc)"/>
+      <text class="svglab" x="648" y="78" style="font-size:12px;font-weight:700;fill:var(--ink2)">random</text>
+
+      <line x1="370" y1="96" x2="370" y2="124" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arc)"/>
+      <text class="svglab" x="380" y="115" style="font-size:10px" lang="ko">test</text>
+      <text class="svglab" x="380" y="115" style="font-size:10px" lang="en">tests</text>
+      <rect x="260" y="127" width="220" height="58" rx="7" fill="rgba(var(--violet-rgb),.12)" stroke="var(--violet)" stroke-width="1.5"/>
+      <text class="svgtxt" x="370" y="151" text-anchor="middle" style="font-size:12.5px" lang="ko">test 돌리기</text>
+      <text class="svgtxt" x="370" y="171" text-anchor="middle" style="font-size:12.5px" lang="ko">coverage 모으기</text>
+      <text class="svgtxt" x="370" y="151" text-anchor="middle" style="font-size:12.5px" lang="en">Run tests</text>
+      <text class="svgtxt" x="370" y="171" text-anchor="middle" style="font-size:12.5px" lang="en">Collect coverage</text>
+
+      <line x1="370" y1="187" x2="370" y2="213" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arc)"/>
+      <text class="svglab" x="380" y="205" style="font-size:10px" lang="ko">coverage 결과</text>
+      <text class="svglab" x="380" y="205" style="font-size:10px" lang="en">coverage data</text>
+      <rect x="240" y="216" width="260" height="42" rx="7" fill="rgba(var(--pink-rgb),.10)" stroke="var(--pink)" stroke-width="1.5"/>
+      <text class="svgtxt" x="370" y="242" text-anchor="middle" style="font-size:12.5px" lang="ko">coverage hole 찾기</text>
+      <text class="svgtxt" x="370" y="242" text-anchor="middle" style="font-size:12.5px" lang="en">Identify coverage holes</text>
+
+      <line x1="370" y1="260" x2="370" y2="288" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#l23-arc)"/>
+      <text class="svglab" x="380" y="279" style="font-size:10px" lang="ko">구멍 목록</text>
+      <text class="svglab" x="380" y="279" style="font-size:10px" lang="en">list of holes</text>
+      <rect x="100" y="291" width="560" height="70" rx="7" fill="rgba(var(--pink-rgb),.14)" stroke="var(--pink)" stroke-width="1.5"/>
+      <g style="stroke:var(--pink);stroke-width:1.4;fill:none">
+        <circle cx="128" cy="310" r="5"/><line x1="128" y1="315" x2="128" y2="333"/><line x1="119" y1="322" x2="137" y2="322"/><line x1="128" y1="333" x2="121" y2="345"/><line x1="128" y1="333" x2="135" y2="345"/>
+        <circle cx="156" cy="314" r="5"/><line x1="156" y1="319" x2="156" y2="337"/><line x1="147" y1="326" x2="165" y2="326"/><line x1="156" y1="337" x2="149" y2="349"/><line x1="156" y1="337" x2="163" y2="349"/>
+      </g>
+      <text class="svgtxt" x="410" y="319" text-anchor="middle" style="font-size:12.5px" lang="ko">필요하면 coverage model 을 검토하고 보강한다</text>
+      <text class="svgtxt" x="410" y="343" text-anchor="middle" style="font-size:12.5px" lang="ko">구멍을 겨냥한 test 를 더한다</text>
+      <text class="svgtxt" x="410" y="319" text-anchor="middle" style="font-size:12.5px" lang="en">Review/enhance coverage models if needed</text>
+      <text class="svgtxt" x="410" y="343" text-anchor="middle" style="font-size:12.5px" lang="en">Add tests to target holes</text>
+      <line x1="560" y1="402" x2="560" y2="366" stroke="var(--ink3)" stroke-width="2" marker-end="url(#l23-arc)"/>
+      <text class="svglab" x="572" y="396" style="font-size:12px;font-weight:700;fill:var(--ink2)">directed</text>
+
+      <path d="M 200 289 L 200 156 L 256 156" fill="none" stroke="var(--pink)" stroke-width="1.6" marker-end="url(#l23-arcp)"/>
+      <text class="svglab" x="190" y="222" text-anchor="end" style="font-size:10.5px;fill:var(--pink)" lang="ko">다시 돌린다</text>
+      <text class="svglab" x="190" y="222" text-anchor="end" style="font-size:10.5px;fill:var(--pink)" lang="en">run again</text>
+      <text class="svglab" x="20" y="396" style="font-size:10px" lang="ko">분홍 = 사람이 하는 일 · 보라 = 시뮬레이터가 하는 일</text>
+      <text class="svglab" x="20" y="396" style="font-size:10px" lang="en">pink = people · violet = the simulator</text>
+    </svg>
+    <figcaption lang="ko">슬라이드 8쪽을 다시 그렸다. 슬라이드 아래에 <strong>Graphic Source: Kerstin Eder</strong> 라고 출처가 적혀 있다. 칸, 화살표, "random" 과 "directed" 두 입구는 원본 그대로이고, 원본의 막대 사람 셋은 둘로 줄였다. <strong>세 개의 짧은 화살표 옆 글씨(test, coverage 결과, 구멍 목록)와 되돌아가는 화살표의 "다시 돌린다" 는 이 노트가 붙였다.</strong> 원본은 맨 위 칸만 검은 테두리이고 나머지가 보라색이다. 여기서는 사람의 일과 도구의 일로 갈라 칠했다.</figcaption>
+    <figcaption lang="en">Slide 8 redrawn. The slide credits it at the bottom: <strong>Graphic Source: Kerstin Eder.</strong> The boxes, arrows and the two inputs "random" and "directed" are the original's; the original's three stick figures are cut to two. <strong>The labels beside the three short arrows (tests, coverage data, list of holes) and "run again" on the return arrow are this note's.</strong> In the original only the top box has a black border and the rest are purple; here they're coloured by who does the work, people or tool.</figcaption>
+  </figure>
+
+  <div class="def">
+    <span class="tag"><span lang="ko">그림 읽기</span><span lang="en">Reading the picture</span></span>
+    <div lang="ko"><ol><li><strong>"Verification plan 에서:"</strong> 왼쪽 위 분홍 글씨. 이 고리의 출발점이 plan 이라는 표시다. plan 에 적은 기능별 coverage 줄(<a href="L02-design-and-verification-overview.html#s20">L02 20절</a>)이 곧 첫 coverage model 이 된다</li><li><strong>첫 칸, "초기 coverage model 만들기 / test 생성"</strong>: 두 줄이 한 칸에 있다. coverage model(covergroup, bin, cross)과 test 를 같이 시작한다. 오른쪽에서 들어오는 굵은 회색 화살표 <strong>random</strong> 은 이 단계의 test 가 주로 constrained random 으로 만들어진다는 뜻이다</li><li><strong>"test 돌리기 / coverage 모으기"</strong>: 보라. 시뮬레이터가 하는 일이다. 한 번이 아니라 regression 으로 여러 seed 를 돌리고 coverage 를 merge 한다(<a href="#s8">08절</a>, <a href="L13-verification-concepts.html#s16">L13 16절</a>)</li><li><strong>"coverage hole 찾기"</strong>: 모인 coverage 에서 아직 한 번도 안 맞은 칸을 고른다</li><li><strong>맨 아래 넓은 칸</strong>: 막대 사람이 그려진 유일한 칸, 곧 사람이 판단하는 칸이다. 두 줄이 두 갈래다. 첫 줄 "필요하면 coverage model 을 검토하고 보강한다" 는 model 자체가 모자랐을 때(칸이 없어 구멍으로 보이지도 않던 것), 둘째 줄 "구멍을 겨냥한 test 를 더한다" 는 칸은 있는데 test 가 못 간 때다. 아래에서 들어오는 굵은 회색 화살표 <strong>directed</strong> 는 이 단계에서 더하는 test 가 대개 directed test 라는 뜻이다. random 이 못 간 모서리를 사람이 겨냥해서 쓴다</li><li><strong>왼쪽 분홍 되돌이 화살표</strong>: 맨 아래 칸에서 위로 올라가 "test 돌리기" 로 들어간다. 첫 칸으로는 돌아가지 않는다. plan 에서 출발하는 것은 한 번이고, 그다음부터는 돌리기, 찾기, 메우기 셋이 고리를 돈다</li></ol><p>이 고리가 <a href="#s5">05절</a> 그림의 분홍 곡선 둘과 같은 이야기다. "test 를 더한다" 가 위쪽 곡선(6 &harr; 7), "coverage model 을 보강한다" 가 아래쪽 곡선(5 &harr; 7)이다.</p></div>
+    <div lang="en"><ol><li><strong>"From Verification Plan:"</strong> in pink at top left: the loop starts from the plan. The per-feature coverage lines in the plan (<a href="L02-design-and-verification-overview.html#s20">L02 §20</a>) become the first coverage model</li><li><strong>First box, "Create initial coverage model / Generate tests"</strong>: two lines in one box; the coverage model (covergroups, bins, crosses) and the tests start together. The heavy grey arrow from the right, <strong>random</strong>, says these tests are mostly constrained random</li><li><strong>"Run tests / Collect coverage"</strong>: violet, the simulator's job. Not once but as a regression over many seeds, with coverage merged (<a href="#s8">§08</a>, <a href="L13-verification-concepts.html#s16">L13 §16</a>)</li><li><strong>"Identify coverage holes"</strong>: pick out the bins never hit</li><li><strong>The wide bottom box</strong>: the only box with stick figures, i.e. where people judge. Its two lines are two branches. "Review/enhance coverage models if needed" is when the model itself was short (a missing bin can't even show up as a hole); "Add tests to target holes" is when the bin exists but no test reached it. The heavy grey arrow from below, <strong>directed</strong>, says the tests added here are usually directed tests, aimed by hand at corners random didn't reach</li><li><strong>The pink return arrow on the left</strong> goes up from the bottom box into "Run tests", not back to the first box. Starting from the plan happens once; after that, run, find and fill go round</li></ol><p>This is the same story as the two pink curves in <a href="#s5">§05</a>: "add tests" is the top curve (6 &harr; 7), "enhance coverage models" the lower one (5 &harr; 7).</p></div>
+  </div>
+  <details class="jargon" open>
+    <summary><span lang="ko">용어 뜯어보기 &middot; CDV</span><span lang="en">Unpacking the jargon &middot; CDV</span></summary>
+    <div class="body">
+      <table class="parts" lang="ko">
+        <tr><td>풀네임</td><td>Coverage Driven Verification. 슬라이드 제목은 "Coverage Driven Verification Methodology"</td></tr>
+        <tr><td>한 줄</td><td><strong>coverage 숫자가 다음에 할 일을 정하는</strong> 검증 방식. random 으로 넓게 돌리고, 구멍을 보고, 거기를 겨냥해 test 나 constraint 나 coverage model 을 고친다</td></tr>
+        <tr><td>언제</td><td>verification plan 이 나온 뒤부터 sign-off 까지 계속</td></tr>
+        <tr><td>누가</td><td>검증 엔지니어. 도구는 coverage 를 모으기만 하고 무엇을 더할지는 사람이 정한다(그림의 막대 사람)</td></tr>
+        <tr><td>헷갈리는 것</td><td><strong>coverage 를 잰다고 CDV 가 아니다.</strong> 숫자가 다음 행동을 끌고 가는(drive) 고리가 있어야 한다. Lecture 15 는 같은 생각을 "Coverage-Driven Constrained Random Verification + Directed Tests" 라고 불렀다(<a href="L15-cpu-verification.html#s1">L15 01절</a>)</td></tr>
+      </table>
+      <table class="parts" lang="en">
+        <tr><td>Full name</td><td>Coverage Driven Verification; the slide title says "Coverage Driven Verification Methodology"</td></tr>
+        <tr><td>One line</td><td>a way of verifying where <strong>coverage numbers decide what you do next</strong>: run broad random tests, look at the holes, and aim tests, constraints or the coverage model at them</td></tr>
+        <tr><td>When</td><td>from the verification plan until sign-off</td></tr>
+        <tr><td>Who</td><td>verification engineers; the tool only collects coverage, people decide what to add (the stick figures)</td></tr>
+        <tr><td>Easy to confuse</td><td><strong>measuring coverage is not CDV by itself;</strong> there has to be a loop where the numbers drive the next action. Lecture 15 called the same idea "Coverage-Driven Constrained Random Verification + Directed Tests" (L15 §01)</td></tr>
+      </table>
+    </div>
+  </details>
+  <details class="jargon" open>
+    <summary><span lang="ko">용어 뜯어보기 &middot; coverage hole</span><span lang="en">Unpacking the jargon &middot; coverage hole</span></summary>
+    <div class="body">
+      <table class="parts" lang="ko">
+        <tr><td>풀네임</td><td>약어가 아니다</td></tr>
+        <tr><td>한 줄</td><td>coverage model 에 정의했는데 <strong>아직 한 번도 맞지 않은</strong> bin, cross 칸, 또는 code coverage 의 줄과 분기</td></tr>
+        <tr><td>언제</td><td>regression 의 coverage 리포트를 merge 해서 볼 때</td></tr>
+        <tr><td>누가</td><td>검증 엔지니어가 찾고, test 로 메울지 도달 불가로 제외할지 정한다</td></tr>
+        <tr><td>헷갈리는 것</td><td><strong>구멍은 버그가 아니다.</strong> "아직 안 시험한 곳" 이다. 그리고 model 에 칸이 없으면 구멍으로 <strong>보이지도 않는다.</strong> 그래서 그림 맨 아래 칸의 첫 줄이 "coverage model 보강" 이다</td></tr>
+      </table>
+      <table class="parts" lang="en">
+        <tr><td>Full name</td><td>not an acronym</td></tr>
+        <tr><td>One line</td><td>a bin, cross cell, or code-coverage line or branch that is defined but <strong>never hit yet</strong></td></tr>
+        <tr><td>When</td><td>when reading a regression's merged coverage report</td></tr>
+        <tr><td>Who</td><td>verification engineers find it and decide whether to fill it with a test or exclude it as unreachable</td></tr>
+        <tr><td>Easy to confuse</td><td><strong>a hole isn't a bug;</strong> it's "not tested yet". And a missing bin <strong>doesn't show up as a hole at all</strong>, which is why the bottom box's first line is "enhance coverage models"</td></tr>
+      </table>
+    </div>
+  </details>
+  <div class="trap">
+    <span class="tag"><span lang="ko">random 과 directed 는 경쟁이 아니라 순서다</span><span lang="en">random and directed aren't rivals, they're an order</span></span>
+    <p lang="ko">구별 기준: <strong>고리의 어디서 들어오나.</strong> 8쪽 그림에서 random 은 처음(첫 칸)에, directed 는 나중(맨 아래 칸)에 들어온다. 그래서 "CDV 는 random 만 쓴다" 도 "directed 는 옛날 방식이다" 도 틀린다. random 이 넓게 찔러 대부분을 덮고, 남은 모서리를 사람이 directed 로 메운다. <a href="L13-verification-concepts.html#s4">Lecture 13 의 04절</a>이 directed 에서 constrained random 까지를 한 줄 위의 눈금으로 그렸고, <a href="L15-cpu-verification.html#s1">Lecture 15 의 01절</a> 그림에서 random 화살표가 못 닿은 일곱째 버그를 Directed Test C1 이 잡은 것이 바로 이 순서다.</p>
+    <p lang="en">The test: <strong>where does it enter the loop?</strong> On slide 8, random comes in at the start (top box) and directed later (bottom box). So "CDV uses only random" and "directed is the old way" are both wrong: random covers most of the space broadly, and people fill the remaining corners with directed tests. <a href="L13-verification-concepts.html#s4">Lecture 13, §04</a> drew directed through constrained random as points on one scale, and in <a href="L15-cpu-verification.html#s1">Lecture 15, §01's picture</a> Directed Test C1 catches the seventh bug no random arrow reached; that's this order.</p>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="sec-head" data-slide="9"><span class="sec-num">08</span><h2 lang="ko">Regression</h2><h2 lang="en">Regression</h2></div>
+  <p lang="ko">9쪽은 정의 하나와 목표 셋이다.</p>
+  <p lang="en">Slide 9 is one definition and three goals.</p>
+  <div class="def">
+    <span class="tag"><span lang="ko">정의 (9쪽)</span><span lang="en">Definition (slide 9)</span></span>
+    <p lang="ko"><strong>Regression suite</strong> 는 설계에 <strong>정해진 주기로</strong> 돌리는 test 묶음이다. 주기는 두 갈래다. <strong>코드 check-in 마다</strong>(sanity regression), 그리고 <strong>주기적으로</strong>: 매일 밤(nightly regression), 주말마다(weekly regression).</p>
+    <p lang="en"><strong>A regression suite</strong> is a set of tests run on the design <strong>on a regular basis</strong>: on <strong>every code check-in</strong> (sanity regression), and <strong>periodically</strong>, every night (nightly regression) and every weekend (weekly regression).</p>
+    <p lang="ko"><strong>목표</strong>: (1) 되던 것이 안 되게 되지 않았는지 확인한다. (2) <strong>새 random seed</strong> 로 돌려 예상 못 한 버그를 찾는다. (3) "Soak testing".</p>
+    <p lang="en"><strong>Goals</strong>: (1) make sure things that worked didn't stop working; (2) run with <strong>new random seeds</strong> to detect unexpected bugs; (3) "soak testing".</p>
+  </div>
+  <details class="jargon" open>
+    <summary><span lang="ko">용어 뜯어보기 &middot; sanity / nightly / weekly regression</span><span lang="en">Unpacking the jargon &middot; sanity / nightly / weekly regression</span></summary>
+    <div class="body">
+      <table class="parts" lang="ko">
+        <tr><td>풀네임</td><td>약어가 아니다. 9쪽이 괄호 속에 이 세 이름을 붙였다</td></tr>
+        <tr><td>한 줄</td><td><strong>얼마나 자주 돌리나</strong>로 나눈 regression 의 세 종류. check-in 마다 / 매일 밤 / 주말마다</td></tr>
+        <tr><td>언제</td><td>sanity 는 RTL 이나 testbench 를 저장소에 넣을 때마다, nightly 는 밤새, weekly 는 주말 내내</td></tr>
+        <tr><td>누가</td><td>묶음을 짜고 주기를 정하는 것은 검증 쪽(7쪽의 "Regression management"). 돌리는 것은 도구와 서버다. 설계자도 check-in 전에 sanity 를 거친다(보충)</td></tr>
+        <tr><td>헷갈리는 것</td><td><strong>"sanity" 가 두 번 나온다.</strong> 5쪽 4번 칸의 sanity testing 은 설계자가 자기 RTL 을 간단한 testbench 로 보는 것이고, 여기의 sanity regression 은 check-in 마다 자동으로 도는 묶음이다. 둘 다 "기본만 빨리" 라는 뜻은 같다. 그리고 regression 은 통계의 회귀 분석과 상관없다. "되던 것이 퇴행하지 않았나" 의 그 regression 이다</td></tr>
+      </table>
+      <table class="parts" lang="en">
+        <tr><td>Full name</td><td>not acronyms; slide 9 gives the three names in brackets</td></tr>
+        <tr><td>One line</td><td>three kinds of regression split by <strong>how often they run</strong>: every check-in, every night, every weekend</td></tr>
+        <tr><td>When</td><td>sanity whenever RTL or testbench goes into the repository; nightly overnight; weekly over the weekend</td></tr>
+        <tr><td>Who</td><td>verification builds the suites and sets the cadence (slide 7&#39;s "regression management"); tools and servers run them; designers also pass sanity before check-in (supplement)</td></tr>
+        <tr><td>Easy to confuse</td><td><strong>"Sanity" appears twice:</strong> slide 5 box 4&#39;s sanity testing is a designer checking their RTL with a simple testbench; a sanity regression is the suite that runs automatically on each check-in. Both mean "just the basics, fast". And regression has nothing to do with statistical regression; it&#39;s regression as in "did something that worked go backwards?"</td></tr>
+      </table>
+    </div>
+  </details>
+  <figure>
+    <svg viewBox="0 0 720 236" role="img" aria-label="한 주 동안 sanity, nightly, weekly regression 이 언제 도는지">
+      <rect x="170.4" y="40" width="33.6" height="150" style="fill:rgba(var(--ink-rgb),.06)"/>
+      <line x1="120" y1="40" x2="120" y2="190" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svglab" x="162" y="30" text-anchor="middle" style="font-size:11px" lang="ko">월</text>
+      <text class="svglab" x="162" y="30" text-anchor="middle" style="font-size:11px" lang="en">Mon</text>
+      <rect x="254.4" y="40" width="33.6" height="150" style="fill:rgba(var(--ink-rgb),.06)"/>
+      <line x1="204" y1="40" x2="204" y2="190" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svglab" x="246" y="30" text-anchor="middle" style="font-size:11px" lang="ko">화</text>
+      <text class="svglab" x="246" y="30" text-anchor="middle" style="font-size:11px" lang="en">Tue</text>
+      <rect x="338.4" y="40" width="33.6" height="150" style="fill:rgba(var(--ink-rgb),.06)"/>
+      <line x1="288" y1="40" x2="288" y2="190" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svglab" x="330" y="30" text-anchor="middle" style="font-size:11px" lang="ko">수</text>
+      <text class="svglab" x="330" y="30" text-anchor="middle" style="font-size:11px" lang="en">Wed</text>
+      <rect x="422.4" y="40" width="33.6" height="150" style="fill:rgba(var(--ink-rgb),.06)"/>
+      <line x1="372" y1="40" x2="372" y2="190" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svglab" x="414" y="30" text-anchor="middle" style="font-size:11px" lang="ko">목</text>
+      <text class="svglab" x="414" y="30" text-anchor="middle" style="font-size:11px" lang="en">Thu</text>
+      <rect x="506.4" y="40" width="33.6" height="150" style="fill:rgba(var(--ink-rgb),.06)"/>
+      <line x1="456" y1="40" x2="456" y2="190" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svglab" x="498" y="30" text-anchor="middle" style="font-size:11px" lang="ko">금</text>
+      <text class="svglab" x="498" y="30" text-anchor="middle" style="font-size:11px" lang="en">Fri</text>
+      <rect x="590.4" y="40" width="33.6" height="150" style="fill:rgba(var(--ink-rgb),.06)"/>
+      <line x1="540" y1="40" x2="540" y2="190" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svglab" x="582" y="30" text-anchor="middle" style="font-size:11px" lang="ko">토</text>
+      <text class="svglab" x="582" y="30" text-anchor="middle" style="font-size:11px" lang="en">Sat</text>
+      <rect x="674.4" y="40" width="33.6" height="150" style="fill:rgba(var(--ink-rgb),.06)"/>
+      <line x1="624" y1="40" x2="624" y2="190" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svglab" x="666" y="30" text-anchor="middle" style="font-size:11px" lang="ko">일</text>
+      <text class="svglab" x="666" y="30" text-anchor="middle" style="font-size:11px" lang="en">Sun</text>
+      <line x1="708" y1="40" x2="708" y2="190" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svglab" x="12" y="72" style="font-size:11.5px;font-weight:700;fill:var(--violet)">sanity</text>
+      <text class="svglab" x="12" y="86" style="font-size:9px;fill:var(--ink3)">every code check-in</text>
+      <text class="svglab" x="12" y="122" style="font-size:11.5px;font-weight:700;fill:var(--violet)">nightly</text>
+      <text class="svglab" x="12" y="136" style="font-size:9px;fill:var(--ink3)">every night</text>
+      <text class="svglab" x="12" y="172" style="font-size:11.5px;font-weight:700;fill:var(--violet)">weekly</text>
+      <text class="svglab" x="12" y="186" style="font-size:9px;fill:var(--ink3)">every weekend</text>
+      <rect x="130.1" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="145.2" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="160.3" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="214.1" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="229.2" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="244.3" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="298.1" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="313.2" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="328.3" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="382.1" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="397.2" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="412.3" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="466.1" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="481.2" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="496.3" y="58" width="4" height="20" style="fill:var(--violet)"/>
+      <rect x="172.1" y="108" width="28.6" height="20" rx="3" style="fill:rgba(var(--violet-rgb),.55)"/>
+      <rect x="256.1" y="108" width="28.6" height="20" rx="3" style="fill:rgba(var(--violet-rgb),.55)"/>
+      <rect x="340.1" y="108" width="28.6" height="20" rx="3" style="fill:rgba(var(--violet-rgb),.55)"/>
+      <rect x="424.1" y="108" width="28.6" height="20" rx="3" style="fill:rgba(var(--violet-rgb),.55)"/>
+      <rect x="508.1" y="108" width="28.6" height="20" rx="3" style="fill:rgba(var(--violet-rgb),.55)"/>
+      <rect x="592.1" y="108" width="28.6" height="20" rx="3" style="fill:rgba(var(--violet-rgb),.55)"/>
+      <rect x="676.1" y="108" width="28.6" height="20" rx="3" style="fill:rgba(var(--violet-rgb),.55)"/>
+      <rect x="544" y="158" width="160" height="20" rx="3" style="fill:rgba(var(--violet-rgb),.8)"/>
+      <text class="svglab" x="12" y="212" style="font-size:10px" lang="ko">막대 길이 = 한 번 도는 데 걸리는 시간 (비율은 설명용) · 회색 띠 = 밤</text>
+      <text class="svglab" x="12" y="228" style="font-size:10px" lang="ko">sanity 의 짧은 막대 하나 = check-in 하나</text>
+      <text class="svglab" x="12" y="212" style="font-size:10px" lang="en">bar length = time per run (proportions illustrative) · grey band = night</text>
+      <text class="svglab" x="12" y="228" style="font-size:10px" lang="en">each short sanity bar = one code check-in</text>
+    </svg>
+    <figcaption lang="ko">슬라이드 9쪽의 세 주기를 한 주 달력에 펼쳤다. <strong>주기(check-in 마다, 매일 밤, 주말마다)만 슬라이드에 있고</strong>, 막대 길이와 하루에 check-in 이 세 번이라는 것은 이 노트가 정한 설명용 값이다. 셋 다 도구가 자동으로 돌리는 일이라 보라로 칠했다.</figcaption>
+    <figcaption lang="en">Slide 9's three cadences laid out on one week. <strong>Only the cadences (every check-in, every night, every weekend) are on the slide;</strong> bar lengths and three check-ins a day are illustrative values chosen by this note. All three are automated tool runs, hence violet.</figcaption>
+  </figure>
+
+  <div class="def">
+    <span class="tag"><span lang="ko">그림 읽기</span><span lang="en">Reading the picture</span></span>
+    <div lang="ko"><ol><li><strong>가로축</strong>은 한 주, 월요일부터 일요일까지 일곱 칸이다. 칸마다 오른쪽 회색 띠가 밤이다</li><li><strong>sanity 줄</strong>: 평일 낮에 짧은 보라 막대가 하루 세 개씩, 모두 열다섯 개다. 막대 하나가 check-in 하나다. 막대가 가늘다는 것은 몇 분 안에 끝나야 한다는 뜻이다. check-in 할 때마다 기다리게 하는 묶음이라 길면 아무도 check-in 을 안 한다(이 이유는 보충)</li><li><strong>nightly 줄</strong>: 일곱 밤 모두에 막대가 하나씩 있다. 9쪽은 "Every night" 라고만 적었으므로 주말 밤도 칠했다. 막대가 밤 띠를 거의 채운다. 사람이 없는 동안 test 를 seed 여러 개로 돌리고, 아침에 결과를 본다</li><li><strong>weekly 줄</strong>: 토요일과 일요일을 가로지르는 긴 막대 하나다. 하룻밤에 못 끝나는 것이 여기로 간다</li></ol><p>세 줄 모두 보라인 것은 사람이 아니라 도구가 돌리는 일이라서다. 세 주기를 어떤 test 로 채우는지(무엇이 sanity 에 들어가고 무엇이 weekly 로 가나)는 슬라이드에 없다. 짧고 중요한 것은 자주, 길고 많은 것은 드물게 돌린다는 배치는 이 노트의 보충이고, <a href="L14-efficient-verification.html#s13">Lecture 14 의 13절</a>이 정리한 OpenTitan 의 예(매일 도는 sanity 와, constrained random test 마다 seed 100 개씩 도는 nightly)가 그 배치를 따른다.</p></div>
+    <div lang="en"><ol><li><strong>The horizontal axis</strong> is one week, Monday to Sunday, seven columns. The grey band on the right of each column is night</li><li><strong>The sanity row</strong>: three short violet bars per weekday daytime, fifteen in all. One bar is one check-in. Thin bars mean it has to finish in minutes: it's a suite every check-in waits on, and if it's slow nobody checks in (that reason is a supplement)</li><li><strong>The nightly row</strong>: one bar in each of the seven nights. Slide 9 says only "every night", so weekend nights are drawn too. The bar nearly fills the night band: tests run over many seeds while nobody's around, and you read the results in the morning</li><li><strong>The weekly row</strong>: one long bar across Saturday and Sunday. What won't finish in a night goes here</li></ol><p>All three rows are violet because tools run them, not people. Which tests fill which cadence isn't on the slide. Running short, important things often and long, numerous things rarely is this note's supplement; the OpenTitan example summarized in <a href="L14-efficient-verification.html#s13">Lecture 14, §13</a> (a daily sanity suite, and a nightly suite with 100 seeds per constrained random test) follows that layout.</p></div>
+  </div>
+  <div class="trap">
+    <span class="tag"><span lang="ko">같은 test 를 다시 돌리는데 왜 새 버그가 나오나</span><span lang="en">rerunning the same tests: why would new bugs appear?</span></span>
+    <p lang="ko">구별 기준: <strong>seed 를 고정했나, 바꿨나.</strong> 9쪽의 두 목표는 서로 반대 방향이다. 첫째 목표(되던 것이 안 되게 되지 않았나)는 <strong>같은 seed</strong> 로 돌려야 비교가 된다. 어제 통과한 seed 가 오늘 실패하면 그 사이의 변경이 원인이다. 둘째 목표(예상 못 한 버그)는 <strong>새 seed</strong> 로 돌려야 한다. 같은 test 가 다른 stimulus 를 내서 아무도 안 가 본 곳을 간다. 그래서 regression 은 보통 두 가지 seed 를 섞어 쓴다(보충). 셋째 목표 <strong>soak testing</strong> 은 둘째를 아주 오래 하는 것이다. <a href="L15-cpu-verification.html#s2">Lecture 15 의 02절</a>은 같은 것을 "extended soak verification" 이라고 불렀다. 실패한 seed 는 반드시 적어 둔다. 그 seed 로만 그 실패가 재현된다(<a href="L12-sv-for-verification.html#s9">L12 09절</a>).</p>
+    <p lang="en">The test: <strong>was the seed fixed or changed?</strong> Slide 9's first two goals pull opposite ways. The first (did something that worked stop working?) needs <strong>the same seed</strong> to compare: if yesterday's passing seed fails today, the change in between did it. The second (unexpected bugs) needs <strong>new seeds</strong>: the same test makes different stimulus and goes where nobody has been. So regressions usually mix both (supplement). The third goal, <strong>soak testing</strong>, is the second done for a very long time; <a href="L15-cpu-verification.html#s2">Lecture 15, §02</a> called it "extended soak verification". Always record a failing seed: only that seed reproduces the failure (<a href="L12-sv-for-verification.html#s9">L12 §09</a>).</p>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="sec-head" data-slide="10"><span class="sec-num">09</span><h2 lang="ko">Coverage 와 regression pass rate</h2><h2 lang="en">Coverage and regression pass rate</h2></div>
+  <p lang="ko">10쪽은 그래프 하나다. 가로축이 1주부터 30주, 왼쪽 축이 <strong>% Coverage</strong>(0~100), 오른쪽 축이 <strong>Failure Rate</strong>(0~30)다. 한 프로젝트에서 coverage 가 어떻게 차오르고 regression 실패가 어떻게 오르내리는지를 겹쳐 그렸다. 제목은 "pass rate" 인데 그래프는 그 반대쪽인 failure rate 를 그린다. 슬라이드에 설명 문장은 없다. 아래 해석은 그래프 모양에서 읽은 것이다.</p>
+  <p lang="en">Slide 10 is one graph: weeks 1 to 30 along the bottom, <strong>% Coverage</strong> (0 to 100) on the left axis, <strong>Failure Rate</strong> (0 to 30) on the right. It overlays how coverage fills up during a project with how regression failures rise and fall. The title says "pass rate", but the graph plots its flip side, the failure rate. There's no explanatory text on the slide; the reading below comes from the shape of the graph.</p>
+  <figure>
+    <svg viewBox="0 0 720 400" role="img" aria-label="30주 동안의 coverage 퍼센트 곡선과 regression failure rate 의 언덕 모양 면적">
+      <line x1="80" y1="330" x2="630" y2="330" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svgnum" x="72" y="334" text-anchor="end" style="font-size:10.5px">0</text>
+      <line x1="80" y1="274" x2="630" y2="274" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svgnum" x="72" y="278" text-anchor="end" style="font-size:10.5px">20</text>
+      <line x1="80" y1="218" x2="630" y2="218" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svgnum" x="72" y="222" text-anchor="end" style="font-size:10.5px">40</text>
+      <line x1="80" y1="162" x2="630" y2="162" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svgnum" x="72" y="166" text-anchor="end" style="font-size:10.5px">60</text>
+      <line x1="80" y1="106" x2="630" y2="106" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svgnum" x="72" y="110" text-anchor="end" style="font-size:10.5px">80</text>
+      <line x1="80" y1="50" x2="630" y2="50" style="stroke:var(--rule);stroke-width:1"/>
+      <text class="svgnum" x="72" y="54" text-anchor="end" style="font-size:10.5px">100</text>
+      <line x1="630" y1="330" x2="635" y2="330" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="639" y="334" style="font-size:10.5px;fill:var(--amber)">0</text>
+      <line x1="630" y1="283.3" x2="635" y2="283.3" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="639" y="287.3" style="font-size:10.5px;fill:var(--amber)">5</text>
+      <line x1="630" y1="236.7" x2="635" y2="236.7" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="639" y="240.7" style="font-size:10.5px;fill:var(--amber)">10</text>
+      <line x1="630" y1="190" x2="635" y2="190" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="639" y="194" style="font-size:10.5px;fill:var(--amber)">15</text>
+      <line x1="630" y1="143.3" x2="635" y2="143.3" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="639" y="147.3" style="font-size:10.5px;fill:var(--amber)">20</text>
+      <line x1="630" y1="96.7" x2="635" y2="96.7" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="639" y="100.7" style="font-size:10.5px;fill:var(--amber)">25</text>
+      <line x1="630" y1="50" x2="635" y2="50" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="639" y="54" style="font-size:10.5px;fill:var(--amber)">30</text>
+      <polygon points="80,330 80,330 99,330 117.9,320.7 136.9,311.3 155.9,292.7 174.8,255.3 193.8,180.7 212.8,143.3 231.7,124.7 250.7,115.3 269.7,106 288.6,106 307.6,115.3 326.6,124.7 345.5,143.3 364.5,199.3 383.4,236.7 402.4,260 421.4,269.3 440.3,278.7 459.3,288 478.3,297.3 497.2,302 516.2,306.7 535.2,311.3 554.1,316 573.1,320.7 592.1,325.3 611,330 630,330 630,330" style="fill:rgba(var(--amber-rgb),.22);stroke:var(--amber);stroke-width:1.2"/>
+      <polyline points="80,330 99,330 117.9,327.2 136.9,324.4 155.9,320.2 174.8,316 193.8,310.4 212.8,302 231.7,290.8 250.7,274 269.7,237.6 288.6,195.6 307.6,153.6 326.6,117.2 345.5,94.8 364.5,78 383.4,69.6 402.4,66.8 421.4,64 440.3,64 459.3,61.2 478.3,59.8 497.2,58.4 516.2,57 535.2,55.6 554.1,54.2 573.1,52.8 592.1,50 611,50 630,50" style="fill:none;stroke:var(--pink);stroke-width:2.6;stroke-linejoin:round"/>
+      <line x1="80" y1="50" x2="80" y2="330" style="stroke:var(--ink3);stroke-width:1.2"/>
+      <line x1="630" y1="50" x2="630" y2="330" style="stroke:var(--ink3);stroke-width:1.2"/>
+      <line x1="80" y1="330" x2="630" y2="330" style="stroke:var(--ink3);stroke-width:1.2"/>
+      <line x1="80" y1="330" x2="80" y2="335" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="80" y="348" text-anchor="middle" style="font-size:10.5px">1</text>
+      <line x1="155.9" y1="330" x2="155.9" y2="335" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="155.9" y="348" text-anchor="middle" style="font-size:10.5px">5</text>
+      <line x1="250.7" y1="330" x2="250.7" y2="335" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="250.7" y="348" text-anchor="middle" style="font-size:10.5px">10</text>
+      <line x1="345.5" y1="330" x2="345.5" y2="335" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="345.5" y="348" text-anchor="middle" style="font-size:10.5px">15</text>
+      <line x1="440.3" y1="330" x2="440.3" y2="335" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="440.3" y="348" text-anchor="middle" style="font-size:10.5px">20</text>
+      <line x1="535.2" y1="330" x2="535.2" y2="335" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="535.2" y="348" text-anchor="middle" style="font-size:10.5px">25</text>
+      <line x1="630" y1="330" x2="630" y2="335" style="stroke:var(--ink3);stroke-width:1"/>
+      <text class="svgnum" x="630" y="348" text-anchor="middle" style="font-size:10.5px">30</text>
+      <text class="svglab" x="355" y="368" text-anchor="middle" style="font-size:11px" lang="ko">주 (Weeks)</text>
+      <text class="svglab" x="355" y="368" text-anchor="middle" style="font-size:11px" lang="en">Weeks</text>
+      <text class="svglab" x="38" y="190" text-anchor="middle" transform="rotate(-90 38 190)" style="font-size:10.5px;fill:var(--pink)">% Coverage</text>
+      <text class="svglab" x="682" y="190" text-anchor="middle" transform="rotate(90 682 190)" style="font-size:10.5px;fill:var(--amber)">Failure Rate</text>
+      <line x1="80" y1="24" x2="106" y2="24" style="stroke:var(--pink);stroke-width:2.6"/>
+      <text class="svglab" x="112" y="28" style="font-size:10.5px" lang="ko">coverage (왼쪽 축, %)</text>
+      <text class="svglab" x="112" y="28" style="font-size:10.5px" lang="en">coverage (left axis, %)</text>
+      <rect x="330" y="17" width="22" height="13" style="fill:rgba(var(--amber-rgb),.22);stroke:var(--amber);stroke-width:1.2"/>
+      <text class="svglab" x="358" y="28" style="font-size:10.5px" lang="ko">failure rate (오른쪽 축, 단위 표기 없음)</text>
+      <text class="svglab" x="358" y="28" style="font-size:10.5px" lang="en">failure rate (right axis, no unit given)</text>
+      <circle cx="364.5" cy="78" r="3.5" style="fill:var(--pink)"/>
+      <text class="svgnum" x="372.5" y="94" style="font-size:10px;fill:var(--pink)">≈90% @ wk 16</text>
+      <circle cx="279.1" cy="106" r="3.5" style="fill:var(--amber)"/>
+      <text class="svgnum" x="273.1" y="97" text-anchor="end" style="font-size:10px;fill:var(--amber)">peak ≈24 @ wk 11-12</text>
+      <circle cx="592.1" cy="50" r="3.5" style="fill:var(--pink)"/>
+      <text class="svgnum" x="586.1" y="66" text-anchor="end" style="font-size:10px;fill:var(--pink)">100% @ wk 28</text>
+    </svg>
+    <figcaption lang="ko">슬라이드 10쪽 그래프를 다시 그렸다. 슬라이드 아래에 <strong>Graphic Source: Kerstin Eder</strong> 라고 출처가 적혀 있다. <strong>원본에는 숫자 표가 없어서 곡선의 값은 이 노트가 렌더한 그래프에서 눈으로 읽은 근삿값이다.</strong> 원본은 coverage 를 검은 선, failure rate 를 하늘색 면적으로 그렸다. 여기서는 coverage 를 검증의 분홍, 실패를 amber 로 칠했다. 세 점과 그 옆 숫자는 이 노트가 찍었다.</figcaption>
+    <figcaption lang="en">Slide 10's graph redrawn. The slide credits it at the bottom: <strong>Graphic Source: Kerstin Eder.</strong> <strong>The original has no data table, so the curve values are approximations read by eye from the rendered graph.</strong> The original draws coverage as a black line and failure rate as a light blue area; here coverage is verification pink and failures amber. The three dots and their numbers are this note's.</figcaption>
+  </figure>
+
+  <div class="def">
+    <span class="tag"><span lang="ko">그림 읽기</span><span lang="en">Reading the picture</span></span>
+    <div lang="ko"><p><strong>축부터.</strong> 왼쪽 눈금 0, 20, 40, 60, 80, 100 은 coverage 퍼센트다(분홍 선이 이 축을 쓴다). 오른쪽 눈금 0, 5, 10, ..., 30 은 failure rate 다(amber 면적이 이 축을 쓴다). 원본도 가로 격자선은 왼쪽 축 기준으로만 그었다. 그래서 왼쪽 80 의 선이 오른쪽 24 와 같은 높이다(80/100 = 24/30). <strong>오른쪽 축에는 단위가 없다.</strong> 제목이 "regression pass rate" 이니 regression 에서 실패한 test 의 비율(%)로 읽는 게 자연스럽지만, 그래프는 단위를 적지 않았다.</p><p><strong>눈으로 읽은 값.</strong> 원본 그래프를 렌더해서 격자선에 맞춰 읽었다. 몇 퍼센트 정도의 오차가 있을 수 있다.</p><table><thead><tr><th>주</th><th>coverage (%)</th><th>failure rate</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>4</td><td>2</td><td>2</td></tr><tr><td>5</td><td>3.5</td><td>4</td></tr><tr><td>6</td><td>5</td><td>8</td></tr><tr><td>7</td><td>7</td><td>16</td></tr><tr><td>8</td><td>10</td><td>20</td></tr><tr><td>9</td><td>14</td><td>22</td></tr><tr><td>10</td><td>20</td><td>23</td></tr><tr><td>11</td><td>33</td><td>24</td></tr><tr><td>12</td><td>48</td><td>24</td></tr><tr><td>13</td><td>63</td><td>23</td></tr><tr><td>14</td><td>76</td><td>22</td></tr><tr><td>15</td><td>84</td><td>20</td></tr><tr><td>16</td><td>90</td><td>14</td></tr><tr><td>17</td><td>93</td><td>10</td></tr><tr><td>18</td><td>94</td><td>7.5</td></tr><tr><td>19</td><td>95</td><td>6.5</td></tr><tr><td>20</td><td>95</td><td>5.5</td></tr><tr><td>22</td><td>96.5</td><td>3.5</td></tr><tr><td>24</td><td>97.5</td><td>2.5</td></tr><tr><td>26</td><td>98.5</td><td>1.5</td></tr><tr><td>28</td><td>100</td><td>0.5</td></tr><tr><td>29</td><td>100</td><td>0</td></tr><tr><td>30</td><td>100</td><td>0</td></tr></tbody></table><ol><li><strong>1~2주</strong>: 둘 다 0. testbench 와 DUT 가 아직 붙지 않은 bringup 단계로 읽힌다(<a href="#s5">05절</a> 4번 칸)</li><li><strong>3~8주</strong>: failure rate 가 먼저 치솟는다. 5주 약 4 에서 7주 약 16, 8주 약 20. coverage 는 아직 10% 근처다. test 가 돌기 시작하자 실패가 쏟아지는 구간이다. 이때 실패의 상당수는 RTL 버그뿐 아니라 testbench 버그일 수 있다(보충)</li><li><strong>9~15주</strong>: coverage 가 가파르게 오른다. 10주 약 20% 에서 12주 약 48%, 15주 약 84%. 같은 기간에 failure rate 는 <strong>11~12주에 약 24 로 꼭대기</strong>를 찍고 15주 약 20 까지 거의 그대로 높다. 새 영역에 처음 들어갈 때마다 새 버그가 나오니 coverage 가 빨리 오르는 동안 실패도 많다</li><li><strong>16~18주</strong>: failure rate 가 급히 꺾인다. 15주 20 에서 16주 약 14, 17주 약 10, 18주 약 7.5. 같은 때 coverage 는 <strong>16주에 약 90%</strong> 를 넘긴다</li><li><strong>19~28주</strong>: 긴 꼬리. coverage 는 95% 에서 100% 까지 9주에 걸쳐 조금씩 오르고(<strong>28주에 100%</strong>), failure rate 는 6.5 에서 0 쪽으로 천천히 줄어 29주에 0 이 된다</li></ol><p><strong>6쪽의 멈추는 조건 셋을 이 그래프에서 찾으면</strong> 이렇다. "coverage goals met" 는 분홍 선이 목표(예를 들어 100%)에 닿는 28주, "test pass% is high" 는 amber 면적이 바닥에 붙은 구간, "bug rate has flattened" 는 18주 이후 꼬리가 평평하게 눕는 모양이다. 그리고 <strong>7쪽의 90:10 Rule</strong> 이 여기서 보인다. 0% 에서 90% 까지는 16주, 90% 에서 100% 까지가 다시 12주 걸렸다. 마지막 10% 에 전체 28주의 40% 남짓이 들었다. 규칙의 숫자(90:10)와 꼭 맞지는 않지만 "마지막 조금이 오래 걸린다" 는 모양은 같다.</p></div>
+    <div lang="en"><p><strong>Axes first.</strong> The left ticks 0, 20, 40, 60, 80, 100 are coverage percent (the pink line uses this axis). The right ticks 0, 5, 10, ..., 30 are failure rate (the amber area uses that one). The original also draws its horizontal grid on the left axis only, so the left 80 line is level with right-hand 24 (80/100 = 24/30). <strong>The right axis has no unit.</strong> With "regression pass rate" in the title, reading it as the percent of regression tests failing is natural, but the graph doesn't say.</p><p><strong>Values read by eye</strong> from a render of the original against its grid lines; expect a few percent of error.</p><table><thead><tr><th>week</th><th>coverage (%)</th><th>failure rate</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>4</td><td>2</td><td>2</td></tr><tr><td>5</td><td>3.5</td><td>4</td></tr><tr><td>6</td><td>5</td><td>8</td></tr><tr><td>7</td><td>7</td><td>16</td></tr><tr><td>8</td><td>10</td><td>20</td></tr><tr><td>9</td><td>14</td><td>22</td></tr><tr><td>10</td><td>20</td><td>23</td></tr><tr><td>11</td><td>33</td><td>24</td></tr><tr><td>12</td><td>48</td><td>24</td></tr><tr><td>13</td><td>63</td><td>23</td></tr><tr><td>14</td><td>76</td><td>22</td></tr><tr><td>15</td><td>84</td><td>20</td></tr><tr><td>16</td><td>90</td><td>14</td></tr><tr><td>17</td><td>93</td><td>10</td></tr><tr><td>18</td><td>94</td><td>7.5</td></tr><tr><td>19</td><td>95</td><td>6.5</td></tr><tr><td>20</td><td>95</td><td>5.5</td></tr><tr><td>22</td><td>96.5</td><td>3.5</td></tr><tr><td>24</td><td>97.5</td><td>2.5</td></tr><tr><td>26</td><td>98.5</td><td>1.5</td></tr><tr><td>28</td><td>100</td><td>0.5</td></tr><tr><td>29</td><td>100</td><td>0</td></tr><tr><td>30</td><td>100</td><td>0</td></tr></tbody></table><ol><li><strong>Weeks 1 to 2</strong>: both at 0. Reads as bringup, testbench and DUT not yet joined (<a href="#s5">§05</a> box 4)</li><li><strong>Weeks 3 to 8</strong>: failure rate shoots up first, about 4 at week 5, 16 at week 7, 20 at week 8, while coverage is still near 10%. Tests start running and failures pour out. Many of these may be testbench bugs, not just RTL bugs (supplement)</li><li><strong>Weeks 9 to 15</strong>: coverage climbs steeply, about 20% at week 10, 48% at week 12, 84% at week 15. Over the same span failure rate <strong>peaks around 24 in weeks 11 to 12</strong> and stays near 20 through week 15. Each new region entered for the first time turns up new bugs, so while coverage rises fast, failures stay high</li><li><strong>Weeks 16 to 18</strong>: failure rate drops sharply, from 20 at week 15 to about 14, 10, then 7.5. At the same time coverage passes <strong>about 90% at week 16</strong></li><li><strong>Weeks 19 to 28</strong>: the long tail. Coverage creeps from 95% to 100% over nine weeks (<strong>100% at week 28</strong>); failure rate eases from 6.5 toward 0, reaching 0 at week 29</li></ol><p><strong>Finding slide 6's three stop conditions on this graph</strong>: "coverage goals met" is week 28, when the pink line reaches the target (say 100%); "test pass% is high" is where the amber area hugs the floor; "bug rate has flattened" is the tail lying flat after week 18. And <strong>slide 7's 90:10 Rule</strong> shows up: 0% to 90% took 16 weeks, 90% to 100% another 12. The last 10% took a bit over 40% of the 28 weeks. Not the rule's exact numbers, but the same shape: the last bit takes a long time.</p></div>
+  </div>
+  <div class="ex">
+    <span class="tag"><span lang="ko">현장 감각 &middot; 16주차에 tapeout 하자고 한다</span><span lang="en">In practice &middot; tapeout at week 16?</span></span>
+    <p lang="ko">16주차다. coverage 약 90%, failure rate 는 꼭대기의 절반 정도로 내려왔다. 일정이 급한 관리자가 "90% 면 충분하다, 여기서 멈추자" 고 한다. 이 그래프와 6쪽만으로 무엇을 근거로 반대할 수 있나.</p>
+    <p lang="en">Week 16: coverage about 90%, failure rate down to roughly half its peak. A manager under schedule pressure says "90% is plenty, let's stop here." Using only this graph and slide 6, what can you point to against it?</p>
+    <details>
+      <summary><span lang="ko">답 보기</span><span lang="en">Show answer</span></summary>
+      <div class="body">
+        <p lang="ko"><strong>세 조건 중 어느 것도 아직 아니다.</strong> (1) coverage 목표에 안 닿았다. 남은 10% 는 아직 한 번도 시험하지 않은 곳이다(coverage hole). (2) failure rate 가 약 14 로, 꼭대기(약 24)에서 내려오는 중이지 바닥이 아니다. pass% 가 높다고 하기 어렵다. (3) 16~18주는 failure rate 가 가장 가파르게 떨어지는 구간이다. bug rate 가 "평평해졌다" 는 것은 18주 이후 꼬리의 모양이다. 즉 이 그래프의 프로젝트라면 16주에는 아직 버그가 주마다 크게 줄고 있으니 다음 주에도 새로 찾을 것이 있다는 뜻이다. 다만 ASIC 이라면 이 판단의 무게가 더 크다. tapeout 뒤에 나온 버그는 되돌릴 수 없다(<a href="#s10">10절</a>의 FPGA 대 ASIC).</p>
+        <p lang="en"><strong>None of the three conditions holds yet.</strong> (1) Coverage hasn't reached its goal; the remaining 10% is untested territory (coverage holes). (2) Failure rate is about 14, on its way down from the peak (about 24), not at the floor; hard to call pass% high. (3) Weeks 16 to 18 are where failure rate falls most steeply; a "flattened" bug rate is the shape of the tail after week 18. For this graph's project, week 16 still has bugs dropping fast week to week, so there's more to find next week. And for an ASIC the call weighs more: a bug found after tapeout can't be taken back (<a href="#s10">§10</a>, FPGA vs ASIC).</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="s10">
+  <div class="sec-head" data-slide="11"><span class="sec-num">10</span><h2 lang="ko">다섯 개의 짝 (Discussion topics)</h2><h2 lang="en">Five pairs (discussion topics)</h2></div>
+  <p lang="ko">11쪽 제목은 "Discussion topics" 이고 불릿 다섯이 전부 <strong>"A vs. B"</strong> 모양이다. Design vs. Verification, Formal verification vs. Simulation, FPGA vs. ASIC, Architecture vs. Design, Unit-level vs. SoC-level. 수업에서 토론 주제로 던진 쪽이라 슬라이드에 답은 없다. 아래는 짝마다 <strong>구별 기준을 하나로 못 박고</strong>, 그 짝을 다룬 앞 강의로 보낸다. 기준은 이 노트가 앞 강의의 슬라이드에서 골라 낸 것이다. 수업 토론에서 강사가 다른 기준을 들었다면 그쪽이 기준이다.</p>
+  <p lang="en">Slide 11 is titled "Discussion topics", and all five bullets have the shape <strong>"A vs. B"</strong>: Design vs. Verification, Formal verification vs. Simulation, FPGA vs. ASIC, Architecture vs. Design, Unit-level vs. SoC-level. They were thrown out for discussion in class, so the slide gives no answers. Below, each pair gets <strong>one deciding criterion</strong> and a pointer to the lectures that covered it. The criteria are this note's picks from earlier lectures' slides; if the instructor named different ones in the discussion, those win.</p>
+  <div class="trap">
+    <span class="tag"><span lang="ko">짝 1 &middot; Design vs. Verification</span><span lang="en">Pair 1 &middot; Design vs. Verification</span></span>
+    <p lang="ko"><strong>구별 기준: 무엇을 내놓나.</strong> 설계 엔지니어의 산출물은 <strong>칩에 들어가는 RTL</strong> 이다. 검증 엔지니어의 산출물은 <strong>칩에 절대 안 들어가는 testbench</strong> 와, RTL 이 spec 대로라는 <strong>근거(coverage, pass rate, 버그 목록)</strong> 다. 둘은 같은 spec 에서 출발하지만 <strong>따로</strong> 읽는다. 같은 사람이 둘 다 하면 spec 을 잘못 읽었을 때 같은 오해를 두 번 하기 때문이다. 4, 5절 그림이 서로 거울인 것도 이 때문이다.</p>
+    <p lang="en"><strong>The test: what do they ship?</strong> A design engineer ships <strong>RTL that goes into the chip.</strong> A verification engineer ships <strong>a testbench that never goes into the chip</strong>, plus <strong>evidence</strong> (coverage, pass rate, bug lists) that the RTL matches the spec. Both start from the same spec but read it <strong>separately</strong>: if one person did both, a misread spec would be misread twice. That is why §4 and §5's pictures mirror each other.</p>
+    <p lang="ko">다시 볼 곳: <a href="L01-course-intro.html#s5">L01 05절</a>, <a href="L02-design-and-verification-overview.html#s3">L02 03절</a>, <a href="L02-design-and-verification-overview.html#s20">20절</a>, <a href="L02-design-and-verification-overview.html#s21">21절</a>, 이 노트의 <a href="#s4">04</a>, <a href="#s5">05절</a></p>
+    <p lang="en">Look back at: <a href="L01-course-intro.html#s5">L01 §05</a>, <a href="L02-design-and-verification-overview.html#s3">L02 §03</a>, <a href="L02-design-and-verification-overview.html#s20">§20</a>, <a href="L02-design-and-verification-overview.html#s21">§21</a>, and this note's <a href="#s4">§04</a>, <a href="#s5">§05</a></p>
+  </div>
+  <div class="trap">
+    <span class="tag"><span lang="ko">짝 2 &middot; Formal verification vs. Simulation</span><span lang="en">Pair 2 &middot; Formal verification vs. Simulation</span></span>
+    <p lang="ko"><strong>구별 기준: 입력 벡터를 넣어 돌려 보나, 넣지 않고 증명하나.</strong> Simulation 은 <strong>dynamic</strong> 이다. stimulus 를 넣어 시간을 흘리고 본 것만 안다. 그래서 coverage 로 어디까지 봤는지를 센다. Formal 은 <strong>static</strong> 이다. 설계와 property 를 수학으로 놓고 가능한 모든 입력에 대해 성립하는지 따진다. exhaustive 하지만 state explosion 때문에 큰 설계로 확장이 어렵다. 같은 SVA assertion 이 양쪽에 다 쓰인다는 점이 헷갈림의 원인이다. assertion 은 둘의 공통 언어이고, 갈리는 것은 그 assertion 을 <strong>무엇으로 확인하나</strong>다.</p>
+    <p lang="en"><strong>The test: do you drive input vectors, or prove without them?</strong> Simulation is <strong>dynamic</strong>: you apply stimulus, let time run, and know only what you saw, hence coverage to count how far you looked. Formal is <strong>static</strong>: design and property become maths and the tool asks whether it holds for every possible input. Exhaustive, but state explosion makes it hard to scale. The confusion comes from the same SVA assertion working in both; assertions are the shared language, and what differs is <strong>how the assertion gets checked.</strong></p>
+    <p lang="ko">다시 볼 곳: <a href="L02-design-and-verification-overview.html#s13">L02 13절</a>, <a href="L02-design-and-verification-overview.html#s14">14절</a>, <a href="L13-verification-concepts.html#s13">L13 13절</a>, Lecture 21 (노트 아직 없음)</p>
+    <p lang="en">Look back at: <a href="L02-design-and-verification-overview.html#s13">L02 §13</a>, <a href="L02-design-and-verification-overview.html#s14">§14</a>, <a href="L13-verification-concepts.html#s13">L13 §13</a>, Lecture 21 (no note yet)</p>
+  </div>
+  <div class="trap">
+    <span class="tag"><span lang="ko">짝 3 &middot; FPGA vs. ASIC</span><span lang="en">Pair 3 &middot; FPGA vs. ASIC</span></span>
+    <p lang="ko"><strong>구별 기준: 만든 뒤에 회로를 바꿀 수 있나.</strong> FPGA 는 bitstream 을 다시 내려받으면 회로가 바뀐다. ASIC 은 tapeout 하고 나면 회로가 고정된다. <strong>틀리면 되돌릴 수 없다</strong>는 ASIC 쪽 사정이 이 과목이 verification 에 절반을 쓰는 이유이고, 9절 그래프의 꼬리를 끝까지 따라가는 이유다. 둘이 만나는 곳이 emulation 과 FPGA prototyping 이다. ASIC 이 될 RTL 을 FPGA 같은 하드웨어 위에 올려 빨리 돌린다. 숨김 슬라이드 13쪽의 강사 경력 목록에도 FPGA 와 ASIC 이 따로 한 줄씩 있다.</p>
+    <p lang="en"><strong>The test: can the circuit change after it is made?</strong> An FPGA gets a new circuit when you load a new bitstream; an ASIC's circuit is fixed at tapeout. <strong>No taking it back if it's wrong</strong>, on the ASIC side, is why this course spends half its time on verification and why §9's tail gets followed to the end. Where the two meet is emulation and FPGA prototyping: RTL destined for an ASIC runs fast on FPGA-like hardware. Hidden slide 13's list of the instructor's experience has FPGA and ASIC as separate lines too.</p>
+    <p lang="ko">다시 볼 곳: <a href="L01-course-intro.html#s1">L01 01절</a>, <a href="L09-matmul-accelerator.html#s2">L09 02절</a>, <a href="L22-emulation.html#s1">Lecture 22</a></p>
+    <p lang="en">Look back at: <a href="L01-course-intro.html#s1">L01 §01</a>, <a href="L09-matmul-accelerator.html#s2">L09 §02</a>, <a href="L22-emulation.html#s1">Lecture 22</a></p>
+  </div>
+  <div class="trap">
+    <span class="tag"><span lang="ko">짝 4 &middot; Architecture vs. Design</span><span lang="en">Pair 4 &middot; Architecture vs. Design</span></span>
+    <p lang="ko"><strong>구별 기준: "무엇을" 정하나, "어떻게" 짓나.</strong> Architecture 는 밖에서 보이는 동작을 정한다. ISA 에 어떤 명령어가 있나, SoC 에 어떤 IP 가 들어가고 address map 이 어떤가, 성능 목표가 얼마인가. Design 은 그것을 microarchitecture 와 RTL 로 짓는다. pipeline 을 몇 단으로 자르나, register file 에 port 를 몇 개 다나. <strong>함정은 microarchitecture 의 자리다.</strong> 이름에 architecture 가 들어 있지만 5쪽 그림에서 "Chart a design plan (microarchitecture)" 는 <strong>설계 엔지니어의 2번 칸</strong>이다. 그래서 이 짝에서 microarchitecture 는 Design 쪽에 선다.</p>
+    <p lang="en"><strong>The test: deciding what, or building how?</strong> Architecture decides externally visible behaviour: which instructions the ISA has, which IPs go into the SoC and what the address map looks like, what the performance targets are. Design builds it as microarchitecture and RTL: how many pipeline stages, how many register file ports. <strong>The trap is where microarchitecture sits.</strong> It has "architecture" in its name, but on slide 5 "Chart a design plan (microarchitecture)" is <strong>the design engineer's box 2.</strong> In this pair, microarchitecture stands on the Design side.</p>
+    <p lang="ko">다시 볼 곳: <a href="L01-course-intro.html#s8">L01 08절</a>, <a href="L10-soc-architecture.html#s5">L10 05절</a>, <a href="L06-pipelined-cpu-design.html#s3">L06 03절</a></p>
+    <p lang="en">Look back at: <a href="L01-course-intro.html#s8">L01 §08</a>, <a href="L10-soc-architecture.html#s5">L10 §05</a>, <a href="L06-pipelined-cpu-design.html#s3">L06 §03</a></p>
+  </div>
+  <div class="trap">
+    <span class="tag"><span lang="ko">짝 5 &middot; Unit-level vs. SoC-level</span><span lang="en">Pair 5 &middot; Unit-level vs. SoC-level</span></span>
+    <p lang="ko"><strong>구별 기준: DUT 의 경계가 어디인가.</strong> Unit level 은 블록 하나(FIFO, ALU, IFU)를 떼어 testbench 가 그 블록의 port 를 <strong>직접</strong> 흔든다. 제어가 쉽고 빨라서 모서리 경우를 찌르기 좋다. SoC level 은 칩 전체가 DUT 이고, stimulus 가 대개 <strong>CPU 위에서 도는 프로그램</strong>이다. 블록 사이의 연결, address map, interconnect, 여러 IP 가 같이 움직일 때의 문제를 본다. 둘은 대신하지 않는다. unit 에서 다 잡을 수 있는 버그를 SoC 에서 찾으면 느리고 디버그가 어렵고, 블록 사이의 버그는 unit 에서 보이지 않는다.</p>
+    <p lang="en"><strong>The test: where is the DUT boundary?</strong> At unit level you lift out one block (a FIFO, an ALU, an IFU) and the testbench drives its ports <strong>directly</strong>: easy to control, fast, good for poking corner cases. At SoC level the whole chip is the DUT and the stimulus is usually <strong>a program running on the CPU</strong>; you look at the wiring between blocks, the address map, the interconnect, and problems that only show when several IPs move together. Neither replaces the other: finding a unit-level bug at SoC level is slow and hard to debug, and bugs between blocks don't exist at unit level.</p>
+    <p lang="ko">다시 볼 곳: <a href="L13-verification-concepts.html#s3">L13 03절</a>, <a href="L15-cpu-verification.html#s4">L15 04절</a>, <a href="L15-cpu-verification.html#s5">05절</a>, <a href="L20-soc-verification.html#s1">Lecture 20</a></p>
+    <p lang="en">Look back at: <a href="L13-verification-concepts.html#s3">L13 §03</a>, <a href="L15-cpu-verification.html#s4">L15 §04</a>, <a href="L15-cpu-verification.html#s5">§05</a>, <a href="L20-soc-verification.html#s1">Lecture 20</a></p>
+  </div>
+  <div class="callout">
+    <p lang="ko"><strong>왜 이 다섯인가.</strong> 숨김 슬라이드 13쪽(<a href="#s11">11절</a>)의 강사 경력 목록이 Design, Verification, Testing, Architecture / SoC level, Unit level / FPGA, ASIC 이다. 11쪽의 다섯 짝이 거의 그대로 이 목록에서 나왔다. Testing 만 짝이 없는데, 이 자리의 원래 강의가 Testing 이었다가 빠진 것과 맞물린다. Verification 과 Testing 의 구별은 <a href="L01-course-intro.html#s9">Lecture 1 의 09절</a>에 있다. "만들기 전이냐 후냐" 하나로 갈린다.</p>
+    <p lang="en"><strong>Why these five?</strong> Hidden slide 13 (<a href="#s11">§11</a>) lists the instructor's experience as Design, Verification, Testing, Architecture / SoC level, Unit level / FPGA, ASIC. Slide 11's five pairs come almost straight from that list. Only Testing has no pair, which fits with this slot originally being a Testing lecture that was dropped. Verification vs Testing is in <a href="L01-course-intro.html#s9">Lecture 1, §09</a>: one question, before or after it's built.</p>
+  </div>
+</section>
+
+<section id="s11">
+  <div class="sec-head" data-slide="12-13"><span class="sec-num">11</span><h2 lang="ko">숨김 슬라이드 두 장</h2><h2 lang="en">The two hidden slides</h2></div>
+  <div class="callout">
+    <p lang="ko"><span class="chip dim">강의에서는 넘긴 슬라이드 (12, 13쪽)</span> 두 쪽 다 원본 PPTX 에서 숨김이다. 수업에서 보여 주지 않았을 가능성이 높아 시험 근거로 삼기는 어렵다. 렌더해 보니 필기 흔적은 없다. 다만 11쪽 토론 주제가 어디서 왔는지 보여 주는 쪽이라 옮긴다.</p>
+    <p lang="en"><span class="chip dim">skipped in class (slides 12, 13)</span> Both are hidden in the original PPTX and were most likely not shown, so they're weak grounds for exam questions. The renders show no annotations. They're included because they show where slide 11's discussion topics came from.</p>
+  </div>
+  <h3 data-slide="12"><span lang="ko">12쪽 &middot; Functionality++</span><span lang="en">Slide 12 &middot; Functionality++</span></h3>
+  <p lang="ko">제목의 <strong>++</strong> 는 C 의 증가 연산자다. "기능(functionality)에 더해서" 라는 말장난으로 읽힌다. 불릿은 Performance, Reliability, Debug, Testability, Repairability, 그리고 "…". 기능이 맞는 것만으로는 칩이 끝나지 않고 이런 것들도 설계와 검증의 대상이라는 목록이다. 슬라이드는 이름만 적었다. 아래 대응은 이 노트가 붙였다.</p>
+  <p lang="en">The <strong>++</strong> in the title is C's increment operator, read as a pun on "functionality, plus more". The bullets are Performance, Reliability, Debug, Testability, Repairability, and "…": a list of what, beyond correct function, a chip also has to be designed and verified for. The slide only names them; the mapping below is this note's.</p>
+  <table>
+    <thead><tr><th><span lang="ko">12쪽의 항목</span><span lang="en">Item on slide 12</span></th><th><span lang="ko">이 과목에서 가까운 곳</span><span lang="en">Closest place in this course</span></th></tr></thead>
+    <tbody>
+      <tr><td>Performance</td><td><span lang="ko"><a href="L07-efficient-design.html#s2">L07 02절의 PPA</a>, Lab 2 의 perfmon(<a href="LAB2-mips-processor-design.html#s15">Lab 2 15절</a>)</span><span lang="en"><a href="L07-efficient-design.html#s2">L07 §02's PPA</a>, Lab 2's perfmon (<a href="LAB2-mips-processor-design.html#s15">Lab 2 §15</a>)</span></td></tr>
+      <tr><td>Reliability</td><td><a href="L07-efficient-design.html#s8">L07 &middot; 08 Security and Reliability</a></td></tr>
+      <tr><td>Debug</td><td><span lang="ko">칩 안에 디버그용 관측 장치를 넣는 것. 이 과목에서는 따로 다루지 않았다(보충)</span><span lang="en">building observation hooks for debug into the chip; not covered separately in this course (supplement)</span></td></tr>
+      <tr><td>Testability</td><td><span lang="ko">DFT. <a href="L01-course-intro.html#s9">L01 09절</a>의 Testing 쪽 이야기다. 이 자리의 Testing 강의가 빠지면서 더 깊이 가지 않았다</span><span lang="en">DFT, the Testing side of <a href="L01-course-intro.html#s9">L01 §09</a>; with this slot's Testing lecture dropped, it went no deeper</span></td></tr>
+      <tr><td>Repairability</td><td><span lang="ko">만든 뒤에 고장 난 부분을 피해 가게 하는 설계. 슬라이드는 이름만 있고 이 과목에서 다루지 않았다</span><span lang="en">designing so failed parts can be worked around after manufacture; only named on the slide, not covered in the course</span></td></tr>
+    </tbody>
+  </table>
+  <h3 data-slide="13"><span lang="ko">13쪽 &middot; Real world experiences</span><span lang="en">Slide 13 &middot; Real world experiences</span></h3>
+  <p lang="ko">"My personal journey" 아래에 세 묶음이 있다. <strong>Design, Verification, Testing, Architecture</strong> / <strong>SoC level, Unit level</strong> / <strong>FPGA, ASIC</strong>. 강사가 자기 경력에서 직접 해 본 일들을 축별로 나열한 쪽이다. 첫 묶음은 직무, 둘째는 검증의 범위, 셋째는 구현 대상이다. <a href="#s10">10절</a>의 다섯 짝이 이 목록에서 나왔다는 것은 앞에서 짚었다.</p>
+  <p lang="en">Under "My personal journey", three groups: <strong>Design, Verification, Testing, Architecture</strong> / <strong>SoC level, Unit level</strong> / <strong>FPGA, ASIC</strong>. The instructor lists what he has done himself, axis by axis: first the role, then the scope of verification, then the implementation target. As noted in <a href="#s10">§10</a>, the five pairs come from this list.</p>
+</section>
+
+<section id="s12">
+  <div class="sec-head" data-slide="14-17"><span class="sec-num">12</span><h2 lang="ko">기말 형식과 시험 환경</h2><h2 lang="en">Final exam format and environment</h2></div>
+  <p lang="ko">14~17쪽 네 장이 기말 안내다. <strong>날짜와 시간은 슬라이드에 없다.</strong> 강의 사이트 Schedule 에 따르면 <strong>12/7 (월) 12:10-2:00 PM, BAC 116</strong> 이다. 아래는 네 장을 쪽별로 정리한 것이다. 이 절은 형식과 환경만 다룬다. 문제 내용은 다루지 않는다.</p>
+  <p lang="en">Slides 14 to 17 are the final exam briefing. <strong>The date and time aren't on the slides;</strong> per the course website's Schedule it's <strong>Monday 12/7, 12:10-2:00 PM, in BAC 116.</strong> Below, the four slides one by one. This section covers format and environment only, not question content.</p>
+  <h3 data-slide="14"><span lang="ko">14쪽 &middot; 두 부분</span><span lang="en">Slide 14 &middot; Two parts</span></h3>
+  <table>
+    <thead><tr><th><span lang="ko">부분</span><span lang="en">Part</span></th><th><span lang="ko">14쪽이 적은 것</span><span lang="en">What slide 14 says</span></th></tr></thead>
+    <tbody>
+      <tr><td><span lang="ko">Quiz 형식 문제</span><span lang="en">Quiz-style questions</span></td><td><span lang="ko">multiple choice, T/F, 빈칸 채우기 등</span><span lang="en">multiple choice, T/F, fill-in-the-blanks, etc.</span></td></tr>
+      <tr><td><span lang="ko">Coding 문제</span><span lang="en">Coding question</span></td><td><span lang="ko"><strong>설계 코드와 검증 코드가 함께 있는 문제</strong>가 주어지고, 그 코드를 고치거나 바꾸거나 더한다. 오픈소스 시뮬레이터와 waveform viewer 를 쓴다. Lab 에서 받았던 template, 기존 코드가 제공된다</span><span lang="en">you get a problem with <strong>a base design and verification code</strong> and edit, modify or add to it, using an open-source simulator and waveform viewer. The template and existing code provided for the labs will be provided</span></td></tr>
+      <tr><td><span lang="ko">공통</span><span lang="en">Both</span></td><td><span lang="ko"><strong>cheat sheet 금지</strong></span><span lang="en"><strong>no cheat sheet</strong></span></td></tr>
+    </tbody>
+  </table>
+  <h3 data-slide="15"><span lang="ko">15쪽 &middot; 장소와 규칙</span><span lang="en">Slide 15 &middot; Room and rules</span></h3>
+  <ul>
+    <li lang="ko"><strong>강의실에서, 대면으로.</strong> 배정된 방은 <strong>BAC 116</strong>. 슬라이드가 굳이 "BYAC 가 아니다. 경영대학 건물, Business Administration C-Wing 이다" 라고 적었다. 351석이고, 띄어 앉는다. 두 사람이 붙어 앉지 않는다</li>
+    <li lang="en"><strong>In the classroom, in person.</strong> The assigned room is <strong>BAC 116</strong>; the slide spells out "this is not BYAC; it's in the business school, Business Administration C-Wing". 351 seats; spread out, no two students next to each other</li>
+    <li lang="ko"><strong>Canvas 와 Lockdown Browser 로 본다.</strong> 자기 노트북을 가져온다. 충전해 오고, Lockdown Browser 를 설치해 시험해 보고, 카메라가 되는지, Cisco VPN 을 설치해 시험해 봤는지 확인한다</li>
+    <li lang="en"><strong>Administered through Canvas and Lockdown Browser.</strong> Bring your own laptop: charged, Lockdown Browser installed and tested, camera working, Cisco VPN installed and tested</li>
+    <li lang="ko"><strong>AI 도구 금지.</strong> Canvas 와 Lockdown 에 로그인하고(Duo 필요) 그다음 휴대폰을 강의실 앞에 둔다. 다른 기기와 가방도 전부 앞에 둔다</li>
+    <li lang="en"><strong>No AI tools.</strong> Log in to Canvas and Lockdown (you'll need Duo), then leave your phone at the front of the room, along with all other devices and bags</li>
+  </ul>
+  <h3 data-slide="16-17"><span lang="ko">16~17쪽 &middot; 시험 환경</span><span lang="en">Slides 16 to 17 &middot; The exam environment</span></h3>
+  <ul>
+    <li lang="ko"><strong>신분증</strong>을 가져온다. 출석을 확인한다</li>
+    <li lang="en">Bring <strong>your ID</strong>; attendance will be taken</li>
+    <li lang="ko"><strong>Linux 환경</strong>에 다음이 설치되어 있다. Terminal(아래 막대를 눌러 연다), VS Code(터미널에서 <code>code .</code>), LibreOffice(바탕화면 아이콘), 그리고 시뮬레이션과 파형 보기용 오픈소스 도구 <strong>Verilator, Surfer</strong>. 도구를 돌리는 <strong>Makefile 이 제공된다</strong></li>
+    <li lang="en">A <strong>Linux environment</strong> with: a terminal (click the bar at the bottom), VS Code (run <code>code .</code> in the terminal), LibreOffice (desktop icon), and the open-source simulation and waveform tools <strong>Verilator and Surfer</strong>. <strong>A Makefile is provided</strong> to run them</li>
+    <li lang="ko">홈 디렉터리에 폴더가 둘 있다. <strong><code>Addv-labs</code></strong> 에는 Lab 0 부터 6 까지 모든 Lab 의 샘플 코드, 그리고 <strong>SystemVerilog assertion, randomization, coverage 의 코드 샘플</strong>이 있다. <strong><code>submit</code></strong> 은 채점받을 파일, 곧 코드와 리포트(PDF)를 저장하는 곳이다</li>
+    <li lang="en">The home directory has two folders. <strong><code>Addv-labs</code></strong> holds sample code from every lab, Lab 0 to Lab 6, plus <strong>code samples for SystemVerilog assertions, randomization and coverage.</strong> <strong><code>submit</code></strong> is where the files to be graded go: your code and report (PDF)</li>
+    <li lang="ko"><strong>시험 시간이 끝나면 환경이 꺼진다.</strong> 끝나기 전에 저장한다. 제때 저장 안 한 파일은 되살릴 방법이 없다. <strong>리포트는 반드시 PDF 로</strong> 저장한다(File &rarr; Export As &rarr; PDF). 이 줄은 슬라이드에서도 굵은 글씨다</li>
+    <li lang="en"><strong>The environment is killed when exam time is over.</strong> Save before the end; files not saved in time can't be recovered. <strong>Save the report as PDF</strong> (File &rarr; Export As &rarr; PDF); that line is bold on the slide too</li>
+  </ul>
+  <details class="jargon" open>
+    <summary><span lang="ko">용어 뜯어보기 &middot; Verilator</span><span lang="en">Unpacking the jargon &middot; Verilator</span></summary>
+    <div class="body">
+      <table class="parts" lang="ko">
+        <tr><td>풀네임</td><td>약어가 아니다. 오픈소스 Verilog/SystemVerilog 시뮬레이터의 이름</td></tr>
+        <tr><td>한 줄</td><td>RTL 을 <strong>C++ 모델로 바꿔 컴파일한 뒤</strong> 그 실행 파일을 돌리는 시뮬레이터</td></tr>
+        <tr><td>언제</td><td>기말 coding 문제. 직접 명령을 치지 않고 제공되는 Makefile 로 돌린다(16쪽)</td></tr>
+        <tr><td>누가</td><td>기말에서는 수험자. Lab 에서 쓴 Synopsys VCS 와 달리 무료라 누구나 깔 수 있다(02절의 "open-source tools")</td></tr>
+        <tr><td>헷갈리는 것</td><td><strong>Lab 의 VCS 와 같은 도구가 아니다.</strong> 이 줄부터는 슬라이드 밖 보충이다. Verilator 는 기본이 2-state 라 X 와 Z 를 따로 들고 다니지 않는다. 그래서 VCS 에서 보던 X 전파가 그대로 보이지 않을 수 있다. VCS 에서 돌던 testbench 구문이 그대로 도는지도 장담할 수 없다. 시험 환경의 <code>Addv-labs</code> 샘플이 그 환경에서 도는 판이니 그것을 출발점으로 삼는 게 안전하다</td></tr>
+      </table>
+      <table class="parts" lang="en">
+        <tr><td>Full name</td><td>not an acronym; the name of an open-source Verilog/SystemVerilog simulator</td></tr>
+        <tr><td>One line</td><td>a simulator that <strong>turns RTL into a C++ model, compiles it</strong>, and runs the executable</td></tr>
+        <tr><td>When</td><td>the final's coding question, run through the provided Makefile rather than typed commands (slide 16)</td></tr>
+        <tr><td>Who</td><td>you, in the final. Unlike the Synopsys VCS used in the labs it&#39;s free for anyone to install (§02&#39;s "open-source tools")</td></tr>
+        <tr><td>Easy to confuse</td><td><strong>not the same tool as the labs' VCS.</strong> From here on it's a supplement: Verilator is two-state by default and doesn't carry X and Z separately, so X propagation you saw in VCS may not show the same way, and testbench constructs that ran in VCS aren't guaranteed to run unchanged. The <code>Addv-labs</code> samples are the versions that run in that environment; start from those</td></tr>
+      </table>
+    </div>
+  </details>
+  <details class="jargon" open>
+    <summary><span lang="ko">용어 뜯어보기 &middot; Surfer</span><span lang="en">Unpacking the jargon &middot; Surfer</span></summary>
+    <div class="body">
+      <table class="parts" lang="ko">
+        <tr><td>풀네임</td><td>약어가 아니다. 오픈소스 waveform viewer 의 이름</td></tr>
+        <tr><td>한 줄</td><td>시뮬레이션이 남긴 <strong>파형 파일을 열어</strong> 신호를 시간축 위에 보여 주는 도구</td></tr>
+        <tr><td>언제</td><td>기말 coding 문제에서 결과를 보고 디버그할 때</td></tr>
+        <tr><td>누가</td><td>수험자. Lab 의 Verdi 자리를 대신한다</td></tr>
+        <tr><td>헷갈리는 것</td><td><strong>시뮬레이터가 아니다.</strong> 파일을 읽어 보여 줄 뿐이라, 파형이 안 보이면 시뮬레이션이 파형 파일을 남기도록 돌렸는지(Makefile 의 대상, dump 설정)부터 본다(보충). Lab 0 의 Verdi 처럼 RTL 소스를 거슬러 올라가는 기능을 기대하고 들어가지 않는다</td></tr>
+      </table>
+      <table class="parts" lang="en">
+        <tr><td>Full name</td><td>not an acronym; the name of an open-source waveform viewer</td></tr>
+        <tr><td>One line</td><td>a tool that <strong>opens the waveform file</strong> a simulation leaves behind and shows signals on a time axis</td></tr>
+        <tr><td>When</td><td>when checking results and debugging in the final&#39;s coding question</td></tr>
+        <tr><td>Who</td><td>you; it takes the place of Verdi from the labs</td></tr>
+        <tr><td>Easy to confuse</td><td><strong>not a simulator.</strong> It only reads a file, so if there&#39;s no waveform, first check the simulation was run to dump one (the Makefile target, dump settings) (supplement). Don&#39;t walk in expecting Verdi-style tracing back through RTL source as in Lab 0</td></tr>
+      </table>
+    </div>
+  </details>
+  <div class="trap">
+    <span class="tag"><span lang="ko">Lab 에서는 되던 것이 기말에서는 안 된다</span><span lang="en">what was fine in the labs is not fine in the final</span></span>
+    <p lang="ko">구별 기준: <strong>Lab 규칙이냐 시험 규칙이냐.</strong> 이 과목 Lab 은 AI 도구 사용이 허용됐고(사용 기록 제출 조건), 도구는 VCS 와 Verdi 였고, 리포트는 시간 제한 없이 썼다. 기말은 셋 다 반대다. <strong>AI 금지, cheat sheet 금지</strong>(14, 15쪽), 도구는 <strong>Verilator 와 Surfer</strong>(16쪽), 그리고 <strong>시간이 끝나면 환경이 꺼져 저장 안 한 것은 사라진다</strong>(17쪽). 손에 익은 습관 셋이 다 막힌다는 뜻이라 오늘 mock exam(<a href="#s13">13절</a>)이 그 연습이다. 그리고 장소는 <strong>BAC 116, BYAC 가 아니다.</strong> 이름이 한 글자 차이라 슬라이드가 일부러 적었다.</p>
+    <p lang="en">The test: <strong>lab rules or exam rules?</strong> The labs allowed AI tools (with a usage log), used VCS and Verdi, and had reports written with no clock. The final flips all three: <strong>no AI, no cheat sheet</strong> (slides 14, 15); tools are <strong>Verilator and Surfer</strong> (slide 16); and <strong>when time's up the environment dies and anything unsaved is gone</strong> (slide 17). Three practised habits are blocked at once, which is what today's mock exam (<a href="#s13">§13</a>) is for. And the room is <strong>BAC 116, not BYAC</strong>; one letter apart, so the slide says it explicitly.</p>
+  </div>
+  <div class="ex">
+    <span class="tag"><span lang="ko">현장 감각 &middot; 끝나기 10분 전</span><span lang="en">In practice &middot; ten minutes before the end</span></span>
+    <p lang="ko">coding 문제를 고치는 중이고 testbench 가 아직 한 군데서 실패한다. 리포트는 LibreOffice 에 반쯤 써 두었다. 17쪽만 보고 남은 10분의 순서를 정하면?</p>
+    <p lang="en">You're mid-fix on the coding question and the testbench still fails in one place. The report is half written in LibreOffice. Going only by slide 17, how do you order the last ten minutes?</p>
+    <details>
+      <summary><span lang="ko">답 보기</span><span lang="en">Show answer</span></summary>
+      <div class="body">
+        <p lang="ko"><strong>먼저 저장부터.</strong> 지금 상태의 코드를 <code>submit</code> 에 넣고, 리포트를 File &rarr; Export As &rarr; PDF 로 <code>submit</code> 에 내보낸다. 17쪽이 두 번 강조한 것이 "시간이 끝나면 환경이 꺼진다" 와 "PDF 로" 다. 그다음에 남은 시간으로 실패를 고치고, 고쳤으면 다시 저장한다. 반대로 하면 고치다가 시간이 끝났을 때 아무것도 남지 않는다. 리포트에 "이 test 가 아직 실패하고 원인은 이쪽으로 보인다" 를 한 줄 적어 두는 것도 이때다. 부분 점수가 있는지는 슬라이드에 없지만, 아무것도 없는 것보다는 낫다는 판단은 일반적인 것이다.</p>
+        <p lang="en"><strong>Save first.</strong> Put the code as it stands into <code>submit</code>, and export the report with File &rarr; Export As &rarr; PDF into <code>submit</code>. Slide 17 stresses exactly two things, "the environment is killed when time's over" and "as PDF". Then use what's left to fix the failure, and save again if you do. The other order leaves nothing if time runs out mid-fix. This is also when to add one line to the report saying "this test still fails; the cause looks like X". Whether there's partial credit isn't on the slide, but something beats nothing as a general call.</p>
+      </div>
+    </details>
+  </div>
+  <div class="callout">
+    <p lang="ko"><strong>coding 문제를 대비해 다시 볼 곳.</strong> 17쪽이 Lab 샘플과 <strong>따로</strong> 준다고 밝힌 세 가지가 assertion, randomization, coverage 다. 슬라이드가 따로 짚은 것이라 다시 볼 순서로 삼을 만하다(이 순서는 이 노트의 판단이다). assertion 은 <a href="L13-verification-concepts.html#s9">L13 09절</a>~<a href="L13-verification-concepts.html#s12">12절</a>과 <a href="LAB4-fifo-verification.html#s8">Lab 4 Part 4</a>, randomization 은 <a href="L12-sv-for-verification.html#s9">L12 09절</a>, <a href="L12-sv-for-verification.html#s10">10절</a>과 <a href="L13-verification-concepts.html#s5">L13 05절</a>, coverage 는 <a href="L12-sv-for-verification.html#s12">L12 12절</a>, <a href="L13-verification-concepts.html#s15">L13 15절</a>과 <a href="LAB5-mips-verification.html#s7">Lab 5 07절</a>. 14쪽이 "설계 코드와 검증 코드" 를 함께 준다고 했으니 설계 쪽은 Lab 1~3 의 자기 코드가 가장 빠른 복습이다.</p>
+    <p lang="en"><strong>Where to look back for the coding question.</strong> Slide 17 names three things provided <strong>separately</strong> from the lab samples: assertions, randomization and coverage. Since the slide singles them out, they're a sensible review order (the order is this note's call). Assertions: <a href="L13-verification-concepts.html#s9">L13 §09</a> to <a href="L13-verification-concepts.html#s12">§12</a> and <a href="LAB4-fifo-verification.html#s8">Lab 4 Part 4</a>. Randomization: <a href="L12-sv-for-verification.html#s9">L12 §09</a>, <a href="L12-sv-for-verification.html#s10">§10</a> and <a href="L13-verification-concepts.html#s5">L13 §05</a>. Coverage: <a href="L12-sv-for-verification.html#s12">L12 §12</a>, <a href="L13-verification-concepts.html#s15">L13 §15</a> and <a href="LAB5-mips-verification.html#s7">Lab 5 §07</a>. Slide 14 says design and verification code come together, so for the design side your own Lab 1 to 3 code is the fastest review.</p>
+  </div>
+</section>
+
+<section id="s13">
+  <div class="sec-head" data-slide="18"><span class="sec-num">13</span><h2 lang="ko">Mock exam</h2><h2 lang="en">Mock exam</h2></div>
+  <p lang="ko">18쪽은 세 줄이다. <strong>45 minutes, Coding question, Go to Canvas.</strong> 오늘 수업 시간에 Canvas 에서 45분짜리 coding 문제 하나를 푼다는 뜻이다. 기말의 두 부분 중 coding 쪽만 미리 해 보는 셈이다. <strong>문제 내용은 이 노트에 싣지 않는다.</strong> Quiz 와 Exam 문제는 우리 저작물이 아니고 강의 밖에 공유할 수 없는 것이다.</p>
+  <p lang="en">Slide 18 is three lines: <strong>45 minutes, Coding question, Go to Canvas.</strong> In class today, a single 45-minute coding question on Canvas: a dry run of the coding half of the final. <strong>The question itself is not in this note.</strong> Quiz and exam questions aren't ours to share outside the class.</p>
+  <p lang="ko">mock exam 에서 확인할 것은 문제의 답보다 <strong>환경</strong>이다(이 목록은 이 노트의 보충이다). 16, 17쪽의 환경과 같다면 Makefile 의 어느 대상이 컴파일하고 어느 대상이 파형을 남기는지, Surfer 로 그 파일을 여는 데 몇 분이 드는지, LibreOffice 에서 PDF 내보내기가 한 번에 되는지, <code>submit</code> 에 넣는 데까지 걸리는 시간. 기말 당일에 이것을 처음 하면 그 시간이 문제 푸는 시간에서 빠진다.</p>
+  <p lang="en">What to check in the mock is the <strong>environment</strong> more than the answer (this list is a supplement). If it matches slides 16 and 17: which Makefile target compiles and which leaves a waveform, how many minutes it takes to open that file in Surfer, whether LibreOffice's PDF export works first time, and how long it takes to get everything into <code>submit</code>. Doing these for the first time on exam day takes the time out of solving.</p>
+</section>
+
+<section id="s14">
+  <div class="sec-head" data-slide="19-21"><span class="sec-num">14</span><h2 lang="ko">마지막 인사와 강의 평가</h2><h2 lang="en">Closing and course evaluation</h2></div>
+  <p lang="ko">19쪽 "What's next?" 는 질문 넷이다. Graduating? Found a job? Continuing school? Starting grad school? 20쪽은 인사다. 수강해 줘서 고맙다, 시간과 노력을 들여 줘서 고맙다, 많이 배웠기를 바란다, 기말 잘 보라. 21쪽은 강의 평가다. 아직 안 냈으면 <a href="https://fultonapps.asu.edu/eval">fultonapps.asu.edu/eval</a> 에서 낸다.</p>
+  <p lang="en">Slide 19, "What's next?", is four questions: graduating? found a job? continuing school? starting grad school? Slide 20 is the thank-you: for taking the course, for the time and effort, hoping you learnt a lot, and good luck on the final. Slide 21 is the course evaluation: if you haven't submitted it, do so at <a href="https://fultonapps.asu.edu/eval">fultonapps.asu.edu/eval</a>.</p>
+</section>
+
+<section id="s15">
+  <div class="sec-head"><span class="sec-num">15</span><h2 lang="ko">직접 해보기: 어느 쪽인가</h2><h2 lang="en">Try it: which side is it?</h2></div>
+  <p lang="ko">10절의 다섯 짝과 8절의 regression 세 주기를 상황으로 바꿨다. 문제마다 보기가 다르다. 고르면 바로 채점하고, 그 짝의 구별 기준과 다시 볼 강의를 보여 준다. 상황은 슬라이드에 없는 것을 이 노트가 만들었다.</p>
+  <p lang="en">§10's five pairs and §08's three regression cadences, turned into situations. Each question has its own choices; pick one and it's marked at once, with the pair's deciding criterion and the lecture to look back at. The situations are this note's own, not from the slides.</p>
+  <div class="play">
+    <div class="score" id="ld-score"></div>
+    <div id="ld-list"></div>
+    <div class="hintline" id="ld-hint"></div>
+  </div>
+</section>
+
+<section id="s16">
+  <div class="sec-head"><span class="sec-num">16</span><h2 lang="ko">정리 &amp; 기말 준비</h2><h2 lang="en">Recap &amp; final exam prep</h2></div>
+  <p lang="ko"><strong>한 장 요약.</strong></p>
+  <p lang="en"><strong>The one page version.</strong></p>
+  <table>
+    <thead><tr><th><span lang="ko">질문</span><span lang="en">Question</span></th><th><span lang="ko">한 줄 답</span><span lang="en">One line answer</span></th><th><span lang="ko">쪽</span><span lang="en">Slide</span></th></tr></thead>
+    <tbody>
+      <tr><td><span lang="ko">한 학기에 무엇을 했나</span><span lang="en">what did the semester cover</span></td><td><span lang="ko">Design 여섯 주제, Verification 여섯 주제, 그리고 Lab 6, Quiz 5, Mock Exam 1, Exam 1</span><span lang="en">six Design topics, six Verification topics, plus 6 labs, 5 quizzes, 1 mock exam, 1 exam</span></td><td>2</td></tr>
+      <tr><td><span lang="ko">흐름</span><span lang="en">trends</span></td><td>RISC-V, chiplets, HW for ML, ML for HW (arch, design, verif, EDA), open-source IPs, tools, methodologies</td><td>3</td></tr>
+      <tr><td><span lang="ko">설계 엔지니어의 하루</span><span lang="en">design engineer's day</span></td><td><span lang="ko">spec &rarr; microarchitecture &rarr; RTL &rarr; sanity &rarr; 검증과 주고받기 &rarr; 합성 &rarr; STA 와 주고받기 &rarr; ECO. RTL 은 여덟 칸 중 하나</span><span lang="en">spec &rarr; microarchitecture &rarr; RTL &rarr; sanity &rarr; iterate with verification &rarr; synthesize &rarr; iterate with STA &rarr; ECOs; RTL is one box of eight</span></td><td>5</td></tr>
+      <tr><td><span lang="ko">검증 엔지니어의 하루</span><span lang="en">verification engineer's day</span></td><td><span lang="ko">spec &rarr; plan &rarr; testbench &rarr; bringup &rarr; checker, coverage &rarr; constrained random &harr; coverage 분석, 디버그. 멈추는 조건 셋, 그래도 never stop</span><span lang="en">spec &rarr; plan &rarr; testbench &rarr; bringup &rarr; checkers, coverage &rarr; constrained random &harr; coverage analysis, debug; three stop conditions, and yet never stop</span></td><td>6</td></tr>
+      <tr><td><span lang="ko">SV 말고 하는 일</span><span lang="en">work besides SV</span></td><td><span lang="ko">scripting, bug tracking, debug, regression, coverage closure(90:10 Rule), bringup, GLS, profiling</span><span lang="en">scripting, bug tracking, debug, regression, coverage closure (90:10 Rule), bringup, GLS, profiling</span></td><td>7</td></tr>
+      <tr><td>CDV</td><td><span lang="ko">plan &rarr; coverage model 과 test(random) &rarr; 돌리고 모으기 &rarr; 구멍 찾기 &rarr; model 보강, test 추가(directed) &rarr; 다시 돌리기</span><span lang="en">plan &rarr; coverage model and tests (random) &rarr; run and collect &rarr; find holes &rarr; enhance model, add tests (directed) &rarr; run again</span></td><td>8</td></tr>
+      <tr><td>regression</td><td><span lang="ko">sanity(check-in 마다), nightly, weekly. 목표는 되던 것 지키기, 새 seed 로 새 버그, soak</span><span lang="en">sanity (each check-in), nightly, weekly; goals: keep what worked, new seeds for new bugs, soak</span></td><td>9</td></tr>
+      <tr><td><span lang="ko">그래프</span><span lang="en">the graph</span></td><td><span lang="ko">failure 가 먼저 치솟고(11~12주 꼭대기), coverage 가 뒤따라 오르며(16주 약 90%), 마지막 10% 가 긴 꼬리(28주 100%)</span><span lang="en">failures spike first (peak weeks 11 to 12), coverage follows (about 90% at week 16), and the last 10% is a long tail (100% at week 28)</span></td><td>10</td></tr>
+      <tr><td><span lang="ko">다섯 짝</span><span lang="en">five pairs</span></td><td><span lang="ko">무엇을 내놓나 / 입력 벡터냐 증명이냐 / 만든 뒤 바뀌나 / 무엇이냐 어떻게냐 / DUT 경계가 어디냐</span><span lang="en">what ships / vectors or proof / changeable after build / what or how / where the DUT boundary is</span></td><td>11</td></tr>
+      <tr><td><span lang="ko">기말</span><span lang="en">the final</span></td><td><span lang="ko">12/7 (월) 12:10-2:00 PM, BAC 116. quiz 형식 + coding. Verilator, Surfer, Makefile. AI 금지, cheat sheet 금지. <code>submit</code> 에 코드와 PDF</span><span lang="en">Mon 12/7, 12:10-2:00 PM, BAC 116; quiz-style + coding; Verilator, Surfer, Makefile; no AI, no cheat sheet; code and PDF into <code>submit</code></span></td><td>14-17</td></tr>
+    </tbody>
+  </table>
+  <p lang="ko"><strong>강의 사이의 연결.</strong></p>
+  <p lang="en"><strong>How this connects to other lectures.</strong></p>
+  <table>
+    <thead><tr><th><span lang="ko">다른 강의</span><span lang="en">Other lecture</span></th><th><span lang="ko">이 강의에서</span><span lang="en">In this lecture</span></th></tr></thead>
+    <tbody>
+      <tr><td><a href="L01-course-intro.html#s2">Lecture 1 &middot; 02</a>, <a href="L01-course-intro.html#s8">08</a>, <a href="L01-course-intro.html#s9">09</a></td><td><span lang="ko">Design Flow 지도가 이 강의 전체의 바탕. architecture 대 microarchitecture 가 짝 4, Verification 대 Testing 이 빠진 Testing 강의의 자리</span><span lang="en">the Design Flow map underlies the whole lecture; architecture vs microarchitecture is pair 4; Verification vs Testing marks the dropped Testing lecture</span></td></tr>
+      <tr><td><a href="L02-design-and-verification-overview.html#s3">Lecture 2 &middot; 03</a>, <a href="L02-design-and-verification-overview.html#s20">20</a></td><td><span lang="ko">5, 6쪽 그림의 첫 등장. 이번에는 칸마다 배운 곳을 붙였다(04, 05절)</span><span lang="en">first appearance of slides 5 and 6's pictures; this time each box is tagged with where we learned it (§04, §05)</span></td></tr>
+      <tr><td><a href="L13-verification-concepts.html#s1">Lecture 13 &middot; 01</a>, <a href="L13-verification-concepts.html#s14">14</a>~<a href="L13-verification-concepts.html#s16">16</a></td><td><span lang="ko">verification plan 과 sign-off metric 이 6쪽의 멈추는 조건, code/functional coverage 와 merge 가 8쪽의 "Collect coverage"</span><span lang="en">the verification plan and sign-off metrics become slide 6's stop conditions; code/functional coverage and merging are slide 8's "collect coverage"</span></td></tr>
+      <tr><td><a href="L14-efficient-verification.html#s3">Lecture 14 &middot; 03</a>, <a href="L14-efficient-verification.html#s13">13</a></td><td><span lang="ko">plusarg 로 seed 넘기기와 OpenTitan 의 sanity, nightly 가 9쪽의 regression</span><span lang="en">passing seeds as plusargs and OpenTitan's sanity and nightly suites are slide 9's regression</span></td></tr>
+      <tr><td><a href="L15-cpu-verification.html#s1">Lecture 15 &middot; 01</a>, <a href="L15-cpu-verification.html#s2">02</a></td><td><span lang="ko">coverage-driven constrained random + directed 가 8쪽의 CDV, soak 가 9쪽의 soak testing 과 6쪽의 "never stop"</span><span lang="en">coverage-driven constrained random plus directed is slide 8's CDV; soak is slide 9's soak testing and slide 6's "never stop"</span></td></tr>
+      <tr><td><a href="LAB0-tools-tutorial.html#s1">Lab 0</a></td><td><span lang="ko">Lab 의 도구는 VCS, Verdi, Design Compiler. 기말은 Verilator, Surfer</span><span lang="en">the labs used VCS, Verdi and Design Compiler; the final uses Verilator and Surfer</span></td></tr>
+    </tbody>
+  </table>
+  <p lang="ko"><strong>기말의 quiz 형식 부분에 나올 만한 주제</strong>(이 강의 범위에서, 주제만 적는다).</p>
+  <p lang="en"><strong>Topics likely in the final's quiz-style part</strong> (from this lecture's scope; topics only).</p>
+  <ul>
+    <li lang="ko">설계 엔지니어와 검증 엔지니어의 하루에서 단계의 순서, 그리고 어느 칸이 다른 팀과 주고받는 칸인가(5, 6쪽)</li>
+    <li lang="en">The order of steps in each role's day, and which boxes are iterating with another team (slides 5, 6)</li>
+    <li lang="ko">검증을 멈추는 조건 셋(6쪽)과 "never stop" 의 뜻</li>
+    <li lang="en">The three conditions for stopping verification (slide 6) and what "never stop" means</li>
+    <li lang="ko">CDV 고리의 순서, random 과 directed 가 어디서 들어오나(8쪽)</li>
+    <li lang="en">The order of the CDV loop and where random and directed come in (slide 8)</li>
+    <li lang="ko">sanity, nightly, weekly regression 의 주기와 regression 의 세 목표(9쪽)</li>
+    <li lang="en">Sanity, nightly and weekly regression cadences and the three goals of regression (slide 9)</li>
+    <li lang="ko">coverage 와 failure rate 그래프의 모양 읽기(10쪽)</li>
+    <li lang="en">Reading the shape of the coverage and failure rate graph (slide 10)</li>
+    <li lang="ko">다섯 짝의 구별(11쪽). 특히 microarchitecture 가 어느 쪽인가, formal 과 simulation 에서 assertion 의 자리</li>
+    <li lang="en">Telling the five pairs apart (slide 11), especially where microarchitecture falls and where assertions sit in formal vs simulation</li>
+  </ul>
+  <h3><span lang="ko">다음은 기말</span><span lang="en">Next: the final</span></h3>
+  <p lang="ko">마지막 강의라 다음 강의가 없다. <strong>12/7 (월) 12:10-2:00 PM, BAC 116</strong> 의 기말이 다음이다. 기말 범위가 한 학기 전체이므로 복습은 <a href="#s1">01절</a>의 표에서 강의 노트로 들어가면 된다. 각 강의 노트 끝의 "정리" 절과 빠른 읽기 판이 짧은 복습용이다. 아직 노트가 없는 Lecture 21(Formal verification)은 <a href="L02-design-and-verification-overview.html#s14">Lecture 2 의 14절</a>과 <a href="L13-verification-concepts.html#s13">Lecture 13 의 13절</a>이 그 강의 이전에 배운 formal 의 전부다.</p>
+  <p lang="en">This is the last lecture, so there's no next one. Next is the final, <strong>Monday 12/7, 12:10-2:00 PM, BAC 116.</strong> It covers the whole semester, so review by entering the lecture notes from <a href="#s1">§01</a>'s table; each note's closing recap section and the quick-read versions are the short reviews. For Lecture 21 (formal verification), which has no note yet, <a href="L02-design-and-verification-overview.html#s14">Lecture 2, §14</a> and <a href="L13-verification-concepts.html#s13">Lecture 13, §13</a> are everything on formal from before that lecture.</p>
+</section>
+
+<footer>
+  <span lang="ko">CEN 598 / CSE 598 / CSE 494 Advanced Digital Design and Verification &middot; Lecture 23 개인 학습 노트<br>
+  강의: Aman Arora, Arizona State University &middot; Fall 2026 &middot; <a href="https://adventlab.notion.site/addv-fall2026-website">강의 사이트</a><br>
+  이 노트 본문은 수강생이 강의 슬라이드를 재구성하고 보충해 만든 개인 학습 자료이며, 공식 강의 자료가 아닙니다.<br>
+  함께 실린 강의 슬라이드의 저작권은 Aman Arora 교수와 Arizona State University에 있으며, 일부 그림은 슬라이드에 표시된 출처의 것입니다(8, 10쪽 Kerstin Eder). 기말 문제와 mock exam 문제는 싣지 않았습니다.</span><span lang="en">CEN 598 / CSE 598 / CSE 494 Advanced Digital Design and Verification &middot; Lecture 23 personal study notes<br>
+  Course: Aman Arora, Arizona State University &middot; Fall 2026 &middot; <a href="https://adventlab.notion.site/addv-fall2026-website">course website</a><br>
+  These notes were written by a student who reorganised and expanded the lecture slides. They are not official course material.<br>
+  Copyright in the accompanying lecture slides belongs to Professor Aman Arora and Arizona State University. Some figures belong to the sources marked on the slides (Kerstin Eder on slides 8 and 10). No final exam or mock exam questions are included.</span>
+</footer>
+
+</main>
+</div>
+
+<script>
+// 15절 직접 해보기. 다섯 짝(11쪽)과 regression 세 주기(9쪽)를 상황으로 묻고 즉시 채점한다.
+// 상태는 JS 변수로만 들고 브라우저 저장소는 쓰지 않는다.
+(function () {
+  var list = document.getElementById('ld-list');
+  if (!list) return;
+  var scoreBox = document.getElementById('ld-score');
+  var hintBox = document.getElementById('ld-hint');
+  function L(ko, en) { return document.documentElement.dataset.lang === 'en' ? en : ko; }
+  function O(v, ko, en) { return { v: v, ko: ko, en: en }; }
+  var DV = [O('d', 'Design', 'Design'), O('v', 'Verification', 'Verification')];
+  var FS = [O('f', 'Formal', 'Formal'), O('s', 'Simulation', 'Simulation')];
+  var FA = [O('fpga', 'FPGA', 'FPGA'), O('asic', 'ASIC', 'ASIC')];
+  var AD = [O('a', 'Architecture', 'Architecture'), O('d', 'Design (microarchitecture)', 'Design (microarchitecture)')];
+  var US = [O('u', 'Unit level', 'Unit level'), O('soc', 'SoC level', 'SoC level')];
+  var RG = [O('san', 'sanity', 'sanity'), O('night', 'nightly', 'nightly'), O('week', 'weekly', 'weekly')];
+
+  var QS = [
+    { opts: DV, ans: 'v', tag: ['10 짝 1', '10 pair 1'],
+      ko: 'spec 을 읽고, "가득 찬 FIFO 에 write 가 오면 무시한다" 가 지켜지는지 무엇으로 확인하고 어떤 경우까지 돌려야 끝인지를 문서로 적는다.',
+      en: 'Reading the spec, you write down how "a write to a full FIFO is ignored" will be checked and which cases must be run before you can call it done.',
+      wko: '<strong>Verification.</strong> verification plan 이다(6쪽 2번 칸). 같은 spec 을 읽어도 설계자는 그것을 어떻게 지을지(microarchitecture)를, 검증자는 무엇으로 옳다고 판정하고 언제 끝낼지를 적는다. 기준은 "무엇을 내놓나" 다. 다시 볼 곳: <a href="L02-design-and-verification-overview.html#s20">L02 20절</a>.',
+      wen: '<strong>Verification.</strong> It\'s the verification plan (slide 6, box 2). Reading the same spec, a designer writes how to build it (microarchitecture); a verifier writes how to judge it correct and when to stop. The test is "what do they ship?". See <a href="L02-design-and-verification-overview.html#s20">L02 §20</a>.' },
+    { opts: DV, ans: 'd', tag: ['04', '04'],
+      ko: 'STA 리포트가 EX 단의 경로가 clock 주기를 넘는다고 해서, 그 경로를 두 단으로 나누는 RTL 을 새로 쓴다.',
+      en: 'An STA report says a path in the EX stage exceeds the clock period, so you rewrite the RTL to split that path across two stages.',
+      wko: '<strong>Design.</strong> 5쪽의 7번 칸 "Iterate with STA engineers" 에서 2, 3번 칸으로 돌아가는 일이다. 산출물이 칩에 들어갈 RTL 이다. 다시 볼 곳: <a href="L02-design-and-verification-overview.html#s4">L02 04절</a>.',
+      wen: '<strong>Design.</strong> It\'s slide 5\'s box 7, "iterate with STA engineers", sending you back to boxes 2 and 3. What ships is RTL that goes into the chip. See <a href="L02-design-and-verification-overview.html#s4">L02 §04</a>.' },
+    { opts: FS, ans: 'f', tag: ['10 짝 2', '10 pair 2'],
+      ko: 'assertion 하나를 두고, 도구가 입력 벡터 없이 가능한 모든 입력 순서에서 그것이 깨질 수 있는지를 따진다.',
+      en: 'Given one assertion, a tool works out, without any input vectors, whether it can fail under any possible input sequence.',
+      wko: '<strong>Formal.</strong> 입력 벡터를 넣지 않고 모든 경우를 수학으로 따진다(static, exhaustive). 대신 state explosion 때문에 큰 설계에서는 어렵다. 다시 볼 곳: <a href="L13-verification-concepts.html#s13">L13 13절</a>.',
+      wen: '<strong>Formal.</strong> No input vectors; all cases are settled mathematically (static, exhaustive), at the price of state explosion on large designs. See <a href="L13-verification-concepts.html#s13">L13 §13</a>.' },
+    { opts: FS, ans: 's', tag: ['10 짝 2', '10 pair 2'],
+      ko: '같은 assertion 을 testbench 에 넣고 constrained random test 를 seed 1000 개로 밤새 돌려 실패한 seed 를 모은다.',
+      en: 'The same assertion goes into the testbench, constrained random tests run overnight over 1000 seeds, and failing seeds are collected.',
+      wko: '<strong>Simulation.</strong> assertion 이 같아도 stimulus 를 넣어 시간을 흘려 본 것만 확인한다(dynamic). assertion 은 둘의 공통 언어이고 갈리는 것은 확인하는 방법이다. 다시 볼 곳: <a href="L02-design-and-verification-overview.html#s13">L02 13절</a>.',
+      wen: '<strong>Simulation.</strong> Same assertion, but it\'s checked only along stimulus you applied as time ran (dynamic). Assertions are the shared language; the checking method is what differs. See <a href="L02-design-and-verification-overview.html#s13">L02 §13</a>.' },
+    { opts: FA, ans: 'fpga', tag: ['10 짝 3', '10 pair 3'],
+      ko: '버그를 고친 RTL 을 다시 합성해 bitstream 을 내려받으니, 같은 보드에서 한 시간 안에 고친 회로가 돈다.',
+      en: 'Re-synthesize the fixed RTL, load the new bitstream, and the corrected circuit runs on the same board within the hour.',
+      wko: '<strong>FPGA.</strong> 만든 뒤에도 회로를 바꿀 수 있다. 다시 볼 곳: <a href="L09-matmul-accelerator.html#s2">L09 02절</a>.',
+      wen: '<strong>FPGA.</strong> The circuit can change after it\'s made. See <a href="L09-matmul-accelerator.html#s2">L09 §02</a>.' },
+    { opts: FA, ans: 'asic', tag: ['10 짝 3', '10 pair 3'],
+      ko: 'tapeout 뒤에 나온 버그는 칩을 다시 만들지 않으면 고칠 수 없다. 그래서 9절 그래프의 꼬리를 끝까지 따라간다.',
+      en: 'A bug found after tapeout can\'t be fixed without building the chip again, so you follow §09\'s tail all the way down.',
+      wko: '<strong>ASIC.</strong> 회로가 고정된다. "틀리면 되돌릴 수 없다" 가 이 과목이 검증에 절반을 쓰는 이유다. 다시 볼 곳: <a href="L01-course-intro.html#s1">L01 01절</a>.',
+      wen: '<strong>ASIC.</strong> The circuit is fixed; "no taking it back" is why this course spends half its time on verification. See <a href="L01-course-intro.html#s1">L01 §01</a>.' },
+    { opts: AD, ans: 'a', tag: ['10 짝 4', '10 pair 4'],
+      ko: 'ISA 에 MULADD 명령어를 넣기로 하고, 프로그래머에게 보이는 피연산자 셋과 결과 하나의 뜻을 정한다.',
+      en: 'You decide to add a MULADD instruction to the ISA and define what its three operands and one result mean to the programmer.',
+      wko: '<strong>Architecture.</strong> 밖에서 보이는 동작, 곧 "무엇을" 정한다. 다시 볼 곳: <a href="L01-course-intro.html#s8">L01 08절</a>, <a href="LAB2-mips-processor-design.html#s14">Lab 2 14절</a>.',
+      wen: '<strong>Architecture.</strong> Externally visible behaviour, the "what". See <a href="L01-course-intro.html#s8">L01 §08</a>, <a href="LAB2-mips-processor-design.html#s14">Lab 2 §14</a>.' },
+    { opts: AD, ans: 'd', tag: ['10 짝 4', '10 pair 4'],
+      ko: 'MULADD 의 셋째 피연산자를 위해 register file 에 읽기 port 를 하나 더 달지, 두 cycle 에 나눠 읽을지 정한다.',
+      en: 'For MULADD\'s third operand, you decide whether to add a read port to the register file or read over two cycles.',
+      wko: '<strong>Design (microarchitecture).</strong> "어떻게" 를 정한다. 이름에 architecture 가 들어 있지만 5쪽 2번 칸 "Chart a design plan (microarchitecture)" 는 설계 엔지니어의 일이다. 다시 볼 곳: <a href="L01-course-intro.html#s8">L01 08절</a>.',
+      wen: '<strong>Design (microarchitecture).</strong> The "how". It has "architecture" in its name, but slide 5\'s box 2, "Chart a design plan (microarchitecture)", is the design engineer\'s job. See <a href="L01-course-intro.html#s8">L01 §08</a>.' },
+    { opts: US, ans: 'u', tag: ['10 짝 5', '10 pair 5'],
+      ko: 'FIFO 하나만 떼어 놓고 testbench 가 write 쪽과 read 쪽 port 를 직접 흔든다.',
+      en: 'You lift out just the FIFO and the testbench drives its write and read ports directly.',
+      wko: '<strong>Unit level.</strong> DUT 경계가 블록 하나다. Lab 4 가 이 모양이었다. 다시 볼 곳: <a href="L13-verification-concepts.html#s3">L13 03절</a>.',
+      wen: '<strong>Unit level.</strong> The DUT boundary is one block; Lab 4 had this shape. See <a href="L13-verification-concepts.html#s3">L13 §03</a>.' },
+    { opts: US, ans: 'soc', tag: ['10 짝 5', '10 pair 5'],
+      ko: 'CPU 가 메모리에서 프로그램을 읽어 APB 로 가속기 레지스터를 쓰고, 끝나면 결과를 읽어 비교하는 test.',
+      en: 'A test where the CPU runs a program from memory, writes accelerator registers over APB, then reads back and compares the result.',
+      wko: '<strong>SoC level.</strong> DUT 가 칩 전체이고 stimulus 가 CPU 위의 프로그램이다. 블록 사이의 연결과 address map 을 본다. 다시 볼 곳: <a href="L15-cpu-verification.html#s4">L15 04절</a>, <a href="L20-soc-verification.html#s1">Lecture 20</a>.',
+      wen: '<strong>SoC level.</strong> The DUT is the whole chip and the stimulus is a program on the CPU; it exercises the wiring between blocks and the address map. See <a href="L15-cpu-verification.html#s4">L15 §04</a>, <a href="L20-soc-verification.html#s1">Lecture 20</a>.' },
+    { opts: RG, ans: 'san', tag: ['08', '08'],
+      ko: 'RTL 한 줄을 고쳤다. 저장소에 넣기 전에 몇 분 안에 끝나는 기본 test 몇 개를 돌린다.',
+      en: 'You changed one line of RTL. Before checking it in, a few basic tests that finish in minutes run.',
+      wko: '<strong>sanity.</strong> 9쪽의 "every code check-in". 짧아야 check-in 을 막지 않는다(짧아야 한다는 이유는 보충).',
+      wen: '<strong>Sanity.</strong> Slide 9\'s "every code check-in". It has to be short so it doesn\'t block check-ins (that reason is a supplement).' },
+    { opts: RG, ans: 'night', tag: ['08', '08'],
+      ko: '모든 constrained random test 를 seed 여러 개로 밤새 돌리고, 아침에 실패 목록과 merge 한 coverage 를 본다.',
+      en: 'All constrained random tests run overnight over several seeds; in the morning you read the failure list and the merged coverage.',
+      wko: '<strong>nightly.</strong> 9쪽의 "every night". 새 seed 로 예상 못 한 버그를 찾는 목표가 여기서 주로 일한다.',
+      wen: '<strong>Nightly.</strong> Slide 9\'s "every night"; the goal of finding unexpected bugs with new seeds mostly works here.' },
+    { opts: RG, ans: 'week', tag: ['08', '08'],
+      ko: '하룻밤에 다 못 끝나는 아주 긴 test 와 훨씬 많은 seed 를 주말 내내 돌린다.',
+      en: 'Very long tests that won\'t finish in a night, plus many more seeds, run all weekend.',
+      wko: '<strong>weekly.</strong> 9쪽의 "every weekend". 슬라이드는 주기만 적었다. 오래 걸리는 것을 긴 주기로 보내는 배치는 보충이다. 아주 오래 돌리는 쪽이 soak 와 닿아 있다(<a href="L15-cpu-verification.html#s2">L15 02절</a>).',
+      wen: '<strong>Weekly.</strong> Slide 9\'s "every weekend". The slide only gives the cadence; sending long runs to the longer cadence is a supplement. Running very long is where soaking lives (<a href="L15-cpu-verification.html#s2">L15 §02</a>).' }
+  ];
+
+  var picked = QS.map(function () { return null; });
+
+  function render() {
+    list.innerHTML = '';
+    QS.forEach(function (q, i) {
+      var row = document.createElement('div');
+      row.className = 'qrow';
+      if (picked[i]) {
+        row.classList.add('done');
+        row.classList.add(picked[i] === q.ans ? 'ok' : 'no');
+      }
+      var qd = document.createElement('div');
+      qd.className = 'q';
+      qd.innerHTML = '<strong>' + (i + 1) + '.</strong> ' + L(q.ko, q.en);
+      row.appendChild(qd);
+      var opts = document.createElement('div');
+      opts.className = 'opts';
+      q.opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = L(o.ko, o.en);
+        if (picked[i]) {
+          b.disabled = true;
+          if (o.v === q.ans) b.classList.add('right');
+          else if (o.v === picked[i]) b.classList.add('wrong');
+        } else {
+          b.addEventListener('click', function () { picked[i] = o.v; render(); });
+        }
+        opts.appendChild(b);
+      });
+      row.appendChild(opts);
+      var why = document.createElement('div');
+      why.className = 'why';
+      why.innerHTML = L(q.wko, q.wen) + ' ' + L('(' + q.tag[0] + '절)', '(§' + q.tag[1] + ')');
+      row.appendChild(why);
+      list.appendChild(row);
+    });
+    paintScore();
+  }
+
+  function paintScore() {
+    var done = picked.filter(function (p) { return p !== null; }).length;
+    var right = picked.filter(function (p, i) { return p === QS[i].ans; }).length;
+    scoreBox.innerHTML = '';
+    var s = document.createElement('span');
+    s.textContent = L('푼 문제 ' + done + ' / ' + QS.length + '  ·  맞힌 것 ' + right,
+                      'answered ' + done + ' of ' + QS.length + '  ·  correct ' + right);
+    scoreBox.appendChild(s);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = L('다시 풀기', 'start over');
+    b.addEventListener('click', function () {
+      picked = QS.map(function () { return null; });
+      render();
+    });
+    scoreBox.appendChild(b);
+    if (done < QS.length) {
+      hintBox.innerHTML = L('짝마다 질문 하나만 던지면 갈린다. <strong>무엇을 내놓나</strong>(Design / Verification), <strong>입력 벡터를 넣나</strong>(Simulation / Formal), <strong>만든 뒤 바뀌나</strong>(FPGA / ASIC), <strong>무엇이냐 어떻게냐</strong>(Architecture / Design), <strong>DUT 경계가 어디냐</strong>(Unit / SoC). regression 은 <strong>얼마나 자주</strong>.',
+                           'One question per pair settles it: <strong>what ships?</strong> (Design / Verification), <strong>are input vectors applied?</strong> (Simulation / Formal), <strong>can it change after it\'s built?</strong> (FPGA / ASIC), <strong>what, or how?</strong> (Architecture / Design), <strong>where is the DUT boundary?</strong> (Unit / SoC). For regression: <strong>how often?</strong>');
+    } else {
+      hintBox.innerHTML = L('틀린 문제는 끝의 괄호가 가리키는 절로 가면 된다. 1, 3~10 번은 <a href="#s10">10절</a>의 다섯 짝, 2 번은 <a href="#s4">04절</a>, 11~13 번은 <a href="#s8">08절</a>이다.',
+                           'For any you missed, the bracket at the end names the section: 1 and 3 to 10 are <a href="#s10">§10</a>\'s five pairs, 2 is <a href="#s4">§04</a>, 11 to 13 are <a href="#s8">§08</a>.');
+    }
+  }
+
+  window.addEventListener('langchange', render);
+  render();
+})();
+</script>
+<script>
+// 큰 제목이 화면에서 사라지면 목차 위 미니 헤더를 띄운다.
+(function () {
+  var title = document.querySelector('header.top h1.title');
+  var mini = document.querySelector('nav.toc .mini-head');
+  if (!title || !mini || !window.IntersectionObserver) return;
+  new IntersectionObserver(function (es) {
+    mini.classList.toggle('on', !es[0].isIntersecting);
+  }, { threshold: 0 }).observe(title);
+})();
+</script>
+<script src="../reader.js" type="module"></script>
+<button class="lang-btn" type="button">English</button>
+<button class="theme-btn" type="button">☾ 다크</button>
+<script>
+// 테마 토글. 기본은 OS 설정을 따르고, 누르면 그 반대로 고정한다.
+// 저장하지 않으므로 페이지를 옮기면 다시 OS 설정을 따른다.
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('.theme-btn');
+  if (!btn) return;
+  var osDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  function current() {
+    return root.dataset.theme || (osDark && osDark.matches ? 'dark' : 'light');
+  }
+  function paint() {
+    var dark = current() === 'dark';
+    btn.textContent = dark ? '☀ 라이트' : '☾ 다크';
+    btn.setAttribute('aria-label', dark ? '라이트 모드로' : '다크 모드로');
+  }
+  btn.addEventListener('click', function () {
+    root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+    paint();
+  });
+  if (osDark && osDark.addEventListener) osDark.addEventListener('change', paint);
+  paint();
+})();
+</script>
+<script>
+// 언어 토글. 기본은 한국어. 저장하지 않으므로 페이지를 옮기면 한국어로 돌아간다.
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('.lang-btn');
+  if (!btn) return;
+  function paint() {
+    var en = root.dataset.lang === 'en';
+    btn.textContent = en ? '한국어' : 'English';
+    btn.setAttribute('aria-label', en ? '한국어로 보기' : 'View in English');
+    root.lang = en ? 'en' : 'ko';
+  }
+  btn.addEventListener('click', function () {
+    root.dataset.lang = root.dataset.lang === 'en' ? 'ko' : 'en';
+    paint();
+    window.dispatchEvent(new Event('langchange'));
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
